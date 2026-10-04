@@ -1,4 +1,5 @@
 import { mythologyEnrichment } from './mythology-enrichment.js';
+import { historyEnrichment } from './history-enrichment.js';
 const coreArticles=[
 {
 category:"mythology",slug:"odin-wanderer-king-seeker",tag:"ODIN",title:"Odin — Wanderer, King, Seeker",
@@ -480,8 +481,8 @@ const expansionArticles=[
 const baseArticles=[...coreArticles,...moreArticles,...expansionArticles];
 
 export const articles=baseArticles.map(a=>{
-  if(a.category!=='mythology'||!mythologyEnrichment[a.slug])return a;
-  const extra=mythologyEnrichment[a.slug];
+  const extra=a.category==='mythology'?mythologyEnrichment[a.slug]:a.category==='history'?historyEnrichment[a.slug]:null;
+  if(!extra)return a;
   return {...a,sections:[...a.sections,...extra.sections],sources:[...new Set([...a.sources,...extra.sources])]};
 });
 
