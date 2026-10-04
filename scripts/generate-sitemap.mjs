@@ -2,7 +2,7 @@ import { articles } from '../src/content.js';
 import { writeFile, mkdir } from 'node:fs/promises';
 
 const base='https://norsenomad.com';
-const staticPaths=['/','/mythology','/history','/runes','/sagas','/translator','/blog','/shop','/about','/contact','/sources','/privacy','/terms'];
+const staticPaths=['/','/explore','/mythology','/history','/runes','/sagas','/translator','/blog','/shop','/about','/contact','/sources','/privacy','/terms'];
 const articlePaths=articles.map(a=>`/${a.category}/${a.slug}`);
 const paths=[...staticPaths,...articlePaths];
 const today=new Date().toISOString().slice(0,10);
