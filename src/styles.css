@@ -9,3 +9,10 @@
 @media(max-width:700px){.viking-note{grid-template-columns:1fr}.archive-tools{align-items:stretch;flex-direction:column}.archive-tools input{max-width:none}}
 
 .hero h1 em{font-family:inherit;font-style:normal;font-weight:400;letter-spacing:.02em}
+
+.subcats{display:flex;flex-wrap:wrap;gap:9px;margin:-10px 0 26px}
+.subcats button{appearance:none;border:1px solid #8f958f;background:transparent;color:var(--ink);padding:10px 13px;font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.subcats button:hover{border-color:var(--pine);color:var(--pine)}
+.subcats button.active{background:var(--pine);border-color:var(--pine);color:#f1eee5}
+.no-results{border-top:1px solid var(--line);padding:34px 0;font:22px/1.4 'Cormorant Garamond',Georgia,serif;color:var(--muted)}
+@media(max-width:700px){.subcats{gap:7px}.subcats button{padding:9px 10px;font-size:8px}}
