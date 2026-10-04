@@ -1,0 +1,12 @@
+import { articles } from '../src/content.js';
+import { writeFile, mkdir } from 'node:fs/promises';
+
+const base='https://norsenomad.com';
+const staticPaths=['/','/mythology','/history','/runes','/sagas','/translator','/blog','/shop','/about','/contact','/sources','/privacy','/terms'];
+const articlePaths=articles.map(a=>`/${a.category}/${a.slug}`);
+const paths=[...staticPaths,...articlePaths];
+const today=new Date().toISOString().slice(0,10);
+const xml=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(p=>`  <url><loc>${base}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`;
+await mkdir(new URL('../public/',import.meta.url),{recursive:true});
+await writeFile(new URL('../public/sitemap.xml',import.meta.url),xml,'utf8');
+console.log(`Generated sitemap with ${paths.length} URLs.`);
