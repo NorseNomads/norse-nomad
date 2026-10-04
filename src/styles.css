@@ -26,15 +26,15 @@
 .mega-trigger:hover,.mega-trigger[aria-expanded="true"]{color:#72c2aa}
 .mega-panel{position:absolute;right:0;top:47px;width:min(720px,76vw);display:grid;grid-template-columns:repeat(3,minmax(150px,1fr));gap:28px;background:#0b1714f7;border:1px solid #31443e;padding:27px 30px;box-shadow:0 16px 40px #0007}
 .mega-panel section{display:flex;flex-direction:column;gap:3px}
-.mega-panel section>b{font-size:9px;letter-spacing:.17em;color:#d8a388;margin-bottom:9px}
-.mega-panel a{font:17px/1.2 'Cormorant Garamond',Georgia,serif;color:#e3e7e2;padding:5px 0;text-transform:none;letter-spacing:0}
+.mega-panel section>b{font-size:10px;letter-spacing:.17em;color:#d8a388;margin-bottom:10px}
+.mega-panel a{font:19px/1.25 'Cormorant Garamond',Georgia,serif;color:#e3e7e2;padding:6px 0;text-transform:none;letter-spacing:0}
 .mega-panel a:hover{color:#72c2aa}
 .mega-nav .toplink{padding:16px 10px}
 .mega-nav .shoplink{padding:16px 10px;margin-left:2px}
 .mobile-menu{display:none;margin-left:auto;color:white}
 .mobile-menu>summary{border:1px solid #70867d;padding:10px 12px;cursor:pointer;list-style:none;font-size:10px;font-weight:800;letter-spacing:.12em}
 .mobile-menu>div{position:absolute;right:14px;top:76px;background:#dedbd0;color:#111;padding:10px;min-width:250px;max-height:calc(100vh - 100px);overflow:auto;box-shadow:0 14px 30px #0005}
-.mobile-menu a{display:block;padding:11px;border-bottom:1px solid #aaa;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.mobile-menu a{display:block;padding:12px;border-bottom:1px solid #aaa;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
 .directory{padding:80px 6vw 110px}
 .directory-group{padding:0 0 62px}
 .directory-head{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px}
