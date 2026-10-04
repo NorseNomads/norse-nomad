@@ -158,3 +158,38 @@ html,body{max-width:100%;overflow-x:hidden}
   .mobile-menu-panel{top:78px;max-height:calc(100vh - 78px);padding:12px 14px 20px}
   .contact-row{grid-template-columns:1fr;gap:0}
 }
+
+.contact-parchment{
+  margin-top:38px;
+  padding:34px 34px 30px;
+  background:
+    radial-gradient(circle at 20% 15%,rgba(255,255,255,.26),transparent 24%),
+    radial-gradient(circle at 80% 75%,rgba(95,65,35,.08),transparent 28%),
+    linear-gradient(180deg,#e8dcc0 0%,#ded0ae 100%);
+  border:1px solid #a99570;
+  box-shadow:0 14px 30px rgba(49,38,22,.18), inset 0 0 0 1px rgba(255,255,255,.28);
+  position:relative;
+}
+.contact-parchment:before,.contact-parchment:after{
+  content:'';
+  position:absolute;
+  left:14px;
+  right:14px;
+  height:1px;
+  background:rgba(106,80,45,.2);
+}
+.contact-parchment:before{top:12px}
+.contact-parchment:after{bottom:12px}
+.contact-parchment .contact-form{margin-top:0;border-top:0;padding-top:0}
+.contact-parchment .contact-form input,
+.contact-parchment .contact-form textarea{
+  background:rgba(250,245,231,.72);
+  border-color:#9c8967;
+}
+.contact-parchment .contact-form button{
+  background:#173d36;
+  border-color:#173d36;
+}
+@media(max-width:700px){
+  .contact-parchment{padding:24px 18px 22px;margin-top:28px}
+}
