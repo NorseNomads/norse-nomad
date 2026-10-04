@@ -1,3 +1,4 @@
+import { mythologyEnrichment } from './mythology-enrichment.js';
 const coreArticles=[
 {
 category:"mythology",slug:"odin-wanderer-king-seeker",tag:"ODIN",title:"Odin — Wanderer, King, Seeker",
@@ -476,7 +477,13 @@ const expansionArticles=[
 ["Fornaldarsögur Norðurlanda","Old Norse legendary-saga studies"]]
 ].map(([category,slug,tag,title,summary,sections,sources])=>({category,slug,tag,title,summary,sections,sources}));
 
-export const articles=[...coreArticles,...moreArticles,...expansionArticles];
+const baseArticles=[...coreArticles,...moreArticles,...expansionArticles];
+
+export const articles=baseArticles.map(a=>{
+  if(a.category!=='mythology'||!mythologyEnrichment[a.slug])return a;
+  const extra=mythologyEnrichment[a.slug];
+  return {...a,sections:[...a.sections,...extra.sections],sources:[...new Set([...a.sources,...extra.sources])]};
+});
 
 export const byCategory=(category)=>articles.filter(a=>a.category===category);
 export const findArticle=(category,slug)=>articles.find(a=>a.category===category&&a.slug===slug);
