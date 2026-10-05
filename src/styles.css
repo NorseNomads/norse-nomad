@@ -841,3 +841,32 @@ html,body{max-width:100%;overflow-x:hidden}
  .mythfact-home,.mythfact-article{padding:56px 22px 80px}
  .mythfact-grid{grid-template-columns:1fr}
 }
+
+/* Dark Folklore */
+.folklore-home{max-width:1180px;margin:auto;padding:72px 6vw 110px}
+.folklore-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.folklore-card{position:relative;display:flex;flex-direction:column;min-height:360px;padding:30px;background:#111a17;color:#eee9df;border:1px solid #37453f;overflow:hidden}
+.folklore-card:nth-child(even){background:#ddd0b2;color:#171c19;border-color:#ae966c}
+.folklore-card>span{font:64px/.85 'Bebas Neue',Impact,sans-serif;color:#46594f}
+.folklore-card:nth-child(even)>span{color:#aa9061}
+.folklore-card small{font:700 10px/1 Arial,sans-serif;letter-spacing:.16em;color:#72c2aa;margin-top:14px}
+.folklore-card:nth-child(even) small{color:#8f4f38}
+.folklore-card h2{font:52px/.95 'Bebas Neue',Impact,sans-serif;margin:8px 0 10px}
+.folklore-card blockquote{margin:0 0 15px;font:italic 22px/1.35 'Cormorant Garamond',Georgia,serif;color:#d9c89d}
+.folklore-card:nth-child(even) blockquote{color:#6b5133}
+.folklore-card p{font:16px/1.55 Georgia,serif;color:#d5d4ce}
+.folklore-card:nth-child(even) p{color:#4b4b45}
+.folklore-card b{margin-top:auto;font:700 9px/1 Arial,sans-serif;letter-spacing:.13em}
+.folklore-card:hover{transform:translateY(-2px)}
+.folklore-article{max-width:860px;margin:auto;padding:78px 6vw 110px}
+.folklore-article>small{font:700 10px/1 Arial,sans-serif;letter-spacing:.16em;color:#8f4f38}
+.folklore-article h1{font:clamp(70px,10vw,120px)/.88 'Bebas Neue',Impact,sans-serif;margin:10px 0}
+.folklore-hook{font:italic 30px/1.35 'Cormorant Garamond',Georgia,serif!important;color:#6b5133!important;margin:0 0 20px!important}
+.folklore-article .lead{font:24px/1.5 'Cormorant Garamond',Georgia,serif;color:#354039}
+.folklore-article section{margin-top:38px;border-top:1px solid var(--line);padding-top:20px}
+.folklore-article section h2{font:38px/1 'Bebas Neue',Impact,sans-serif;margin:0 0 10px;color:#173d36}
+.folklore-article section p{font:18px/1.66 Georgia,serif;color:#454b46}
+.folklore-warning{margin-top:42px;padding:22px 24px;background:#17241f;color:#ede8dc;border-left:4px solid #cba46e}
+.folklore-warning b{font:700 10px/1 Arial,sans-serif;letter-spacing:.14em;color:#d7b47e}
+.folklore-warning p{margin:8px 0 0;font:16px/1.55 Georgia,serif;color:#ddd8cf}
+@media(max-width:700px){.folklore-home,.folklore-article{padding:56px 22px 80px}.folklore-grid{grid-template-columns:1fr}}
