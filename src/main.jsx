@@ -109,23 +109,250 @@ const quizResults={
 function NorseQuiz(){const[step,setStep]=React.useState(0),[score,setScore]=React.useState({odin:0,thor:0,freya:0,loki:0}),[done,setDone]=React.useState(false);const choose=k=>{const next={...score,[k]:score[k]+1};setScore(next);if(step===norseQuizQuestions.length-1)setDone(true);else setStep(step+1)};const reset=()=>{setStep(0);setScore({odin:0,thor:0,freya:0,loki:0});setDone(false)};const winner=Object.entries(score).sort((a,b)=>b[1]-a[1])[0]?.[0]||'odin';const r=quizResults[winner];return <Shell><main className="quiz-page"><header><small>INTERACTIVE / JUST FOR FUN</small><h1>WHICH NORSE FIGURE ARE YOU?</h1><p>This is entertainment, not psychology and definitely not divination. Pick fast and see which mythic personality your choices resemble.</p></header>{!done?<section className="quiz-card"><div className="quiz-progress"><span>QUESTION {step+1} / {norseQuizQuestions.length}</span><b style={{width:((step+1)/norseQuizQuestions.length*100)+'%'}}></b></div><h2>{norseQuizQuestions[step].q}</h2><div className="quiz-answers">{norseQuizQuestions[step].a.map(([label,key])=><button key={label} onClick={()=>choose(key)}>{label}<span>→</span></button>)}</div></section>:<section className="quiz-result"><small>YOUR RESULT</small><h2>{r.name}</h2><h3>{r.tag}</h3><p>{r.text}</p><div><a href={r.link}>READ THE REAL MYTHOLOGY →</a><button onClick={reset}>TAKE IT AGAIN</button></div></section>}</main></Shell>}
 
 const fateNodes={
-  start:{eyebrow:'THE SHORE',title:'THE BOAT HAS NO CREW.',text:'At dawn you find a small clinker-built boat pulled above the tide line. Inside: a wet wool cloak, a broken silver arm-ring, and a carved piece of bone. No tracks lead away from it.',choices:[['Take the bone','bone'],['Follow the shoreline','shore'],['Push the boat back into the water','sea']]},
-  bone:{eyebrow:'THE CARVING',title:'THE MARKS ARE FRESH.',text:'The bone is carved with runes, but the sequence is incomplete. One stroke has been cut so recently that pale dust still clings to it. Behind you, something moves in the grass.',choices:[['Turn around','watcher'],['Pocket it and run inland','mound']]},
-  shore:{eyebrow:'THE TIDE LINE',title:'SOMETHING HAS BEEN DRAGGED.',text:'A dark groove runs from the water toward a low rise of earth. Halfway there, you find a bronze buckle and a patch of torn sailcloth.',choices:[['Follow the drag mark','mound'],['Return to the boat','sea']]},
-  sea:{eyebrow:'THE WATER',title:'THE BOAT MOVES BEFORE YOU PUSH.',text:'The hull slips free as if the tide has taken hold of it, though the water is almost still. Farther out, a second shape breaks the surface and disappears.',choices:[['Get in','fog'],['Back away','watcher']]},
-  watcher:{eyebrow:'THE GRASS',title:'A MAN IS STANDING THERE.',text:'He is too still. Mud cakes his clothes. One side of his face is dark and swollen. When he speaks, seawater runs from his mouth.',choices:[['Ask who he is','dead'],['Run for the mound','mound']]},
-  mound:{eyebrow:'THE MOUND',title:'THE DOOR IS OPEN.',text:'The low burial mound has been cut into. Inside, you can see timber, rusted iron, and the edge of a shield. Something heavy shifts in the dark.',choices:[['Enter','grave'],['Hide beside the entrance','listen']]},
-  fog:{eyebrow:'OFFSHORE',title:'THE LAND DISAPPEARS.',text:'Fog closes around you. The oarlocks creak though you are not rowing. Then another boat glides past, close enough to touch. It is full of silent people facing backward.',choices:[['Call out','lost'],['Stay silent','return']]},
-  dead:{eyebrow:'THE DEAD MAN',title:'HE WANTS THE BONE.',text:'He raises one hand toward your pocket. The fingers are black at the nails. Behind him, the grass bends although there is no wind.',choices:[['Give it to him','release'],['Refuse','taken']]},
-  grave:{eyebrow:'INSIDE',title:'THE GRAVE IS NOT EMPTY.',text:'A body sits upright beyond the shield. Its eyes are open. The broken half of a silver arm-ring lies across its knees.',choices:[['Place the bone beside it','release'],['Take the silver','taken']]},
-  listen:{eyebrow:'OUTSIDE THE MOUND',title:'YOU HEAR TWO VOICES.',text:'One comes from inside the mound. The other comes from directly behind you. Both whisper the same word: “Return.”',choices:[['Return the bone to the boat','return'],['Look behind you','taken']]},
-  lost:{eyebrow:'ENDING',title:'THEY HEARD YOU.',text:'Every head in the passing boat turns at once. By sunset, people on shore see two boats disappear into the fog. Neither returns.',end:'LOST TO THE WATER'},
-  return:{eyebrow:'ENDING',title:'YOU LEAVE IT ALONE.',text:'You put back what was not yours. The fog thins. The boat is on the shore again by morning, empty except for a wet wool cloak.',end:'YOU WALK AWAY'},
-  release:{eyebrow:'ENDING',title:'THE DEBT IS CLOSED.',text:'The dead man exhales once. The sound is almost relief. By the time the sun clears the hill, the mound is sealed and the strange boat is gone.',end:'THE DEAD REST'},
-  taken:{eyebrow:'ENDING',title:'SOMETHING COMES HOME WITH YOU.',text:'For three nights, mud appears beside your bed. On the fourth, you wake to the sound of water dripping onto the floor.',end:'YOU SHOULD HAVE LEFT IT'}
+  start:{eyebrow:'THE SHORE',title:'THE BOAT HAS NO CREW.',text:'At dawn you find a small clinker-built boat pulled above the tide line. Inside lie a wet wool cloak, a broken silver arm-ring, and a carved piece of bone. No tracks lead away from it.',choices:[
+    {label:'Take the carved bone',next:'bone',take:'bone'},
+    {label:'Take the silver arm-ring',next:'ring',take:'ring'},
+    {label:'Follow the shoreline',next:'shore'},
+    {label:'Push the boat toward the water',next:'sea'}
+  ]},
+  bone:{eyebrow:'THE CARVING',title:'THE MARKS ARE FRESH.',text:'The bone is carved with runes, but the sequence is incomplete. One stroke has been cut so recently that pale dust still clings to it. Behind you, something moves in the grass.',choices:[
+    {label:'Turn around',next:'watcher'},
+    {label:'Hide the bone and move inland',next:'ridge'},
+    {label:'Go back for the silver arm-ring',next:'ring',take:'ring',requiresNot:'ring'}
+  ]},
+  ring:{eyebrow:'THE SILVER',title:'IT IS NOT JUST BROKEN.',text:'The arm-ring has been snapped deliberately. One half is in your hand. Along the inner edge is a tiny line of punched marks. The other half is nowhere in the boat.',choices:[
+    {label:'Search the boat for the missing half',next:'boatsearch'},
+    {label:'Pocket the silver and follow the shore',next:'shore'},
+    {label:'Take the carved bone too',next:'bone',take:'bone',requiresNot:'bone'}
+  ]},
+  boatsearch:{eyebrow:'BENEATH THE BENCH',title:'SOMETHING WAS HIDDEN HERE.',text:'Under the rear bench you find a small iron key wrapped in sealskin. The wood around it is scratched as if fingernails worked at it from below.',choices:[
+    {label:'Take the key',next:'shore',take:'key'},
+    {label:'Leave the key and inspect the hull',next:'hull'},
+    {label:'Get out of the boat now',next:'watcher'}
+  ]},
+  hull:{eyebrow:'THE HULL',title:'THE SCRATCHES ARE INSIDE.',text:'The marks run along the inner planks, low and parallel. They do not look like tool marks. A dark strand of hair is wedged beneath one rivet.',choices:[
+    {label:'Pull the hair free',next:'whisper',take:'hair'},
+    {label:'Leave it and follow the drag marks',next:'shore'},
+    {label:'Push the boat into the water',next:'sea'}
+  ]},
+  shore:{eyebrow:'THE TIDE LINE',title:'SOMETHING HAS BEEN DRAGGED.',text:'A dark groove runs from the water toward a low rise of earth. Halfway there lie a bronze buckle and a patch of torn sailcloth. The groove continues inland.',choices:[
+    {label:'Take the buckle',next:'tracks',take:'buckle'},
+    {label:'Follow the drag mark without touching anything',next:'tracks'},
+    {label:'Return to the boat',next:'boatreturn'}
+  ]},
+  tracks:{eyebrow:'THE DRAG MARK',title:'IT BECOMES FOOTPRINTS.',text:'Near the rise, the groove stops. Two bare footprints begin where it ends. They lead uphill toward a burial mound, but only one set goes forward. None return.',choices:[
+    {label:'Follow the footprints to the mound',next:'mound'},
+    {label:'Circle around the mound first',next:'ridge'},
+    {label:'Call out and wait',next:'watcher'}
+  ]},
+  boatreturn:{eyebrow:'BACK AT THE SHORE',title:'THE BOAT HAS MOVED.',text:'You are certain it was pulled above the tide. Now the stern is floating. The wet cloak has been spread neatly across the middle bench.',choices:[
+    {label:'Get into the boat',next:'sea'},
+    {label:'Search beneath the cloak',next:'undercloak'},
+    {label:'Walk away from the shore',next:'ridge'}
+  ]},
+  undercloak:{eyebrow:'UNDER THE CLOAK',title:'THERE IS A HANDPRINT.',text:'A black handprint stains the wood beneath the cloak. At its center is a small silver rivet stamped with the same pattern as the broken arm-ring.',choices:[
+    {label:'Take the rivet',next:'sea',take:'rivet'},
+    {label:'Drop the cloak and run inland',next:'ridge'},
+    {label:'Speak into the empty boat: “Who are you?”',next:'voice'}
+  ]},
+  sea:{eyebrow:'THE WATER',title:'THE BOAT MOVES BEFORE YOU PUSH.',text:'The hull slips free as if the tide has taken hold of it, though the water is almost still. Farther out, a second shape breaks the surface and disappears.',choices:[
+    {label:'Climb in and let it carry you',next:'fog'},
+    {label:'Pull the boat back onto shore',next:'watcher'},
+    {label:'Throw something into the water as an offering',next:'offering'}
+  ]},
+  offering:{eyebrow:'THE OFFERING',title:'THE WATER TAKES NOTICE.',text:'Whatever you cast out vanishes without a splash. A moment later, three knocks sound from beneath the hull.',choices:[
+    {label:'Knock three times in answer',next:'below'},
+    {label:'Back away from the boat',next:'ridge'},
+    {label:'Step into the water and look beneath it',next:'taken'}
+  ]},
+  below:{eyebrow:'UNDER THE BOAT',title:'SOMETHING KNOCKS BACK.',text:'The pattern changes: two knocks, then one, then two again. It sounds deliberate. The boat begins drifting sideways against the tide.',choices:[
+    {label:'Follow the boat along the shore',next:'cove'},
+    {label:'Get in',next:'fog'},
+    {label:'Ignore it and head for the mound',next:'mound'}
+  ]},
+  cove:{eyebrow:'THE COVE',title:'THE SECOND BOAT IS HERE.',text:'Around a rocky point, another boat rests in a narrow cove. It is older, black with age, and filled with seawater. A shield lies face-down across the thwarts.',choices:[
+    {label:'Turn over the shield',next:'shield'},
+    {label:'Search the flooded boat',next:'flooded'},
+    {label:'Leave the cove and head inland',next:'ridge'}
+  ]},
+  shield:{eyebrow:'THE SHIELD',title:'A NAME IS CUT INTO THE BACK.',text:'The shield is split through the boss. On the reverse is a carved name and a mark matching the broken arm-ring.',choices:[
+    {label:'Take the shield fragment',next:'mound',take:'shield'},
+    {label:'Memorize the name and leave it',next:'nameknown',take:'name'},
+    {label:'Call the name aloud',next:'watcher'}
+  ]},
+  flooded:{eyebrow:'THE OLD BOAT',title:'YOUR HAND TOUCHES BONE.',text:'Below the waterline your fingers close around a human wrist. The arm is still attached to something beneath the benches.',choices:[
+    {label:'Pull it free',next:'corpseboat'},
+    {label:'Let go immediately',next:'nameknown'},
+    {label:'Search beside it for valuables',next:'taken'}
+  ]},
+  corpseboat:{eyebrow:'THE BODY',title:'THE DEAD MAN IS HOLDING SOMETHING.',text:'The corpse rises just enough for you to see a clenched hand. Between the fingers is the missing half of a silver arm-ring.',choices:[
+    {label:'Take the missing half',next:'ringwhole',take:'ringhalf'},
+    {label:'Leave him untouched',next:'nameknown'},
+    {label:'Try to speak to him',next:'voice'}
+  ]},
+  ringwhole:{eyebrow:'THE ARM-RING',title:'THE TWO HALVES FIT.',text:'When the pieces touch, the punched marks form a complete line. You cannot read every sign, but one word is unmistakable: HOME.',choices:[
+    {label:'Carry the joined ring to the mound',next:'mounddoor'},
+    {label:'Put the ring around the corpse’s wrist',next:'releaseboat'},
+    {label:'Keep the ring',next:'greed'}
+  ]},
+  releaseboat:{eyebrow:'THE OLD BOAT',title:'THE WATER DRAINS AWAY.',text:'The moment the ring closes around the dead man’s wrist, the flooded boat settles. Water pours through seams that were sealed a heartbeat ago. The corpse does not move again.',choices:[
+    {label:'Return to shore and investigate the mound',next:'mound'},
+    {label:'Leave before anything else changes',next:'safeleave'}
+  ]},
+  ridge:{eyebrow:'THE HIGH GROUND',title:'YOU CAN SEE THE WHOLE SHORE.',text:'From the ridge you see the burial mound, the strange boat, and farther inland a thin line of smoke from what may be a farmstead. A raven circles once and flies toward the mound.',choices:[
+    {label:'Follow the raven',next:'mound'},
+    {label:'Head toward the smoke',next:'farm'},
+    {label:'Watch the shore from hiding',next:'nightfall'}
+  ]},
+  farm:{eyebrow:'THE FARM',title:'THE HOUSES ARE EMPTY.',text:'The hearth is cold, but the ash is recent. Bowls sit on a table. A door at the back of the hall is barred from this side.',choices:[
+    {label:'Lift the bar',next:'cellar'},
+    {label:'Search the hall first',next:'hallsearch'},
+    {label:'Leave and return to the mound',next:'mound'}
+  ]},
+  hallsearch:{eyebrow:'THE HALL',title:'SOMEONE LEFT IN A HURRY.',text:'A bench chest contains food, a whetstone, and a small wooden figure with one eye scratched away. On the wall, a cloak pin matches the bronze buckle from the shore.',choices:[
+    {label:'Take the wooden figure',next:'cellar',take:'figure'},
+    {label:'Take nothing and open the barred door',next:'cellar'},
+    {label:'Call out for the owners',next:'voice'}
+  ]},
+  cellar:{eyebrow:'BEHIND THE BARRED DOOR',title:'STAIRS DESCEND INTO EARTH.',text:'The steps end in a storage pit. Someone has scratched the same name you saw on the shield into the wall again and again. The last line says: DO NOT RETURN HIM EMPTY-HANDED.',choices:[
+    {label:'Go to the mound with what you have',next:'mounddoor'},
+    {label:'Search for something that belonged to him',next:'chest'},
+    {label:'Leave the farm and abandon the whole thing',next:'nightfall'}
+  ]},
+  chest:{eyebrow:'THE STORAGE PIT',title:'THE CHEST IS LOCKED.',text:'A small oak chest sits beneath sacks of grain. Its iron lock is narrow and old.',choices:[
+    {label:'Use the iron key',next:'chestopen',requires:'key'},
+    {label:'Break the lock with a stone',next:'noise'},
+    {label:'Leave it closed',next:'mounddoor'}
+  ]},
+  chestopen:{eyebrow:'THE CHEST',title:'A KNIFE, A COMB, A LETTER.',text:'Inside are ordinary things: a bone comb, a small knife, and a folded scrap of treated skin naming a man lost at sea and asking that his grave goods be returned.',choices:[
+    {label:'Take the letter to the mound',next:'mounddoor',take:'letter'},
+    {label:'Take the knife too',next:'mounddoor',take:'knife'},
+    {label:'Leave everything and go',next:'safeleave'}
+  ]},
+  noise:{eyebrow:'THE FARM',title:'THE STONE STRIKES IRON.',text:'The sound echoes through the empty hall. From outside comes an answering blow, then another, as if someone is striking a shield with a fist.',choices:[
+    {label:'Hide in the cellar',next:'nightfall'},
+    {label:'Run for the mound',next:'mound'},
+    {label:'Stand your ground',next:'watcher'}
+  ]},
+  nightfall:{eyebrow:'DUSK',title:'YOU WAIT TOO LONG.',text:'The light fails. Along the shore, a figure begins walking from the water toward the mound. Another stands near the farm. Neither leaves footprints.',choices:[
+    {label:'Go to the mound before they meet',next:'mound'},
+    {label:'Return to the boat and escape',next:'fog'},
+    {label:'Stay hidden until morning',next:'dream'}
+  ]},
+  dream:{eyebrow:'THE NIGHT',title:'YOU DREAM OF A NAME.',text:'You do not remember falling asleep. In the dream, a man sits in a boat with half an arm-ring in his palm. He says one word: “Home.” You wake before dawn with wet sand under your fingernails.',choices:[
+    {label:'Go to the mound',next:'mounddoor',take:'name'},
+    {label:'Leave the coast immediately',next:'safeleave'}
+  ]},
+  watcher:{eyebrow:'THE GRASS',title:'A MAN IS STANDING THERE.',text:'He is too still. Mud cakes his clothes. One side of his face is dark and swollen. When he speaks, seawater runs from his mouth.',choices:[
+    {label:'Ask his name',next:'voice'},
+    {label:'Show him the silver arm-ring',next:'recognition',requires:'ring'},
+    {label:'Show him the carved bone',next:'recognition',requires:'bone'},
+    {label:'Run toward the mound',next:'mound'}
+  ]},
+  voice:{eyebrow:'THE VOICE',title:'HE SAYS ONLY ONE WORD.',text:'“Home.” The word comes from close beside you even when no one is there. Then you hear it again from the direction of the burial mound.',choices:[
+    {label:'Answer: “I’ll take you home.”',next:'mounddoor',take:'promise'},
+    {label:'Ask what was stolen from him',next:'recognition'},
+    {label:'Refuse and walk away',next:'haunted'}
+  ]},
+  recognition:{eyebrow:'THE DEAD MAN',title:'HE RECOGNIZES WHAT YOU CARRY.',text:'His gaze fixes on your hands. For the first time his expression changes. Not anger. Expectation.',choices:[
+    {label:'Offer him what you found',next:'mounddoor'},
+    {label:'Demand that he explain first',next:'truth'},
+    {label:'Keep it and back away',next:'greed'}
+  ]},
+  truth:{eyebrow:'THE STORY',title:'THE DEAD DO NOT TELL STORIES WELL.',text:'Words come in fragments: storm, betrayal, shore, grave. Someone survived the wreck, took what belonged to the dead, and buried an empty mound inland.',choices:[
+    {label:'Finish the burial properly',next:'mounddoor',take:'promise'},
+    {label:'Find the thief’s house',next:'farm'},
+    {label:'Leave this to the dead',next:'haunted'}
+  ]},
+  mound:{eyebrow:'THE MOUND',title:'THE DOOR IS OPEN.',text:'The burial mound has been cut into. Inside, you can see timber, rusted iron, and the edge of a shield. Something heavy shifts in the dark.',choices:[
+    {label:'Enter',next:'grave'},
+    {label:'Circle the mound and look for another entrance',next:'backdoor'},
+    {label:'Wait and listen',next:'listen'}
+  ]},
+  backdoor:{eyebrow:'BEHIND THE MOUND',title:'THERE IS A SECOND OPENING.',text:'A fox-sized hole has collapsed into a timber chamber. Through it you see a stone box near the dead man’s feet and a glint of silver.',choices:[
+    {label:'Widen the opening and crawl in',next:'stonebox'},
+    {label:'Return to the main entrance',next:'grave'},
+    {label:'Leave the mound alone',next:'nightfall'}
+  ]},
+  listen:{eyebrow:'OUTSIDE THE MOUND',title:'YOU HEAR TWO VOICES.',text:'One comes from inside the mound. The other comes from directly behind you. Both whisper the same word: “Return.”',choices:[
+    {label:'Enter the mound',next:'grave'},
+    {label:'Turn around',next:'watcher'},
+    {label:'Place what you carry at the entrance',next:'offermound'}
+  ]},
+  grave:{eyebrow:'INSIDE',title:'THE GRAVE IS NOT EMPTY.',text:'A body sits upright beyond the shield. Its eyes are open. One wrist is bare. Beside it is an empty space where grave goods were once arranged.',choices:[
+    {label:'Place the carved bone beside him',next:'judgment',requires:'bone'},
+    {label:'Place the silver arm-ring beside him',next:'judgment',requires:'ring'},
+    {label:'Search the grave chamber',next:'stonebox'},
+    {label:'Take the silver you can see',next:'greed'}
+  ]},
+  stonebox:{eyebrow:'THE STONE BOX',title:'THE LID IS HEAVY.',text:'Inside are three things: a whetstone, a tiny balance weight, and a bundle of hair tied with red thread. None is valuable enough to explain a murder.',choices:[
+    {label:'Take the balance weight',next:'judgment',take:'weight'},
+    {label:'Leave everything and examine the corpse',next:'grave'},
+    {label:'Open the red-thread bundle',next:'memory'}
+  ]},
+  memory:{eyebrow:'THE RED THREAD',title:'THE HAIR IS THE SAME COLOR.',text:'It matches the strand caught inside the boat. The bundle is wrapped around a small wooden token carved with two names.',choices:[
+    {label:'Take the token to the corpse',next:'judgment',take:'token'},
+    {label:'Carry it back to the farm',next:'farm'},
+    {label:'Leave it where it was',next:'grave'}
+  ]},
+  offermound:{eyebrow:'THE THRESHOLD',title:'THE EARTH GOES STILL.',text:'For several breaths, nothing happens. Then something inside the mound drags itself closer to the entrance.',choices:[
+    {label:'Stay and face it',next:'judgment'},
+    {label:'Run',next:'haunted'}
+  ]},
+  mounddoor:{eyebrow:'THE BURIAL MOUND',title:'YOU HAVE COME TO RETURN SOMETHING.',text:'The entrance is dark enough to swallow the morning light. Inside, the dead man waits beside an empty place in the grave.',choices:[
+    {label:'Enter and finish what was left undone',next:'judgment'},
+    {label:'Call his name before entering',next:'namegate',requires:'name'},
+    {label:'Leave your offering at the threshold',next:'offermound'}
+  ]},
+  namegate:{eyebrow:'THE NAME',title:'THE DEAD MAN LOWERS HIS HEAD.',text:'The moment you speak the name, the air changes. The mound no longer feels like a trap. It feels like a room waiting for its owner.',choices:[
+    {label:'Enter',next:'judgment'},
+    {label:'Return the ring at the doorway',next:'honor',requires:'ring'}
+  ]},
+  judgment:{eyebrow:'THE LAST CHOICE',title:'WHAT DO YOU RETURN?',text:'The dead man watches. You understand now that this is not about treasure. It is about whether you came here to take, to flee, or to put something right.',choices:[
+    {label:'Return the broken silver',next:'honor',requires:'ring'},
+    {label:'Return the carved bone',next:'wisdom',requires:'bone'},
+    {label:'Give him the letter from the farm',next:'truthend',requires:'letter'},
+    {label:'Give him the token with two names',next:'truthend',requires:'token'},
+    {label:'Offer nothing but your promise',next:'courage',requires:'promise'},
+    {label:'Take what you can and leave',next:'greed'}
+  ]},
+  whisper:{eyebrow:'THE STRAND OF HAIR',title:'YOU HEAR A WOMAN WHISPER.',text:'The voice is not in the air. It is inside your head: “He was not buried with his name.” The strand coils around your finger like wet thread.',choices:[
+    {label:'Follow the voice inland',next:'farm'},
+    {label:'Go straight to the mound',next:'mounddoor',take:'name'}
+  ]},
+  honor:{eyebrow:'ENDING',title:'THE SILVER IS RETURNED.',text:'The dead man closes his hand around the arm-ring. The mound exhales cold air. Outside, the sea is calm and the strange boat is gone. You leave with less silver than you arrived with — and far more than you expected.',end:'THE DEBT IS PAID',award:true,rank:'honor'},
+  wisdom:{eyebrow:'ENDING',title:'THE MARKS ARE COMPLETED.',text:'When the carved bone touches the grave floor, the missing rune seems obvious. You cut the final stroke. The dead man lies back as if sleep has finally found him.',end:'THE RUNE IS FINISHED',award:true,rank:'wisdom'},
+  truthend:{eyebrow:'ENDING',title:'THE NAME IS REMEMBERED.',text:'You speak the names aloud and place the proof beside the dead. The mound grows quiet. Whatever happened here is no longer hidden, and the dead no longer need you to carry it.',end:'THE STORY IS RESTORED',award:true,rank:'truth'},
+  courage:{eyebrow:'ENDING',title:'YOU BROUGHT NO TREASURE.',text:'You have nothing left to return but your word. You stay anyway. The dead man studies you for a long time, then steps aside and lets you leave.',end:'COURAGE WAS ENOUGH',award:true,rank:'courage'},
+  safeleave:{eyebrow:'ENDING',title:'YOU KNOW WHEN TO LEAVE.',text:'You walk inland and do not look back. Years later, you still dream of the boat sometimes — but nothing ever follows you home.',end:'YOU SURVIVE',award:false},
+  haunted:{eyebrow:'ENDING',title:'YOU LEAVE IT UNFINISHED.',text:'For weeks you wake to the smell of salt water. Sometimes there is mud beside the bed. Once, you find half a silver ring on the floor that you know you never brought home.',end:'THE DEAD REMEMBER',award:false},
+  greed:{eyebrow:'ENDING',title:'YOU TAKE WHAT WAS NEVER YOURS.',text:'The silver is cold in your pocket. On the first night home, something knocks three times beneath the floor. On the second, it knocks from inside the wall.',end:'THE PRICE FOLLOWS YOU',award:false},
+  taken:{eyebrow:'ENDING',title:'THE WATER CLOSES OVER YOU.',text:'No one sees you leave the shore. At low tide the next morning, the boat is back where you found it. Inside lies one more object than before.',end:'TAKEN BY THE SHORE',award:false},
+  fog:{eyebrow:'OFFSHORE',title:'THE LAND DISAPPEARS.',text:'Fog closes around you. The oarlocks creak though you are not rowing. Another boat glides past, full of silent people facing backward.',choices:[
+    {label:'Call out to them',next:'lost'},
+    {label:'Stay silent and follow',next:'ghostfleet'},
+    {label:'Turn the boat toward where shore should be',next:'storm'}
+  ]},
+  ghostfleet:{eyebrow:'THE FLEET',title:'THERE ARE MORE BOATS IN THE FOG.',text:'One becomes three, then seven. None makes a sound. At the center drifts a boat carrying a single empty seat.',choices:[
+    {label:'Take the empty seat',next:'lost'},
+    {label:'Raise your hand in greeting but stay aboard',next:'storm'},
+    {label:'Turn away and row hard',next:'returnshore'}
+  ]},
+  storm:{eyebrow:'THE OPEN WATER',title:'THE STORM ARRIVES WITHOUT WIND.',text:'The sea rises in steep black walls. Your boat climbs one wave and drops into darkness. Something strikes the hull from below.',choices:[
+    {label:'Hold course toward shore',next:'returnshore'},
+    {label:'Follow the silent fleet',next:'lost'},
+    {label:'Throw the silver overboard',next:'returnshore',requires:'ring'}
+  ]},
+  returnshore:{eyebrow:'THE SHORE',title:'YOU MAKE LAND SOMEWHERE ELSE.',text:'You beach the boat beneath a cliff you do not recognize. Above you, a path climbs toward the same burial mound you saw before — though it should be miles away.',choices:[
+    {label:'Climb to the mound',next:'mounddoor'},
+    {label:'Walk inland instead',next:'farm'}
+  ]},
+  lost:{eyebrow:'ENDING',title:'THEY HEARD YOU.',text:'Every head in the passing boat turns at once. By sunset, people on shore see two boats disappear into the fog. Neither returns.',end:'LOST TO THE WATER',award:false}
 };
 
-function ChooseYourFate(){const[node,setNode]=React.useState('start');const n=fateNodes[node];const restart=()=>setNode('start');return <Shell><main className="fate-page"><header><small>INTERACTIVE STORY / NORSE-INSPIRED HORROR</small><h1>CHOOSE YOUR FATE</h1><p>A short branching tale inspired by burial mounds, restless dead, runes, boats, and the uneasy edge between shore and grave.</p></header><section className={'fate-card '+(n.end?'ending':'')}><small>{n.eyebrow}</small><h2>{n.title}</h2><p>{n.text}</p>{n.choices?<div className="fate-choices">{n.choices.map(([label,next])=><button key={label} onClick={()=>setNode(next)}>{label}<span>→</span></button>)}</div>:<div className="fate-end"><b>{n.end}</b><button onClick={restart}>START AGAIN</button></div>}</section><aside className="fate-note"><b>FICTION, NOT A SOURCE</b><p>This story borrows atmosphere and motifs from Norse and Nordic traditions. It is entertainment, not a claim that one historical belief system worked exactly this way.</p></aside></main></Shell>}
+function FateCertificate({player,rank}){const title=player.gender==='female'?'HONORARY SHIELD-MAIDEN':player.gender==='male'?'HONORARY VIKING':'HONORARY NORSE NOMAD';const virtue={honor:'HONOR',wisdom:'WISDOM',truth:'TRUTH',courage:'COURAGE'}[rank]||'COURAGE';return <section className="fate-certificate" id="fate-certificate"><div className="certificate-inner"><small>NORSE NOMAD • CHOOSE YOUR FATE</small><h2>CERTIFICATE OF PASSAGE</h2><p>This certifies that</p><h3>{player.name||'The Nameless Traveler'}</h3><p>survived the road between shore and grave and is hereby named</p><strong>{title}</strong><span>FOR {virtue} IN THE FACE OF THE UNKNOWN</span><div className="certificate-mark">ᚾ&nbsp;&nbsp;ᚱ&nbsp;&nbsp;ᛋ</div><em>NORSE NOMAD</em></div><button type="button" onClick={()=>window.print()}>PRINT / SAVE CERTIFICATE</button></section>}
+
+function ChooseYourFate(){const[player,setPlayer]=React.useState({name:'',gender:''});const[started,setStarted]=React.useState(false);const[node,setNode]=React.useState('start');const[inventory,setInventory]=React.useState([]);const[steps,setSteps]=React.useState(0);const n=fateNodes[node];const has=x=>inventory.includes(x);const visible=(n.choices||[]).filter(ch=>(!ch.requires||has(ch.requires))&&(!ch.requiresNot||!has(ch.requiresNot)));const choose=ch=>{if(ch.take&&!has(ch.take))setInventory(v=>[...v,ch.take]);setNode(ch.next);setSteps(v=>v+1);window.scrollTo({top:0,behavior:'smooth'})};const restart=()=>{setStarted(false);setNode('start');setInventory([]);setSteps(0)};if(!started)return <Shell><main className="fate-page"><header><small>INTERACTIVE STORY / NORSE-INSPIRED HORROR</small><h1>CHOOSE YOUR FATE</h1><p>A longer branching journey where objects matter, choices return later, and not every road leads home.</p></header><section className="fate-intro-card"><small>BEFORE YOU BEGIN</small><h2>WHO WALKS INTO THE STORY?</h2><label>YOUR NAME<input value={player.name} onChange={e=>setPlayer({...player,name:e.target.value})} placeholder="Enter your name"/></label><div className="fate-gender"><span>CHOOSE YOUR TITLE PATH</span><button type="button" className={player.gender==='male'?'active':''} onClick={()=>setPlayer({...player,gender:'male'})}>MALE</button><button type="button" className={player.gender==='female'?'active':''} onClick={()=>setPlayer({...player,gender:'female'})}>FEMALE</button><button type="button" className={player.gender==='other'?'active':''} onClick={()=>setPlayer({...player,gender:'other'})}>NORSE NOMAD</button></div><button className="fate-begin" type="button" disabled={!player.name.trim()||!player.gender} onClick={()=>setStarted(true)}>BEGIN THE JOURNEY →</button></section><aside className="fate-note"><b>FICTION, NOT A SOURCE</b><p>This story borrows atmosphere and motifs from Norse and Nordic traditions. It is entertainment, not a claim that one historical belief system worked exactly this way.</p></aside></main></Shell>;return <Shell><main className="fate-page"><header className="fate-story-head"><div><small>CHOOSE YOUR FATE / {player.name.toUpperCase()}</small><h1>THE SHORE REMEMBERS.</h1></div><div className="fate-status"><span>CHOICES MADE: {steps}</span><span>YOU CARRY: {inventory.length?inventory.map(x=>x.replace('ringhalf','ring half')).join(' • '):'NOTHING'}</span></div></header><section className={'fate-card '+(n.end?'ending':'')}><small>{n.eyebrow}</small><h2>{n.title}</h2><p>{n.text}</p>{visible.length?<div className="fate-choices">{visible.map(ch=><button key={ch.label} onClick={()=>choose(ch)}>{ch.label}<span>→</span></button>)}</div>:<div className="fate-end"><b>{n.end}</b><button onClick={restart}>START AGAIN</button></div>}</section>{n.end&&<div className="fate-ending-actions"><b>{n.end}</b><button onClick={restart}>PLAY AGAIN</button></div>}{n.end&&n.award&&<FateCertificate player={player} rank={n.rank}/>}<aside className="fate-note"><b>FICTION, NOT A SOURCE</b><p>This story borrows atmosphere and motifs from Norse and Nordic traditions. It is entertainment, not a claim that one historical belief system worked exactly this way.</p></aside></main></Shell>}
 
 const folkloreTales=[
   {slug:'draugr-restless-dead',name:'Draugr',type:'THE RESTLESS DEAD',hook:'A corpse that does not understand it is supposed to stay buried.',summary:'Draugar are among the most unnerving beings in Old Norse and later Nordic tradition: physical, dangerous dead who haunt graves, farms, and the living.',sections:[['Not a ghost','A draugr is usually more corpse than spirit. Stories describe the dead returning with terrible strength, swollen or discolored bodies, and a stubborn attachment to grave goods, property, or old grudges.'],['Why they are frightening','They can crush people, guard burial mounds, spread fear, and turn familiar places into hostile ground. Their horror comes from something recognizably human refusing the boundary of death.'],['What to keep separate','Saga draugar belong to medieval literature, while later Nordic ghost traditions develop in their own directions. The details should not all be treated as one unchanged ancient belief.']]},
