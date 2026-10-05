@@ -12,8 +12,8 @@ export const articleVisuals={
   diagram:{title:"THOR'S MYTHIC ROLE",center:"THOR",nodes:["THUNDER","MJÖLNIR","GIANTS","PROTECTION","GOATS","JÖRMUNGANDR"]}
 },
 "mythology/freya-seidr-love-and-war":{
-  hero:"https://d2ol7oe51mr4n9.cloudfront.net/user_3IpabtiOPfcjx9gYL2Q54XlaVQj/3af0e29b-c29c-429e-9c61-d2e28f2d7407.png",
-  heroPosition:"center 28%",
+  hero:"https://d2ol7oe51mr4n9.cloudfront.net/user_3IpabtiOPfcjx9gYL2Q54XlaVQj/5dbbfb38-5a46-4b02-9cc3-89549b7759a3.png",
+  heroPosition:"center 34%",
   kicker:"LOVE • SEIÐR • WAR • THE SLAIN",
   facts:[["People","Vanir"],["Realm","Fólkvangr"],["Symbols","Brísingamen • falcon cloak"],["Animals","Cats • falcon • Hildisvíni"]],
   callouts:[["THE CAT-DRAWN CHARIOT","The Prose Edda explicitly describes Freyja traveling in a chariot drawn by cats."],["BRÍSINGAMEN","Her famous necklace, associated with beauty, prestige, and power."],["FÓLKVANGR","Freyja receives a share of the battle-slain."]],
