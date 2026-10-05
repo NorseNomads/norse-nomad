@@ -999,3 +999,23 @@ html,body{max-width:100%;overflow-x:hidden}
 .runes-discovery .myth-path:nth-child(even){background:#d7d2c5}
 .sagas-discovery .myth-path:nth-child(odd){background:#211b1a}
 .sagas-discovery .myth-path:nth-child(even){background:#dfd1b3}
+
+/* Norse Name Explorer */
+.name-page{max-width:1120px;margin:auto;padding:72px 6vw 110px}
+.name-controls{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 28px}
+.name-controls button{padding:12px 14px;border:1px solid #899087;background:transparent;color:#28322d;font:700 9px/1 Arial,sans-serif;letter-spacing:.12em;cursor:pointer}
+.name-controls button.active{background:#173d36;color:#fff;border-color:#173d36}
+.name-controls .name-random{margin-left:auto;background:#8f4f38;color:#fff;border-color:#8f4f38}
+.name-feature{padding:30px;margin-bottom:22px;background:#16241f;color:#eeeae0;border-left:5px solid #72c2aa}
+.name-feature small{font:700 9px/1 Arial,sans-serif;letter-spacing:.15em;color:#d7b47e}
+.name-feature h2{font:clamp(70px,10vw,120px)/.88 'Bebas Neue',Impact,sans-serif;margin:8px 0}
+.name-feature .name-meaning{font:24px/1.4 'Cormorant Garamond',Georgia,serif;color:#72c2aa}
+.name-feature p{font:17px/1.55 Georgia,serif;color:#d8d5ce}
+.name-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.name-grid article{padding:22px;background:#ddd3bc;border-top:3px solid #173d36}
+.name-grid small{font:700 8px/1 Arial,sans-serif;letter-spacing:.14em;color:#8f4f38}
+.name-grid h2{font:44px/.95 'Bebas Neue',Impact,sans-serif;margin:8px 0}
+.name-grid b{display:block;font:italic 18px/1.35 'Cormorant Garamond',Georgia,serif;color:#385047}
+.name-grid p{font:15px/1.5 Georgia,serif;color:#4d504a}
+@media(max-width:800px){.name-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.name-page{padding:56px 22px 80px}.name-grid{grid-template-columns:1fr}.name-controls .name-random{margin-left:0}}
