@@ -63,7 +63,7 @@ export const sagasEnrichment={
 ["Exploration is distributed among several people","Leif Erikson, Thorvald, Freydís, Karlsefni, and others take part in separate western voyages. This makes the saga more like a cluster of expedition traditions than a single discovery story."],
 ["Freydís has two very different reputations","The Saga of the Greenlanders portrays her brutally, while the Saga of Erik the Red presents her in a more heroic confrontation. Comparing the two shows how unstable character memory could be."]
 ],sources:["Grænlendinga saga","Eiríks saga rauða"]},
-"orms-thattr-storolfssonar":{sections:[
+"thaettir-short-tales":{sections:[
 ["Short tales could be sharp and experimental","Þættir often focus on one encounter, joke, humiliation, conversion, or act of courage. Their compactness allowed medieval writers to play with tone more freely than in long family sagas."],
 ["They preserve outsiders at court","Many stories feature Icelanders confronting kings or elite households abroad, where wit and verbal nerve matter as much as combat."]
 ],sources:["Morkinskinna","Flateyjarbók"]},
