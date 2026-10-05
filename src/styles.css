@@ -1050,3 +1050,21 @@ html,body{max-width:100%;overflow-x:hidden}
 .submission-check input{width:18px!important;height:18px;margin:1px 0 0;padding:0!important}
 @media(max-width:800px){.submission-types{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){.submissions-page{padding:56px 22px 80px}.submission-types,.submission-rules>div{grid-template-columns:1fr}.submission-types article{min-height:0}}
+
+/* Book reviews */
+.review-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.review-card{padding:26px;background:#ddd2ba;border-top:4px solid #173d36}
+.review-card:nth-child(even){background:#17241f;color:#eeeae0;border-color:#72c2aa}
+.review-card>span{font:50px/.9 'Bebas Neue',Impact,sans-serif;color:#9e875e}
+.review-card>small{display:block;margin-top:12px;font:700 9px/1 Arial,sans-serif;letter-spacing:.15em;color:#8f4f38}
+.review-card:nth-child(even)>small{color:#d7b47e}
+.review-card h2{font:43px/.95 'Bebas Neue',Impact,sans-serif;margin:8px 0 5px}
+.review-card h3{font:22px/1.2 'Cormorant Garamond',Georgia,serif;margin:18px 0;color:#173d36}
+.review-card:nth-child(even) h3{color:#72c2aa}
+.review-card>div{margin-top:16px;padding-top:14px;border-top:1px solid #aaa}
+.review-card:nth-child(even)>div{border-color:#3e4c46}
+.review-card>div b{font:700 9px/1 Arial,sans-serif;letter-spacing:.13em}
+.review-card>div p{font:15px/1.55 Georgia,serif;color:#4b4d47}
+.review-card:nth-child(even)>div p{color:#d5d3cc}
+.review-card .book-buy{margin-top:20px}
+@media(max-width:700px){.review-grid{grid-template-columns:1fr}}
