@@ -1019,3 +1019,11 @@ html,body{max-width:100%;overflow-x:hidden}
 .name-grid p{font:15px/1.5 Georgia,serif;color:#4d504a}
 @media(max-width:800px){.name-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.name-page{padding:56px 22px 80px}.name-grid{grid-template-columns:1fr}.name-controls .name-random{margin-left:0}}
+
+/* Richer mobile navigation */
+.mobile-menu-panel .mobile-all{background:#173d36;color:#fff;border-bottom:0;margin-bottom:8px}
+.mobile-section{padding:8px 0 4px;border-bottom:1px solid #aaa}
+.mobile-section>b{display:block;padding:10px 12px 4px;font:700 9px/1 Arial,sans-serif;letter-spacing:.16em;color:#8f4f38}
+.mobile-section a{border-bottom:0!important;padding:9px 12px!important;font-size:12px!important}
+.mobile-section a:hover{background:#cfc9bc}
+.mobile-utility{border-bottom:0}
