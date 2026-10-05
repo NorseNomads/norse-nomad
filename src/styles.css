@@ -808,3 +808,9 @@ html,body{max-width:100%;overflow-x:hidden}
  .myth-all-grid{grid-template-columns:1fr}
  .myth-all-head{align-items:flex-start;flex-direction:column}
 }
+
+/* Viking World discovery page */
+.history-discovery .history-path:nth-child(odd){background:#18251f}
+.history-discovery .history-path:nth-child(even){background:#d9d1bf}
+.history-discovery .history-path:nth-child(even) .myth-link-cloud a{background:#eee8d9}
+.history-discovery .myth-invite h2{max-width:850px}
