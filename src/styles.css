@@ -1067,3 +1067,10 @@ html,body{max-width:100%;overflow-x:hidden}
 .review-card:nth-child(even)>div p{color:#d5d3cc}
 .review-card .book-buy{margin-top:20px}
 @media(max-width:700px){.review-grid{grid-template-columns:1fr}}
+
+/* Keyboard-accessible navigation */
+.mega-trigger:focus-visible,.toplink:focus-visible,.brand:focus-visible,.mobile-menu-trigger:focus-visible,
+.mega-panel a:focus-visible,.mobile-menu-panel a:focus-visible,.btn:focus-visible{
+  outline:2px solid #d7b47e;
+  outline-offset:3px;
+}
