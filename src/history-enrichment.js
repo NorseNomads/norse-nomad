@@ -79,7 +79,7 @@ export const historyEnrichment={
 ["A manufacturing and trading center","Excavations at Coppergate revealed workshops, houses, organic remains, leather, wood, textiles, tools, and imported goods. Jórvík was not just a conquered city but a busy urban economy."],
 ["A mixed population","Scandinavian political control existed alongside local traditions, Christianity, and wider English society. Urban culture blended rather than remaining purely Scandinavian."]
 ],sources:["Coppergate archaeology","York Archaeological Trust research"]},
-"hedby-trading-city":{sections:[
+"hedeby-trading-city":{sections:[
 ["A gateway between seas","Hedeby stood near the narrow land route between North Sea and Baltic systems, making it strategically valuable for trade and royal control."],
 ["Fortifications and workshops","Excavations reveal dense craft activity, imported goods, harbor installations, and defensive works, showing how trade centers could also become political and military assets."]
 ],sources:["Hedeby archaeology","UNESCO documentation"]},
