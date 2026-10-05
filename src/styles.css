@@ -126,10 +126,9 @@ html,body{max-width:100%;overflow-x:hidden}
     max-width:110px;
   }
   .brand img{
-    content:url('https://d2ol7oe51mr4n9.cloudfront.net/user_3IpabtiOPfcjx9gYL2Q54XlaVQj/b57097fb-6bb4-42a0-a522-fa16de8e31d2.png');
     height:54px!important;
     width:auto!important;
-    max-width:90px!important;
+    max-width:180px!important;
     object-fit:contain;
   }
   .mobile-menu>div{
