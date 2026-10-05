@@ -1119,3 +1119,42 @@ footer{align-items:start}
 .continue-strip a{display:flex;align-items:center;gap:8px;padding:11px 13px;border:1px solid #8b948d;font:700 10px/1 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#173d36}
 .continue-strip a:hover{background:#173d36;color:#fff;border-color:#173d36}
 .continue-strip span{color:#8f4f38}
+
+/* Expanded Choose Your Fate */
+.fate-intro-card{padding:34px;background:#15231e;color:#eeeae0;border:1px solid #405149}
+.fate-intro-card>small{font:700 10px/1 Arial,sans-serif;letter-spacing:.16em;color:#d7b47e}
+.fate-intro-card h2{font:clamp(44px,6vw,72px)/.95 'Bebas Neue',Impact,sans-serif;margin:8px 0 26px}
+.fate-intro-card label{display:block;font:700 9px/1 Arial,sans-serif;letter-spacing:.14em;color:#d7b47e}
+.fate-intro-card input{display:block;width:100%;margin-top:9px;padding:15px 16px;border:1px solid #65746c;background:#0c1612;color:#fff;font:22px/1.2 'Cormorant Garamond',Georgia,serif}
+.fate-gender{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.fate-gender>span{width:100%;font:700 9px/1 Arial,sans-serif;letter-spacing:.14em;color:#d7b47e;margin-bottom:2px}
+.fate-gender button,.fate-begin{padding:13px 16px;border:1px solid #65746c;background:transparent;color:#eeeae0;font:700 10px/1 Arial,sans-serif;letter-spacing:.1em;cursor:pointer}
+.fate-gender button.active{background:#72c2aa;color:#10221c;border-color:#72c2aa}
+.fate-begin{margin-top:24px;background:#d7b47e;color:#18201c;border-color:#d7b47e}
+.fate-begin:disabled{opacity:.35;cursor:not-allowed}
+.fate-story-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.fate-story-head h1{font-size:clamp(54px,7vw,88px)}
+.fate-status{max-width:420px;display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-left:3px solid #8f4f38;background:#e7deca}
+.fate-status span{font:700 9px/1.35 Arial,sans-serif;letter-spacing:.1em;color:#3f4742;text-transform:uppercase}
+.fate-ending-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px;padding:18px 20px;background:#211b19;color:#eeeae0}
+.fate-ending-actions b{font:700 11px/1 Arial,sans-serif;letter-spacing:.15em;color:#d7b47e}
+.fate-ending-actions button{padding:12px 14px;border:1px solid #d7b47e;background:transparent;color:#fff;font:700 9px/1 Arial,sans-serif;letter-spacing:.12em;cursor:pointer}
+.fate-certificate{margin-top:32px}
+.certificate-inner{position:relative;padding:48px 42px;text-align:center;background:#e8dcc1;color:#19201d;border:9px double #705d3d;box-shadow:inset 0 0 0 2px #b69b6e}
+.certificate-inner small{font:700 9px/1 Arial,sans-serif;letter-spacing:.2em;color:#755a36}
+.certificate-inner h2{font:clamp(44px,7vw,72px)/.95 'Bebas Neue',Impact,sans-serif;margin:14px 0 24px}
+.certificate-inner p{font:18px/1.45 'Cormorant Garamond',Georgia,serif;margin:8px auto;color:#4b463d}
+.certificate-inner h3{font:clamp(42px,7vw,68px)/1 'Cormorant Garamond',Georgia,serif;margin:12px 0;color:#173d36}
+.certificate-inner strong{display:block;margin:14px 0 10px;font:clamp(32px,5vw,52px)/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.05em}
+.certificate-inner>span{display:block;font:700 10px/1.4 Arial,sans-serif;letter-spacing:.14em;color:#755a36}
+.certificate-mark{margin:28px 0 10px;font-size:28px;color:#173d36}
+.certificate-inner em{font:700 10px/1 Arial,sans-serif;letter-spacing:.18em;color:#4d504a}
+.fate-certificate>button{display:block;margin:14px auto 0;padding:13px 16px;border:1px solid #173d36;background:#173d36;color:#fff;font:700 9px/1 Arial,sans-serif;letter-spacing:.12em;cursor:pointer}
+@media(max-width:700px){.fate-story-head{display:block}.fate-status{margin-top:16px}.certificate-inner{padding:34px 20px}}
+@media print{
+  body *{visibility:hidden!important}
+  #fate-certificate,#fate-certificate *{visibility:visible!important}
+  #fate-certificate{position:absolute;left:0;top:0;width:100%;margin:0!important}
+  #fate-certificate>button{display:none!important}
+  .certificate-inner{box-shadow:none;min-height:7.5in;display:flex;flex-direction:column;justify-content:center}
+}
