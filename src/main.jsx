@@ -158,9 +158,12 @@ const fateNodes={
   sea:{eyebrow:'THE WATER',title:'THE BOAT MOVES BEFORE YOU PUSH.',text:'The hull slips free as if the tide has taken hold of it, though the water is almost still. Farther out, a second shape breaks the surface and disappears.',choices:[
     {label:'Climb in and let it carry you',next:'fog'},
     {label:'Pull the boat back onto shore',next:'watcher'},
-    {label:'Throw something into the water as an offering',next:'offering'}
+    {label:'Offer the carved bone to the water',next:'offering',requires:'bone',consume:'bone'},
+    {label:'Offer the silver arm-ring to the water',next:'offering',requires:'ring',consume:'ring'},
+    {label:'Offer the bronze buckle to the water',next:'offering',requires:'buckle',consume:'buckle'},
+    {label:'Climb in without making an offering',next:'fog'}
   ]},
-  offering:{eyebrow:'THE OFFERING',title:'THE WATER TAKES NOTICE.',text:'Whatever you cast out vanishes without a splash. A moment later, three knocks sound from beneath the hull.',choices:[
+  offering:{eyebrow:'THE OFFERING',title:'THE WATER TAKES NOTICE.',text:'Your offering vanishes without a splash. A moment later, three knocks sound from beneath the hull.',choices:[
     {label:'Knock three times in answer',next:'below'},
     {label:'Back away from the boat',next:'ridge'},
     {label:'Step into the water and look beneath it',next:'taken'}
@@ -277,7 +280,9 @@ const fateNodes={
   listen:{eyebrow:'OUTSIDE THE MOUND',title:'YOU HEAR TWO VOICES.',text:'One comes from inside the mound. The other comes from directly behind you. Both whisper the same word: “Return.”',choices:[
     {label:'Enter the mound',next:'grave'},
     {label:'Turn around',next:'watcher'},
-    {label:'Place what you carry at the entrance',next:'offermound'}
+    {label:'Leave the carved bone at the entrance',next:'offermound',requires:'bone',consume:'bone'},
+    {label:'Leave the silver arm-ring at the entrance',next:'offermound',requires:'ring',consume:'ring'},
+    {label:'Leave the bronze buckle at the entrance',next:'offermound',requires:'buckle',consume:'buckle'}
   ]},
   grave:{eyebrow:'INSIDE',title:'THE GRAVE IS NOT EMPTY.',text:'A body sits upright beyond the shield. Its eyes are open. One wrist is bare. Beside it is an empty space where grave goods were once arranged.',choices:[
     {label:'Place the carved bone beside him',next:'judgment',requires:'bone',consume:'bone'},
@@ -302,7 +307,10 @@ const fateNodes={
   mounddoor:{eyebrow:'THE BURIAL MOUND',title:'YOU HAVE COME TO RETURN SOMETHING.',text:'The entrance is dark enough to swallow the morning light. Inside, the dead man waits beside an empty place in the grave.',choices:[
     {label:'Enter and finish what was left undone',next:'judgment'},
     {label:'Call his name before entering',next:'namegate',requires:'name'},
-    {label:'Leave your offering at the threshold',next:'offermound'}
+    {label:'Leave the carved bone at the threshold',next:'offermound',requires:'bone',consume:'bone'},
+    {label:'Leave the silver arm-ring at the threshold',next:'offermound',requires:'ring',consume:'ring'},
+    {label:'Leave the letter at the threshold',next:'offermound',requires:'letter',consume:'letter'},
+    {label:'Enter without leaving anything',next:'judgment'}
   ]},
   namegate:{eyebrow:'THE NAME',title:'THE DEAD MAN LOWERS HIS HEAD.',text:'The moment you speak the name, the air changes. The mound no longer feels like a trap. It feels like a room waiting for its owner.',choices:[
     {label:'Enter',next:'judgment'},
