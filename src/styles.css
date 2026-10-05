@@ -1174,3 +1174,5 @@ footer{align-items:start}
   #fate-certificate .certificate-actions,#fate-certificate .certificate-email-preview{display:none!important}
   .certificate-inner{box-shadow:none;min-height:6.9in;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+.related-paths{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.related-paths a{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border:1px solid rgba(182,155,110,.4);font:700 9px/1 Arial,sans-serif;letter-spacing:.12em;color:#d9c49d;text-decoration:none}.related-paths a:hover,.related-paths a:focus-visible{background:rgba(182,155,110,.1);border-color:#b69b6e;outline:none}
