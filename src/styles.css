@@ -993,3 +993,9 @@ html,body{max-width:100%;overflow-x:hidden}
 .rabbit-result a{display:inline-block;margin-right:12px;padding:14px 17px;background:#72c2aa;color:#12231d;font:700 10px/1 Arial,sans-serif;letter-spacing:.12em}
 @media(max-width:800px){.atlas-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.atlas-page{padding:56px 22px 80px}.atlas-grid{grid-template-columns:1fr}.rabbit-hole{padding:26px 20px}}
+
+/* Core-pillar discovery refinements */
+.runes-discovery .myth-path:nth-child(odd){background:#17211f}
+.runes-discovery .myth-path:nth-child(even){background:#d7d2c5}
+.sagas-discovery .myth-path:nth-child(odd){background:#211b1a}
+.sagas-discovery .myth-path:nth-child(even){background:#dfd1b3}
