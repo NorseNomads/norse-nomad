@@ -1074,3 +1074,25 @@ html,body{max-width:100%;overflow-x:hidden}
   outline:2px solid #d7b47e;
   outline-offset:3px;
 }
+
+/* Sitewide search */
+.site-search{max-width:1100px;margin:auto;padding:72px 6vw 110px}
+.site-search form{padding:28px;background:#17241f;border:1px solid #394941}
+.site-search label{display:block;margin-bottom:10px;font:700 9px/1 Arial,sans-serif;letter-spacing:.16em;color:#d7b47e}
+.site-search form>div{display:grid;grid-template-columns:1fr auto;gap:10px}
+.site-search input{min-width:0;padding:16px 17px;border:1px solid #647269;background:#0d1713;color:#f1eee5;font:20px/1.2 'Cormorant Garamond',Georgia,serif}
+.site-search button{padding:0 20px;border:1px solid #72c2aa;background:#72c2aa;color:#10221c;font:800 10px/1 Arial,sans-serif;letter-spacing:.14em;cursor:pointer}
+.search-count{margin:28px 0 14px;font:700 9px/1 Arial,sans-serif;letter-spacing:.15em;color:#737a74}
+.search-results{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.search-results a{min-height:210px;padding:22px;display:flex;flex-direction:column;background:#ddd2ba;border-top:3px solid #173d36;color:#17201c}
+.search-results a:nth-child(4n+2),.search-results a:nth-child(4n+3){background:#17241f;color:#eeeae0;border-color:#72c2aa}
+.search-results small{font:700 9px/1 Arial,sans-serif;letter-spacing:.14em;color:#8f4f38}
+.search-results a:nth-child(4n+2) small,.search-results a:nth-child(4n+3) small{color:#d7b47e}
+.search-results h2{font:34px/1 'Cormorant Garamond',Georgia,serif;margin:10px 0 8px}
+.search-results p{font:15px/1.5 Georgia,serif;color:#4d504a;margin:0 0 18px}
+.search-results a:nth-child(4n+2) p,.search-results a:nth-child(4n+3) p{color:#d5d3cc}
+.search-results b{margin-top:auto;font:700 9px/1 Arial,sans-serif;letter-spacing:.12em}
+.search-empty{margin-top:28px;padding:34px;background:#e7deca;border-left:4px solid #8f4f38}
+.search-empty h2{font:42px/1 'Bebas Neue',Impact,sans-serif;margin:0 0 8px}
+.search-empty p{font:18px/1.5 Georgia,serif;color:#4b4d47;margin:0}
+@media(max-width:700px){.site-search{padding:56px 22px 80px}.site-search form>div{grid-template-columns:1fr}.site-search button{padding:15px 18px}.search-results{grid-template-columns:1fr}}
