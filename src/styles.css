@@ -760,3 +760,8 @@ html,body{max-width:100%;overflow-x:hidden}
  .book-number{font-size:38px}
  .book-guide-head h1{font-size:58px}
 }
+
+/* More inviting subject-first mega menu */
+.mega-panel section>b{color:#d7b47e;font-size:11px}
+.mega-panel a{font-size:20px}
+.mega-panel a:hover{color:#72c2aa;transform:translateX(2px)}
