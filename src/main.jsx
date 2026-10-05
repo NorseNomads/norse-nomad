@@ -177,22 +177,22 @@ const fateNodes={
   ]},
   shield:{eyebrow:'THE SHIELD',title:'A NAME IS CUT INTO THE BACK.',text:'The shield is split through the boss. On the reverse is a carved name and a mark matching the broken arm-ring.',choices:[
     {label:'Take the shield fragment',next:'mound',take:'shield'},
-    {label:'Memorize the name and leave it',next:'nameknown',take:'name'},
+    {label:'Memorize the name and leave it',next:'mounddoor',take:'name'},
     {label:'Call the name aloud',next:'watcher'}
   ]},
   flooded:{eyebrow:'THE OLD BOAT',title:'YOUR HAND TOUCHES BONE.',text:'Below the waterline your fingers close around a human wrist. The arm is still attached to something beneath the benches.',choices:[
     {label:'Pull it free',next:'corpseboat'},
-    {label:'Let go immediately',next:'nameknown'},
+    {label:'Let go immediately',next:'mound'},
     {label:'Search beside it for valuables',next:'taken'}
   ]},
   corpseboat:{eyebrow:'THE BODY',title:'THE DEAD MAN IS HOLDING SOMETHING.',text:'The corpse rises just enough for you to see a clenched hand. Between the fingers is the missing half of a silver arm-ring.',choices:[
     {label:'Take the missing half',next:'ringwhole',take:'ringhalf'},
-    {label:'Leave him untouched',next:'nameknown'},
+    {label:'Leave him untouched',next:'mound'},
     {label:'Try to speak to him',next:'voice'}
   ]},
-  ringwhole:{eyebrow:'THE ARM-RING',title:'THE TWO HALVES FIT.',text:'When the pieces touch, the punched marks form a complete line. You cannot read every sign, but one word is unmistakable: HOME.',choices:[
+  ringwhole:{eyebrow:'THE ARM-RING',title:'THE SILVER BEARS A MESSAGE.',text:'Along the broken edge, the punched marks form part of a word. Whether you carry one half or both, one idea is unmistakable: HOME.',choices:[
     {label:'Carry the joined ring to the mound',next:'mounddoor'},
-    {label:'Put the ring around the corpse’s wrist',next:'releaseboat'},
+    {label:'Return the silver to the corpse',next:'releaseboat'},
     {label:'Keep the ring',next:'greed'}
   ]},
   releaseboat:{eyebrow:'THE OLD BOAT',title:'THE WATER DRAINS AWAY.',text:'The moment the ring closes around the dead man’s wrist, the flooded boat settles. Water pours through seams that were sealed a heartbeat ago. The corpse does not move again.',choices:[
