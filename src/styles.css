@@ -1027,3 +1027,26 @@ html,body{max-width:100%;overflow-x:hidden}
 .mobile-section a{border-bottom:0!important;padding:9px 12px!important;font-size:12px!important}
 .mobile-section a:hover{background:#cfc9bc}
 .mobile-utility{border-bottom:0}
+
+/* Community submissions */
+.submissions-page{max-width:1120px;margin:auto;padding:72px 6vw 110px}
+.submission-intro,.submission-rules,.submission-form-wrap{margin-bottom:66px}
+.submission-intro>small,.submission-rules>small,.submission-form-head>small{font:700 10px/1 Arial,sans-serif;letter-spacing:.16em;color:#8f4f38}
+.submission-intro>h2,.submission-rules>h2,.submission-form-head>h2{font:clamp(52px,7vw,86px)/.9 'Bebas Neue',Impact,sans-serif;margin:8px 0 14px;color:#16221d}
+.submission-intro>p,.submission-form-head>p{max-width:820px;font:21px/1.5 'Cormorant Garamond',Georgia,serif;color:#424a45}
+.submission-types{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.submission-types article{min-height:160px;padding:22px;background:#17241f;color:#eeeae0;border-top:3px solid #72c2aa}
+.submission-types article:nth-child(even){background:#ddd1b7;color:#19201d;border-color:#8f4f38}
+.submission-types b{display:block;font:30px/1 'Bebas Neue',Impact,sans-serif;margin-bottom:10px}
+.submission-types span{font:15px/1.5 Georgia,serif;color:#d7d4cc}
+.submission-types article:nth-child(even) span{color:#4d4e48}
+.submission-rules>div{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.submission-rules p{margin:0;padding:20px;background:#e8dfcd;border-left:3px solid #173d36;font:16px/1.58 Georgia,serif;color:#454a46}
+.submission-rules p b{display:block;margin-bottom:5px;color:#173d36}
+.submission-form-head a{text-decoration:underline}
+.submission-form select{width:100%;border:1px solid #9c8967;background:rgba(250,245,231,.72);color:var(--ink);padding:13px 14px;font:18px/1.4 'Cormorant Garamond',Georgia,serif;outline:none}
+.optional{font-size:8px;opacity:.65}
+.submission-check{display:grid!important;grid-template-columns:22px 1fr!important;align-items:start!important;gap:10px!important;text-transform:none!important;letter-spacing:0!important;font:14px/1.45 Georgia,serif!important}
+.submission-check input{width:18px!important;height:18px;margin:1px 0 0;padding:0!important}
+@media(max-width:800px){.submission-types{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.submissions-page{padding:56px 22px 80px}.submission-types,.submission-rules>div{grid-template-columns:1fr}.submission-types article{min-height:0}}
