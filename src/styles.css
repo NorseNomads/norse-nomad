@@ -814,3 +814,30 @@ html,body{max-width:100%;overflow-x:hidden}
 .history-discovery .history-path:nth-child(even){background:#d9d1bf}
 .history-discovery .history-path:nth-child(even) .myth-link-cloud a{background:#eee8d9}
 .history-discovery .myth-invite h2{max-width:850px}
+
+/* Myth vs Fact */
+.mythfact-home{max-width:1180px;margin:auto;padding:72px 6vw 110px}
+.mythfact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.mythfact-card{display:flex;flex-direction:column;min-height:260px;padding:28px;background:#e6d7b7;border:1px solid #ad9466}
+.mythfact-card:nth-child(3n){background:#16251f;color:#eeeae0;border-color:#3a4c43}
+.mythfact-card small{font:700 10px/1 Arial,sans-serif;letter-spacing:.15em;color:#8f4f38}
+.mythfact-card:nth-child(3n) small{color:#d7b47e}
+.mythfact-card h3{font:38px/1 'Cormorant Garamond',Georgia,serif;margin:12px 0 10px}
+.mythfact-card p{font:17px/1.55 Georgia,serif;color:#4c4d47;margin:0 0 20px}
+.mythfact-card:nth-child(3n) p{color:#d9d8d0}
+.mythfact-card b{margin-top:auto;font:700 9px/1 Arial,sans-serif;letter-spacing:.12em}
+.mythfact-card:hover{transform:translateY(-2px)}
+
+.mythfact-article{max-width:900px;margin:auto;padding:78px 6vw 110px}
+.mythfact-article>small{font:700 10px/1 Arial,sans-serif;letter-spacing:.16em;color:#8f4f38}
+.mythfact-article h1{font-family:'Bebas Neue',Impact,sans-serif;font-size:clamp(58px,8vw,100px);line-height:.9;margin:12px 0 20px}
+.mythfact-article .lead{font:26px/1.45 'Cormorant Garamond',Georgia,serif;color:#36403a}
+.verdict{display:inline-block;margin-top:18px;padding:9px 12px;background:#173d36;color:#fff;font:700 10px/1 Arial,sans-serif;letter-spacing:.16em}
+.mythfact-article section{margin-top:42px;padding-top:24px;border-top:1px solid var(--line)}
+.mythfact-article section h2{font:40px/1 'Bebas Neue',Impact,sans-serif;margin:0 0 10px;color:#173d36}
+.mythfact-article section p{font:19px/1.65 Georgia,serif;color:#454b46}
+.mythfact-bottom a{display:inline-block;margin-top:12px;font:700 10px/1 Arial,sans-serif;letter-spacing:.12em}
+@media(max-width:700px){
+ .mythfact-home,.mythfact-article{padding:56px 22px 80px}
+ .mythfact-grid{grid-template-columns:1fr}
+}
