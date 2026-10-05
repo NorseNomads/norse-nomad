@@ -12,7 +12,7 @@ export const articleVisuals={
   diagram:{title:"THOR'S MYTHIC ROLE",center:"THOR",nodes:["THUNDER","MJÖLNIR","GIANTS","PROTECTION","GOATS","JÖRMUNGANDR"]}
 },
 "mythology/freya-seidr-love-and-war":{
-  hero:"https://d2ol7oe51mr4n9.cloudfront.net/user_3IpabtiOPfcjx9gYL2Q54XlaVQj/1f21228d-9b67-4f2d-bf57-b8774f863190.png",
+  hero:"https://d2ol7oe51mr4n9.cloudfront.net/user_3IpabtiOPfcjx9gYL2Q54XlaVQj/3c95e52c-4f07-4302-a4c2-c4f1203714f7.png",
   heroPosition:"center 28%",
   kicker:"LOVE • SEIÐR • WAR • THE SLAIN",
   facts:[["People","Vanir"],["Realm","Fólkvangr"],["Symbols","Brísingamen • falcon cloak"],["Animals","Cats • falcon • Hildisvíni"]],
