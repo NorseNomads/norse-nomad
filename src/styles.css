@@ -1111,3 +1111,11 @@ footer{align-items:start}
 @media(max-width:520px){
   .footer-groups{grid-template-columns:1fr}
 }
+
+/* Article onward paths */
+.continue-strip{margin-top:54px;padding:24px 0 0;border-top:1px solid var(--line)}
+.continue-strip>small{display:block;margin-bottom:12px;font:700 9px/1 Arial,sans-serif;letter-spacing:.15em;color:#8f4f38}
+.continue-strip>div{display:flex;flex-wrap:wrap;gap:9px}
+.continue-strip a{display:flex;align-items:center;gap:8px;padding:11px 13px;border:1px solid #8b948d;font:700 10px/1 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#173d36}
+.continue-strip a:hover{background:#173d36;color:#fff;border-color:#173d36}
+.continue-strip span{color:#8f4f38}
