@@ -1,6 +1,6 @@
 import React,{useEffect,useMemo,useRef,useState}from'react';import{createRoot}from'react-dom/client';import'./styles.css';import{byCategory,findArticle}from'./content.js';import{ancestryArticles,findAncestryArticle}from'./ancestry.js';import{getArticleVisual}from'./article-visuals.js';
 const I={home:'https://d2ol7oe51mr4n9.cloudfront.net/user_3IpabtiOPfcjx9gYL2Q54XlaVQj/447dbc2d-c81b-4108-b948-2d51c9cff8ad.png',mythology:'https://d2ol7oe51mr4n9.cloudfront.net/user_3IpabtiOPfcjx9gYL2Q54XlaVQj/1f21228d-9b67-4f2d-bf57-b8774f863190.png',history:'https://d2ol7oe51mr4n9.cloudfront.net/user_3IpabtiOPfcjx9gYL2Q54XlaVQj/fc4e875b-96b3-47c5-bbdf-99cd3dac7eb8.png',runes:'https://d2ol7oe51mr4n9.cloudfront.net/user_3IpabtiOPfcjx9gYL2Q54XlaVQj/e8a19ebb-6ae8-4916-b8fe-f5168ec87041.png',sagas:'https://d2ol7oe51mr4n9.cloudfront.net/user_3IpabtiOPfcjx9gYL2Q54XlaVQj/2c5f674b-7b19-48a5-893b-93ba89767645.png',translator:'https://d2ol7oe51mr4n9.cloudfront.net/user_3IpabtiOPfcjx9gYL2Q54XlaVQj/a1a817f8-8a1c-4168-8bbb-273c83bbddfe.png',blog:'https://d2ol7oe51mr4n9.cloudfront.net/user_3IpabtiOPfcjx9gYL2Q54XlaVQj/3ebe42c3-4a29-446f-9069-9ca8f386da80.png',shop:'https://d2ol7oe51mr4n9.cloudfront.net/user_3IpabtiOPfcjx9gYL2Q54XlaVQj/1b58e8f1-6086-4f11-a9ba-80f7aa48edd5.png',about:'https://d2ol7oe51mr4n9.cloudfront.net/user_3IpabtiOPfcjx9gYL2Q54XlaVQj/8a46597e-3305-453e-bfd8-1ba316eaa862.png',contact:'https://d2ol7oe51mr4n9.cloudfront.net/user_3IpabtiOPfcjx9gYL2Q54XlaVQj/d5951373-22ce-49ef-a666-ea4859b8a91a.png',logo:'https://d2ol7oe51mr4n9.cloudfront.net/user_3IpabtiOPfcjx9gYL2Q54XlaVQj/e43df8ba-5026-4ec2-bcc9-645b6808c5ff.png',full:'https://d2ol7oe51mr4n9.cloudfront.net/user_3IpabtiOPfcjx9gYL2Q54XlaVQj/92fa6eae-1220-4c06-b27b-9d388fe118b3.png',emblem:'https://d2ol7oe51mr4n9.cloudfront.net/user_3IpabtiOPfcjx9gYL2Q54XlaVQj/b57097fb-6bb4-42a0-a522-fa16de8e31d2.png'};
-const nav=[['/mythology','Mythology'],['/history','History'],['/runes','Runes'],['/sagas','Sagas'],['/translator','Translator'],['/books','Books'],['/blog','Blog'],['/shop','Shop']];
+const nav=[['/mythology','Mythology'],['/history','History'],['/runes','Runes'],['/sagas','Sagas'],['/translator','Translator'],['/books','Books'],['/blog','Stories & Essays'],['/shop','Shop']];
 const megaSections=[
   {label:'MYTHS & GODS',cols:[
     ['GODS',[['/mythology/odin-wanderer-king-seeker','Odin'],['/mythology/thor-defender-of-gods-and-humans','Thor'],['/mythology/freya-seidr-love-and-war','Freyja'],['/mythology/loki-trickster-and-outsider','Loki'],['/mythology/tyr-law-courage-and-fenrir','Týr'],['/mythology/baldr-death-and-return','Baldr'],['/mythology/frigg-queen-and-foreknowledge','Frigg'],['/mythology/freyr-prosperity-peace-and-sacrifice','Freyr']]],
@@ -15,7 +15,12 @@ const megaSections=[
   {label:'RUNES & STORIES',cols:[
     ['RUNES',[['/runes/elder-futhark','Elder Futhark'],['/runes/younger-futhark','Younger Futhark'],['/runes?q=magic','Runes & Magic'],['/translator','Rune Converter']]],
     ['SAGAS',[['/sagas/njals-saga','Njáls Saga'],['/sagas/volsungs-dragons-and-cursed-gold','Völsungs & Dragons'],['/sagas?q=outlaw','Outlaws & Hauntings'],['/sagas','All Sagas']]],
-    ['KEEP EXPLORING',[['/myth-vs-fact','Myth vs Fact'],['/folklore','Dark Folklore'],['/story-hall','Story Hall'],['/submissions','Community Submissions']]]
+    ['DARKER CORNERS',[['/myth-vs-fact','Myth vs Fact'],['/folklore','Dark Folklore'],['/story-hall','Story Hall'],['/submissions','Community Submissions']]]
+  ]},
+  {label:'EXPLORE',cols:[
+    ['TOOLS & PLACES',[['/atlas','Places & Atlas'],['/timeline','Viking Age Timeline'],['/names','Norse Name Explorer'],['/translator','Rune Converter']]],
+    ['READ & RESEARCH',[['/books','Books & Reading'],['/ancestry','Ancestry & DNA'],['/sources','What We Actually Know'],['/blog','Stories & Essays']]],
+    ['INTERACTIVE',[['/quiz','Which Norse Figure?'],['/choose-your-fate','Choose Your Fate'],['/explore','Explore Everything'],['/shop','Shop']]]
   ]}
 ]
 const mobileSections=[
