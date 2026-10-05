@@ -70,6 +70,60 @@ export const articleVisuals={
   facts:[["Characters","16"],["Period","Viking Age"],["Variants","Long-branch • short-twig"],["Challenge","One rune can represent several sounds"]],
   callouts:[["THE VIKING-AGE ALPHABET","Younger Futhark is the system most closely tied to Viking-Age Scandinavia."],["FEWER SIGNS, MORE SOUNDS","The language had more sound distinctions than the alphabet had runes."],["CONTEXT MATTERS","Reading requires language knowledge, not simple letter substitution."]],
   diagram:{title:"WHY 16 RUNES WORKED",center:"YOUNGER FUTHARK",nodes:["SOUND CHANGE","CONTEXT","SPELLING","REGION","CARVING","VARIANTS"]}
+},
+"history/dublin-viking-city":{
+  kicker:"PORT • TRADE • CRAFT • POWER",
+  facts:[["Origins","Longphort and settlement"],["Economy","Trade • craft production • slavery"],["Evidence","Excavated houses • streets • objects"],["Legacy","One of Ireland's first major towns"]],
+  callouts:[["MORE THAN A RAIDING BASE","Dublin developed into a permanent urban community."],["THE ARCHAEOLOGY IS INTIMATE","Combs, shoes, tools, waste, houses, and workshops reveal ordinary lives."],["A MIXED CITY","Scandinavian and Irish political and family networks became deeply entangled."]],
+  diagram:{title:"HOW DUBLIN GREW",center:"DUBLIN",nodes:["LONGPHORT","HARBOUR","MARKET","WORKSHOPS","DYNASTY","IRISH SEA"]}
+},
+"history/norse-gaels-and-the-irish-sea":{
+  kicker:"MIXED IDENTITIES • SEA KINGDOMS • TRADE",
+  facts:[["Region","Ireland • Hebrides • Man • western Scotland"],["Culture","Norse and Gaelic"],["Connections","Marriage • trade • warfare • language"],["Key idea","Identity was fluid, not binary"]],
+  callouts:[["NOT TWO SEALED CULTURES","Norse and Gaelic communities mixed over generations."],["THE SEA CONNECTED THEM","The Irish Sea functioned like a highway linking ports, islands, and dynasties."],["NAMES CAN MISLEAD","A Scandinavian name did not guarantee Scandinavian ancestry, and vice versa."]],
+  diagram:{title:"THE NORSE-GAELIC WORLD",center:"IRISH SEA",nodes:["DUBLIN","MAN","HEBRIDES","ORKNEY","GALWAY","WESTERN SCOTLAND"]}
+},
+"history/women-in-the-viking-age":{
+  kicker:"HOUSEHOLDS • PROPERTY • MIGRATION • STATUS",
+  facts:[["Evidence","Burials • law • runestones • archaeology"],["Work","Textiles • farms • trade • household management"],["Mobility","Women migrated across the Norse world"],["Caution","Weapon burials require careful interpretation"]],
+  callouts:[["POWER WAS NOT ONLY MILITARY","Estate management, inheritance, alliance, and household production mattered enormously."],["TEXTILES WERE TECHNOLOGY","Cloth production consumed huge amounts of skilled labor."],["WARRIOR CLAIMS ARE DEBATED","A weapon in a grave is evidence, not a complete biography."]],
+  diagram:{title:"WOMEN IN THE NORSE WORLD",center:"WOMEN",nodes:["HOUSEHOLD","PROPERTY","TEXTILES","MIGRATION","RITUAL","TRADE"]}
+},
+"history/berserkers-history-and-myth":{
+  kicker:"WARRIOR TRADITION • LITERATURE • MYTH",
+  facts:[["Terms","berserkr • úlfheðinn"],["Evidence","Poetry and later literature"],["Unknown","No secure universal ritual or training system"],["Myth warning","Drug theories are poorly supported"]],
+  callouts:[["REAL WORDS, UNCLEAR INSTITUTION","The terms are historical; the exact social role is much harder to reconstruct."],["MUSHROOM STORIES ARE NOT FACT","Popular drug explanations go far beyond the evidence."],["ANIMAL IMAGERY MATTERS","Wolf and bear associations may reflect warrior identity, poetry, ritual, or all three."]],
+  diagram:{title:"BERSERKERS: EVIDENCE VS LEGEND",center:"BERSERKERS",nodes:["SKALDIC POETRY","SAGAS","ANIMAL IMAGERY","ELITE WARFARE","LATER LEGEND","MODERN MYTH"]}
+},
+"history/conversion-to-christianity":{
+  kicker:"OLD GODS • NEW FAITH • POLITICS",
+  facts:[["Period","Gradual and regional"],["Drivers","Mission • monarchy • alliances • trade"],["Material evidence","Crosses • hammer pendants • runestones"],["Reality","Overlap lasted generations"]],
+  callouts:[["NO SINGLE CONVERSION DAY","Different regions and households changed at different times."],["POLITICS MATTERED","Christian kingship connected Scandinavia to powerful European networks."],["OLD FORMS SURVIVED","Runes, art styles, names, and customs continued inside Christian society."]],
+  diagram:{title:"A GRADUAL TRANSITION",center:"CONVERSION",nodes:["MISSIONARIES","KINGS","TRADE","RUNESTONES","CROSSES","OLD CUSTOMS"]}
+},
+"runes/runestones-memory-status-and-power":{
+  kicker:"MEMORY • FAMILY • STATUS • PUBLIC DISPLAY",
+  facts:[["Purpose","Commemoration and public claims"],["Placement","Roads • bridges • estates • assembly routes"],["Language","Usually concise and formulaic"],["Later period","Many are Christian"]],
+  callouts:[["A STONE SPOKE PUBLICLY","Location made the inscription part of social and political space."],["NOT JUST GRAVESTONES","Runestones could announce inheritance, travel, bridge building, loyalty, and faith."],["ORNAMENT WAS PART OF THE MESSAGE","Text, animal art, crosses, and layout worked together."]],
+  diagram:{title:"WHAT A RUNESTONE COULD DO",center:"RUNESTONE",nodes:["REMEMBER","CLAIM","DISPLAY","DATE","IDENTIFY","BELIEVE"]}
+},
+"runes/runes-and-magic":{
+  kicker:"WRITING • PROTECTION • CURSES • RITUAL",
+  facts:[["True","Some inscriptions are explicitly magical"],["False","Not every rune was a magic symbol"],["Contexts","Amulets • objects • literary spells"],["Method","Read the inscription before assigning meaning"]],
+  callouts:[["MAGIC EXISTED","Protective and ritual inscriptions are part of the historical record."],["WRITING CAME FIRST","Runes also recorded names, ownership, memorials, trade, jokes, and prayers."],["MYSTERIOUS ≠ MAGICAL","An unreadable sequence may simply be damaged or linguistically difficult."]],
+  diagram:{title:"RUNES IN CONTEXT",center:"RUNES",nodes:["WRITING","MAGIC","MEMORY","PRAYER","OWNERSHIP","GRAFFITI"]}
+},
+"sagas/njals-saga":{
+  kicker:"LAW • FEUD • HONOR • CATASTROPHE",
+  facts:[["Setting","Medieval Iceland remembering the Saga Age"],["Core tension","Law versus revenge"],["Major figures","Njáll • Gunnar • Hallgerður and others"],["Why it matters","One of the most complex Icelandic sagas"]],
+  callouts:[["THE COURTROOM MATTERS","Legal procedure is as important as combat."],["THE FEUD ESCALATES","Small insults and obligations accumulate until peaceful solutions collapse."],["KNOWING IS NOT ESCAPING","Njáll's wisdom cannot save everyone from the system around them."]],
+  diagram:{title:"THE ENGINE OF NJÁLS SAGA",center:"FEUD",nodes:["HONOR","LAW","KINSHIP","REVENGE","MARRIAGE","POLITICS"]}
+},
+"sagas/volsungs-dragons-and-cursed-gold":{
+  kicker:"DRAGON • HEROISM • OATHS • CURSED GOLD",
+  facts:[["Hero","Sigurd"],["Monster","Fáfnir"],["Treasure","The cursed Rhine gold tradition"],["Legacy","Eddic poetry • Völsunga saga • later Germanic legend"]],
+  callouts:[["THERE IS NO SINGLE VERSION","The story survives in multiple poems, sagas, carvings, and continental traditions."],["THE DRAGON IS ONLY THE BEGINNING","Killing Fáfnir does not end the tragedy."],["HEROISM HAS A COST","Oaths, pride, love, betrayal, and treasure destroy the people around the legend."]],
+  diagram:{title:"THE VÖLSUNG CYCLE",center:"SIGURD",nodes:["FÁFNIR","BRYNHILDR","GUÐRÚN","REGIN","CURSED GOLD","REVENGE"]}
 }
 };
 export const getArticleVisual=(category,slug)=>articleVisuals[category+'/'+slug]||null;
