@@ -480,7 +480,23 @@ const expansionArticles=[
 ["Fornaldarsögur Norðurlanda","Old Norse legendary-saga studies"]]
 ].map(([category,slug,tag,title,summary,sections,sources])=>({category,slug,tag,title,summary,sections,sources}));
 
-const baseArticles=[...coreArticles,...moreArticles,...expansionArticles];
+const qaArticles=[
+{
+category:"mythology",slug:"giants-and-jotnar",tag:"JÖTNAR",title:"Giants and Jötnar — The Wild Powers Beyond the Gods",
+summary:"Enemies, ancestors, spouses, rivals, and forces of the wild world — the jötnar are far more complicated than simple fantasy giants.",
+sections:[
+["Not just oversized monsters","The Old Norse word jötunn does not describe one uniform race of huge beings. Some jötnar are monstrous, some look fully human, some are wise, some are beautiful, and some marry or have children with gods."],
+["The gods are entangled with them","The boundary between gods and jötnar is not a clean species line. Odin descends from jötunn ancestry, Thor's mother Jörð is commonly treated as a giantess or jötunn figure, and several gods form relationships with jötnar."],
+["Order and the outside world","Stories often place jötnar in Jötunheimr or in mountains, wilderness, and other spaces beyond the protected human and divine center. They frequently represent powers that the gods bargain with, steal from, marry, outwit, or fight."],
+["Thor and the jötnar","Thor is the most famous opponent of giants, but even his stories are not simply good-versus-evil battles. Hospitality, contests, deception, cosmic boundaries, and dangerous exchanges often matter as much as brute force."],
+["At Ragnarök","Some jötnar and related enemies stand against the gods during Ragnarök, but the mythology never reduces every jötunn to a member of one evil army. Their roles vary enormously from story to story."],
+["A translation problem","English 'giant' is convenient but misleading because it makes size seem like the defining feature. Keeping the Old Norse term jötunn visible helps preserve the stranger, broader category found in the sources."]
+],
+sources:["Poetic Edda","Prose Edda","Skáldskaparmál","Vafþrúðnismál","Þrymskviða"]
+}
+];
+
+const baseArticles=[...coreArticles,...moreArticles,...expansionArticles,...qaArticles];
 
 export const articles=baseArticles.map(a=>{
   const extra=
