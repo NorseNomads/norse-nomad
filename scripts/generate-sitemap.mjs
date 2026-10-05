@@ -3,10 +3,11 @@ import { ancestryArticles } from '../src/ancestry.js';
 import { writeFile, mkdir } from 'node:fs/promises';
 
 const base='https://norsenomad.com';
+const mythFactPaths=['/myth-vs-fact',...['/myth-vs-fact/horned-helmets','/myth-vs-fact/everyone-was-a-viking','/myth-vs-fact/valhalla-was-viking-heaven','/myth-vs-fact/berserkers-were-invincible','/myth-vs-fact/blood-eagle','/myth-vs-fact/runes-were-mainly-magic','/myth-vs-fact/shieldmaidens-were-common-armies','/myth-vs-fact/vikings-were-dirty']];
 const staticPaths=['/','/explore','/ancestry','/mythology','/history','/runes','/sagas','/translator','/books','/books/best-norse-mythology-books-for-beginners','/books/advanced-norse-mythology-books','/books/best-books-on-runes','/books/best-saga-translations','/books/best-viking-age-history-books','/blog','/shop','/about','/contact','/thanks','/sources','/privacy','/terms'];
 const articlePaths=articles.map(a=>`/${a.category}/${a.slug}`);
 const ancestryPaths=ancestryArticles.map(a=>`/ancestry/${a.slug}`);
-const paths=[...staticPaths,...articlePaths,...ancestryPaths];
+const paths=[...staticPaths,...mythFactPaths,...articlePaths,...ancestryPaths];
 const today=new Date().toISOString().slice(0,10);
 const xml=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(p=>`  <url><loc>${base}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`;
 await mkdir(new URL('../public/',import.meta.url),{recursive:true});
