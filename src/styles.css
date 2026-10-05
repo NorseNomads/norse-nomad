@@ -712,3 +712,51 @@ html,body{max-width:100%;overflow-x:hidden}
   .freyja-title-block h2{font-size:24px}
   .freyja-title-block p{font-size:19px!important}
 }
+
+/* Books & Reading */
+.books-home{padding:78px 6vw 105px;max-width:1260px;margin:auto}
+.books-intro{max-width:850px;margin-bottom:42px}
+.books-intro small,.book-guide-head small,.book-pick small,.book-advice small{font:700 10px/1.2 Arial,sans-serif;letter-spacing:.16em;color:#8f4f38}
+.books-intro h2{font-family:'Bebas Neue',Impact,sans-serif;font-size:clamp(48px,6vw,78px);line-height:.95;margin:10px 0 14px;color:#101815}
+.books-intro p{font:22px/1.5 'Cormorant Garamond',Georgia,serif;color:#3f4742;max-width:760px}
+.books-directory{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.book-shelf{display:flex;flex-direction:column;min-height:245px;padding:25px;background:#eee2c4;border:1px solid #b09b72;box-shadow:0 8px 18px rgba(42,33,21,.08)}
+.book-shelf small{font:700 9px/1 Arial,sans-serif;letter-spacing:.16em;color:#8f4f38}
+.book-shelf h3{font:31px/1.02 'Cormorant Garamond',Georgia,serif;margin:12px 0 10px;color:#173d36}
+.book-shelf p{font:16px/1.55 Georgia,serif;color:#4f514c}
+.book-shelf b{margin-top:auto;font:700 9px/1 Arial,sans-serif;letter-spacing:.13em}
+.book-shelf.planned{background:#d0d0ca;border-color:#aaa}
+.book-shelf:hover:not(.planned){transform:translateY(-2px)}
+.affiliate-note{margin-top:34px;padding:20px 23px;background:#17241f;color:#ece8dc;border-left:4px solid #cba46e}
+.affiliate-note b{font:700 10px/1 Arial,sans-serif;letter-spacing:.15em;color:#d7b47e}
+.affiliate-note p{font:16px/1.55 Georgia,serif;color:#ddd9cf;margin:8px 0 0}
+
+.book-guide{max-width:1080px;margin:auto;padding:72px 6vw 105px}
+.book-guide-head{max-width:860px;margin-bottom:42px}
+.book-guide-head h1{font-family:'Bebas Neue',Impact,sans-serif;font-size:clamp(58px,7vw,96px);line-height:.9;margin:12px 0 18px;color:#101815}
+.book-guide-head>p{font:24px/1.45 'Cormorant Garamond',Georgia,serif;color:#3f4742;max-width:790px}
+.book-list{display:grid;gap:18px}
+.book-pick{display:grid;grid-template-columns:78px 1fr;gap:24px;padding:28px;background:#e8dcc0;border:1px solid #b29e76}
+.book-pick-feature{grid-template-columns:1fr;background:#14231e;color:#f0ece1;border-color:#344b41;margin-bottom:20px;padding:34px}
+.book-pick-feature h2,.book-pick-feature p{color:#f0ece1!important}
+.book-pick h2{font:38px/1 'Cormorant Garamond',Georgia,serif;margin:8px 0 3px;color:#173d36}
+.book-pick>div>p{font:17px/1.55 Georgia,serif;color:#444943}
+.book-author{margin:0 0 14px!important;font-style:italic}
+.book-number{font:48px/1 'Bebas Neue',Impact,sans-serif;color:#8d8068}
+.book-tags{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.book-tags span{padding:7px 9px;background:#173d36;color:#f3efe5;font:700 9px/1 Arial,sans-serif;letter-spacing:.09em}
+.book-pick-feature .book-tags span{background:#d8c69e;color:#17201c}
+.book-caution{font-size:14px!important;font-style:italic;opacity:.82}
+.book-buy{display:inline-block;margin-top:8px;border:1px solid #173d36;padding:12px 14px;font:700 10px/1 Arial,sans-serif;letter-spacing:.12em;color:#173d36}
+.book-pick-feature .book-buy{border-color:#d8c69e;color:#f1e8cf}
+.book-advice{margin:28px 0 0;padding:30px;border-top:3px solid #173d36;background:#cecfc8}
+.book-advice h2{font:40px/1 'Bebas Neue',Impact,sans-serif;margin:8px 0 10px;color:#173d36}
+.book-advice p{font:20px/1.5 'Cormorant Garamond',Georgia,serif;color:#38403b}
+@media(max-width:900px){.books-directory{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){
+ .books-home,.book-guide{padding:58px 22px 80px}
+ .books-directory{grid-template-columns:1fr}
+ .book-pick{grid-template-columns:1fr;padding:22px}
+ .book-number{font-size:38px}
+ .book-guide-head h1{font-size:58px}
+}
