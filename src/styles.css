@@ -494,3 +494,16 @@ html,body{max-width:100%;overflow-x:hidden}
   .immersive-copy h1{font-size:62px}
   .immersive-copy p{font-size:19px}
 }
+
+/* Temporary clean Freyja hero while dedicated artwork is rebuilt */
+.visual-ref .immersive-copy h1{
+  font-size:clamp(58px,7vw,94px);
+  line-height:.9;
+  max-width:9ch;
+}
+.visual-ref .immersive-copy{
+  width:min(650px,72%);
+}
+@media(max-width:560px){
+  .visual-ref .immersive-copy h1{font-size:54px}
+}
