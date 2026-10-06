@@ -1,11 +1,15 @@
 export const articleVisuals={
 "mythology/odin-wanderer-king-seeker":{
+  hero:"/images/odin.webp",
+  heroPosition:"center 38%",
   kicker:"WISDOM • WAR • POETRY • MAGIC",
   facts:[["Role","Ruler among the Æsir"],["Symbols","Gungnir • ravens • wolves"],["Linked to","Valhalla • runes • seiðr"],["Key sources","Hávamál • Völuspá • Prose Edda"]],
   callouts:[["HUGINN & MUNINN","Thought and Memory — Odin's ravens gather news from across the worlds."],["GERI & FREKI","The wolves associated with Odin in Grímnismál."],["THE PRICE OF WISDOM","One eye for wisdom; nine nights on the tree for the runes."]],
   diagram:{title:"ODIN'S WEB OF POWER",center:"ODIN",nodes:["RUNES","VALHALLA","POETRY","SEIÐR","WAR","RAVENS"]}
 },
 "mythology/thor-defender-of-gods-and-humans":{
+  hero:"/images/thor.webp",
+  heroPosition:"center 38%",
   kicker:"THUNDER • PROTECTION • STRENGTH",
   facts:[["Weapon","Mjölnir"],["Animals","Tanngrisnir • Tanngnjóstr"],["Great foe","Jörmungandr"],["Key sources","Þrymskviða • Hymiskviða • Prose Edda"]],
   callouts:[["MJÖLNIR","Weapon, sacred object, and a symbol of protection."],["THE GOATS","Thor's chariot is pulled by two goats, not horses."],["THE WORLD-SERPENT","Thor and Jörmungandr meet repeatedly before Ragnarök."]],
