@@ -5,7 +5,7 @@ import { sagasEnrichment } from './sagas-enrichment.js';
 const coreArticles=[
 {
 category:"mythology",slug:"odin-wanderer-king-seeker",tag:"ODIN",title:"Odin — Wanderer, King, Seeker",
-summary:"War, poetry, magic, ravens, sacrifice, and an obsessive search for knowledge.",
+summary:"A restless wanderer who sacrifices an eye, gathers news through his ravens, and risks everything for knowledge.",
 sections:[
 ["The god who keeps searching","Odin is not simply a war god or a king of the gods. In surviving Norse sources he is restless, deceptive, learned, dangerous, and willing to pay terrible prices for knowledge. He sacrifices an eye for wisdom, hangs on the world tree to gain runes, and repeatedly wanders in disguise among gods and humans."],
 ["Poetry, death, and power","Odin is closely tied to elite warrior culture, the dead, prophecy, poetry, and ecstatic forms of knowledge. Valhalla belongs to him, yet not every fallen warrior goes there. His ravens Huginn and Muninn and wolves Geri and Freki reinforce the image of a ruler whose power depends on information, memory, and the battlefield."],
