@@ -15,7 +15,7 @@ sources:["Poetic Edda","Snorri Sturluson, Prose Edda","Hávamál"]
 },
 {
 category:"mythology",slug:"thor-defender-of-gods-and-humans",tag:"THOR",title:"Thor — Defender of Gods and Humans",
-summary:"Thunder, strength, Mjölnir, giants, and one of the most widely honored gods.",
+summary:"Mjölnir, battles with giants, and a protector widely honored across the Norse world.",
 sections:[
 ["A god of force and protection","Thor is the red-bearded thunder god who repeatedly confronts giants and threats to the ordered world. His hammer Mjölnir is both a weapon and a sacred object, associated with protection, blessing, and consecration."],
 ["More than a comic strongman","The surviving stories often give Thor blunt humor and an enormous appetite, but archaeology suggests his importance was serious. Hammer amulets became common in parts of Scandinavia during the conversion period, likely as visible statements of religious identity."],
@@ -540,3 +540,4 @@ export const articles=baseArticles.map(a=>{
 
 export const byCategory=(category)=>articles.filter(a=>a.category===category);
 export const findArticle=(category,slug)=>articles.find(a=>a.category===category&&a.slug===slug);
+
