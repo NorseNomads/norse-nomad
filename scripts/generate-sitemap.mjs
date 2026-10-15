@@ -10,8 +10,7 @@ const staticPaths=['/','/quiz','/choose-your-fate','/story-hall','/story-hall/th
 const articlePaths=articles.map(a=>`/${a.category}/${a.slug}`);
 const ancestryPaths=ancestryArticles.map(a=>`/ancestry/${a.slug}`);
 const paths=[...staticPaths,...blogPaths,...folklorePaths,...mythFactPaths,...articlePaths,...ancestryPaths];
-const today=new Date().toISOString().slice(0,10);
-const xml=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(p=>`  <url><loc>${base}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`;
+const xml=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(p=>`  <url><loc>${base}${p}</loc></url>`).join('\n')}\n</urlset>\n`;
 await mkdir(new URL('../public/',import.meta.url),{recursive:true});
 await writeFile(new URL('../public/sitemap.xml',import.meta.url),xml,'utf8');
 console.log(`Generated sitemap with ${paths.length} URLs.`);
