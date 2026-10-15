@@ -1,0 +1,28 @@
+name: Validate Norse Nomad site
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build site and generate sitemap
+        run: npm run build
+      - name: Validate output
+        run: |
+          test -s dist/index.html
+          test -s dist/sitemap.xml
+          grep -q 'https://norsenomad.com/runes/younger-futhark' dist/sitemap.xml
+          if grep -q '<lastmod>' dist/sitemap.xml; then
+            echo 'Unexpected sitemap lastmod: only include verified content dates.'
+            exit 1
+          fi
