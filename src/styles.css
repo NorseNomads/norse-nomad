@@ -1212,3 +1212,13 @@ footer{align-items:start}
 .folklore-next-nav a strong{font-size:1.2rem}
 .folklore-next-nav a:hover{border-color:#e7c486;background:#2e3b30}
 @media(max-width:600px){.site-search-strip{padding:10px 12px}.site-search-strip label{width:100%;text-align:center}.site-search-strip input{min-width:0}.folklore-next-nav{grid-template-columns:1fr}}
+
+/* Shared end-of-page navigation */
+.keep-exploring{padding:48px max(20px,calc((100vw - 1180px)/2));background:linear-gradient(140deg,#101c19,#1c2b25);border-top:1px solid #86734f;color:#eee0c6}
+.keep-exploring-head small{color:#d9b67c;font-size:.75rem;font-weight:800;letter-spacing:.15em}
+.keep-exploring-head h2{margin:9px 0;font-size:clamp(1.6rem,3vw,2.4rem)}
+.keep-exploring-head p{margin:0 0 24px;color:#d1d2c7}
+.keep-exploring-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.keep-exploring-links a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px;border:1px solid #847452;background:#27352e;color:#f3e4c8;text-decoration:none;font-weight:750;letter-spacing:.035em}
+.keep-exploring-links a:hover{background:#39483c;border-color:#d8b878}
+.keep-exploring-links a:focus-visible{outline:3px solid #e9c88d;outline-offset:2px}
