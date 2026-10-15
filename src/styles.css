@@ -1198,3 +1198,17 @@ footer{align-items:start}
 .oath-promo-button:focus-visible,.oath-hero-button:focus-visible{outline:3px solid #f2d79a;outline-offset:3px}
 .home-hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
 @media(max-width:600px){.oath-site-promo{padding:12px 14px}.oath-site-promo-copy{font-size:.8rem}.oath-promo-button{width:100%;max-width:320px}.home-hero-actions{align-items:stretch;flex-direction:column}.oath-hero-button{font-size:.72rem;text-align:center}}
+
+/* Site-wide search and Dark Folklore reading flow */
+.site-search-strip{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;padding:11px 20px;background:#101a19;border-bottom:1px solid #4c5546;color:#e6d5b2}
+.site-search-strip label{font-size:.75rem;font-weight:800;letter-spacing:.12em}
+.site-search-strip input,.mobile-search-form input{min-width:170px;max-width:420px;flex:1;padding:10px 12px;border:1px solid #8a8065;border-radius:3px;background:#f3f0e8;color:#15201d;font:inherit}
+.site-search-strip button,.mobile-search-form button{padding:10px 15px;border:1px solid #b99860;background:#5a4329;color:#fff0cf;font-weight:800;cursor:pointer}
+.mobile-search-form{display:flex;gap:7px;padding:12px 14px}
+.mobile-search-form input{min-width:0;width:100%}
+.folklore-next-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:38px 0 24px}
+.folklore-next-nav a{display:flex;flex-direction:column;gap:9px;padding:19px;border:1px solid #8b7856;background:linear-gradient(135deg,#14221e,#263329);color:#f5e5c7;text-decoration:none}
+.folklore-next-nav a small{color:#dfbd7b;letter-spacing:.11em;font-size:.75rem;font-weight:800}
+.folklore-next-nav a strong{font-size:1.2rem}
+.folklore-next-nav a:hover{border-color:#e7c486;background:#2e3b30}
+@media(max-width:600px){.site-search-strip{padding:10px 12px}.site-search-strip label{width:100%;text-align:center}.site-search-strip input{min-width:0}.folklore-next-nav{grid-template-columns:1fr}}
