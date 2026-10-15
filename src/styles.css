@@ -1276,3 +1276,10 @@ footer{align-items:start}
 .creator-profile .creator-note{font-size:.85rem;color:#526673}
 footer>small a{color:inherit;text-underline-offset:3px}
 @media(max-width:600px){.creator-profile{padding:22px 18px;margin-top:30px}}
+
+/* Author book editions */
+.creator-profile li{margin:0 0 18px}
+.creator-book-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:5px}
+.creator-book-links a{color:#245c7c;font-size:.92rem;font-weight:700;text-underline-offset:3px}
+.creator-book-links a:hover{color:#102e42}
+.creator-book-status{font-size:.86rem;color:#526673;font-style:italic;margin-top:5px}
