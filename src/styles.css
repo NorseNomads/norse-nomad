@@ -1188,3 +1188,13 @@ footer{align-items:start}
 .article-product-link p{font:16px/1.6 Georgia,serif;color:#424a44;margin:0 0 16px}
 .article-product-link a{display:inline-block;background:#173d36;color:#fff;padding:12px 16px;font:700 11px Arial,sans-serif;letter-spacing:.08em}
 .article-product-link span{display:block;margin-top:12px;font:12px/1.5 Arial,sans-serif;color:#555e58}
+
+/* Oath & Thorn: site-wide RPG promotion and homepage CTA */
+.oath-site-promo{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 24px;padding:12px 22px;background:linear-gradient(115deg,#101c1a,#26322a 52%,#121d1b);border-block:1px solid #9c8052;color:#f1e5ce;text-align:center}
+.oath-site-promo-copy{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:8px 16px;font-size:.88rem;letter-spacing:.02em}
+.oath-site-promo-copy b{color:#e5c78c;letter-spacing:.12em}
+.oath-promo-button,.oath-hero-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 17px;border:1px solid #c6a46a;border-radius:3px;background:linear-gradient(145deg,#6a4f2f,#3b2b1c);box-shadow:inset 0 1px 0 #f3d6a955,0 3px 12px #0005;color:#fff1cf!important;text-decoration:none!important;font-weight:800;font-size:.78rem;letter-spacing:.08em;transition:filter .2s,transform .2s}
+.oath-promo-button:hover,.oath-hero-button:hover{filter:brightness(1.2);transform:translateY(-1px)}
+.oath-promo-button:focus-visible,.oath-hero-button:focus-visible{outline:3px solid #f2d79a;outline-offset:3px}
+.home-hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+@media(max-width:600px){.oath-site-promo{padding:12px 14px}.oath-site-promo-copy{font-size:.8rem}.oath-promo-button{width:100%;max-width:320px}.home-hero-actions{align-items:stretch;flex-direction:column}.oath-hero-button{font-size:.72rem;text-align:center}}
