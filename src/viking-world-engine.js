@@ -113,7 +113,8 @@ const EVENT_CARDS=[
     {label:'Keep stores for the lean days',delta:{morale:-3,wood:3},text:'The villagers repair the storehouse and save what they can.'}
   ]}
 ];
-export const getEvent=game=>EVENT_CARDS.find(e=>e.id===game.event)||null;
+// The initial visit has no save yet. Event lookup must not throw while rendering onboarding.
+export const getEvent=game=>game?.event?(EVENT_CARDS.find(e=>e.id===game.event)||null):null;
 export function takeAction(game,id){
   if(!game)return null;
   if(game.event)return {...game,feedback:'The village awaits your decision. Resolve the event first.'};
