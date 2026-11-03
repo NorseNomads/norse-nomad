@@ -1,0 +1,43 @@
+import { readFile, access } from 'node:fs/promises';
+import { join } from 'node:path';
+
+const dist = new URL('../dist/', import.meta.url);
+const root = new URL('../', import.meta.url);
+const base = 'https://norsenomad.com';
+const sitemap = await readFile(new URL('sitemap.xml', dist), 'utf8');
+const routes = [...sitemap.matchAll(/<loc>(https:\/\/norsenomad\.com[^<]+)<\/loc>/g)]
+  .map(m => m[1].slice(base.length));
+
+function check(condition, message) {
+  if (!condition) throw Error('SEO check failed: ' + message);
+}
+check(routes.includes('/') && routes.includes('/rune-reference'), 'sitemap missing homepage or rune reference');
+check(new Set(routes).size === routes.length, 'duplicate sitemap URLs');
+
+for (const route of [...routes, '/search', '/thanks']) {
+  const file = route === '/' ? 'index.html' : route === '/rune-reference' ? 'rune-reference.html' : route.slice(1) + '.html';
+  let html;
+  try { html = await readFile(new URL(file, dist), 'utf8'); }
+  catch { throw Error('Missing prerendered page for ' + route + ': ' + file); }
+
+  const url = base + route;
+  const canonicals = [...html.matchAll(/<link\b[^>]*\brel="canonical"[^>]*>/gi)];
+  check(canonicals.length === 1, route + ' needs exactly one canonical');
+  check(canonicals[0][0].includes('href="' + url + '"'), route + ' canonical mismatch');
+  check(/<title>[^<]+<\/title>/i.test(html), route + ' missing title');
+  check(/<meta name="description" content="[^"]+"/i.test(html), route + ' missing description');
+  if (route !== '/rune-reference') {
+    check(html.includes('<meta property="og:url" content="' + url + '">'), route + ' Open Graph URL mismatch');
+    check(html.includes('<meta name="robots" content="' + ((route === '/search' || route === '/thanks') ? 'noindex,follow' : 'index,follow') + '">'), route + ' robots mismatch');
+    check(html.includes('<script type="application/ld+json" data-norse-schema>'), route + ' structured data missing');
+  }
+}
+
+let redirects = false;
+try { await access(new URL('_redirects', dist)); redirects = true; } catch {}
+check(!redirects, 'catch-all _redirects overrides route-specific HTML on Cloudflare Pages');
+
+const app = await readFile(join(root.pathname, 'src/main.jsx'), 'utf8');
+check((app.match(/https:\/\/www\.instagram\.com\/norsenomadviking\//g) || []).length >= 2, 'Instagram must appear in mobile menu and footer');
+check(app.includes('<a href="/rune-reference">Free Rune Chart</a>'), 'rune chart link must be extensionless');
+console.log('SEO checks passed: ' + routes.length + ' sitemap URLs; mobile and desktop Instagram links; canonical, Open Graph, schema, index status and Cloudflare routing.');
