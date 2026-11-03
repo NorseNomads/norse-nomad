@@ -15,6 +15,7 @@ const sitemap = await readFile(new URL('sitemap.xml', dist), 'utf8');
 
 const pages = {
   '/': ['Norse Nomad — Myth • History • Runes • Sagas', 'Explore Norse mythology, Viking-Age history, runes, sagas, language, archaeology, and the evidence behind the stories.'],
+  '/viking-world': ['The Living Viking World — Skeldvik', 'Build and grow a Viking-inspired settlement, make meaningful choices, explore the fjord, and uncover a hidden mystery.'],
   '/mythology': ['Norse Mythology — Gods, Monsters, Magic & Ragnarök', 'Explore Norse gods, giants, dwarfs, monsters, magic, the afterlife, Yggdrasil, and Ragnarök.'],
   '/history': ['Viking-Age History — Ships, Raiders, Trade & Daily Life', 'Explore Viking ships, raiders, trade, settlements, warfare, burials, daily life, Dublin, Vinland, and Norse-Gaels.'],
   '/runes': ['Runes — Futhark, Inscriptions, Magic & Writing', 'Explore Elder and Younger Futhark, runestones, inscriptions, runic graffiti, amulets, bind runes, and historical rune magic.'],
