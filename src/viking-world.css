@@ -1,0 +1,179 @@
+/* Skeldvik — scoped so the existing Norse Nomad design remains untouched. */
+.vw{background:#081724;color:#e9e7dc;font-family:Arial,sans-serif;isolation:isolate}
+.vw *{box-sizing:border-box}
+.vw button,.vw input{font:inherit}
+.vw button{cursor:pointer}
+.vw button:disabled{cursor:not-allowed}
+.vw a{color:inherit}
+.vw h1,.vw h2,.vw h3,.vw p{margin-top:0}
+.vw h1,.vw h2,.vw h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.08}
+.vw :is(a,button,input):focus-visible,.vw-article-clue :is(a,button):focus-visible{outline:3px solid #ffe0a3;outline-offset:4px}
+.vw-kicker{display:block;color:#d8b681;text-transform:uppercase;letter-spacing:.16em;font-size:10px;font-weight:800;line-height:1.5}
+.vw-hero{min-height:315px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:56px max(22px,calc((100vw - 1290px)/2));position:relative;overflow:hidden;background:radial-gradient(ellipse at 92% 12%,#8a795537,transparent 38%),linear-gradient(116deg,#0b1b2a 15%,#243b44 74%,#0b1724);border-bottom:1px solid #8a795556}
+.vw-hero:before{content:'';position:absolute;inset:0;background-image:linear-gradient(110deg,transparent 0%,#b5a0770a 50%,transparent 83%);pointer-events:none}
+.vw-hero-text{max-width:720px;position:relative;z-index:2}
+.vw-hero h1{margin:10px 0 7px;font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.09em;font-size:clamp(72px,11vw,150px);font-weight:400;line-height:.85;color:#f6ede0;text-shadow:0 10px 25px #0006}
+.vw-hero h1 span{color:#c8a76d}
+.vw-hero p{font:clamp(18px,2vw,27px)/1.35 'Cormorant Garamond',Georgia,serif;color:#e0e1d9;max-width:660px;margin:20px 0}
+.vw-hero-meta{display:flex;flex-wrap:wrap;gap:10px 20px;font-size:10px;color:#afc5c3;font-weight:700;letter-spacing:.1em}
+.vw-hero-mark{font:clamp(80px,12vw,180px)/1 Georgia,serif;color:#d1aa7040;transform:rotate(-12deg);white-space:nowrap}
+.vw-dashboard{display:grid;grid-template-columns:minmax(160px,1fr) minmax(420px,2.5fr) minmax(125px,.65fr);align-items:center;gap:24px;padding:21px max(20px,calc((100vw - 1290px)/2));border-bottom:1px solid #526674; background:#122838}
+.vw-day strong{display:block;font:30px/1.05 'Cormorant Garamond',Georgia,serif;white-space:nowrap;margin:4px 0}
+.vw-day strong span{color:#8e9c9a}
+.vw-day small{font-size:11px;color:#b9cbc8}
+.vw-resources{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.vw-resource{display:flex;align-items:center;gap:9px;border:1px solid #516b74;background:#1a3442;border-radius:9px;padding:10px 13px}
+.vw-resource>span{color:#e1c495;font:28px/1 Georgia,serif}
+.vw-resource small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#b4c6c5}
+.vw-resource strong{display:block;font-size:19px;line-height:1.2;color:white}
+.vw-morale strong{display:block;font-size:22px;margin:4px 0}
+.vw-meter{height:5px;border-radius:6px;background:#324b4c;overflow:hidden}
+.vw-meter>span{display:block;background:linear-gradient(90deg,#a77b50,#c8c88a,#82ad96);height:100%;transition:width .2s}
+.vw-onboard{max-width:1290px;margin:0 auto;padding:30px 22px;background:#0d2534;border-bottom:1px solid #38505b}
+.vw-onboard-label{font-size:10px;color:#c5a36c;font-weight:800;letter-spacing:.19em;margin-bottom:14px}
+.vw-onboard>label{display:block;font:26px 'Cormorant Garamond',Georgia,serif;margin-bottom:10px}
+.vw-onboard input{border:1px solid #708893;background:#e8e9e2;color:#152a32;padding:12px 16px;border-radius:7px;width:min(100%,360px);font-size:16px;margin-bottom:22px}
+.vw-fieldlabel{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.15em;color:#bdc8c4;margin-bottom:11px}
+.vw-roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.vw-role{display:flex;align-items:flex-start;text-align:left;flex-direction:column;gap:6px;padding:17px;background:#193846;border:1px solid #496674;border-radius:10px;min-height:135px;color:#e6ece7}
+.vw-role span{font-size:28px;color:#d7b57a}
+.vw-role strong{font:24px/1 'Cormorant Garamond',Georgia,serif}
+.vw-role small{font-size:11px;line-height:1.5;color:#bac9c7}
+.vw-role:hover,.vw-role.is-selected{border-color:#e3c083;background:#314a50;box-shadow:inset 0 0 0 1px #caa978}
+.vw-primary{display:inline-flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;background:#cfab72;color:#17242a;border:1px solid #f0d7a5;padding:13px 18px;border-radius:7px;font-weight:800;text-decoration:none;box-shadow:0 3px 0 #88683e;font-size:13px}
+.vw-primary:hover{background:#efd1a0;color:#17242a}
+.vw-primary:disabled{background:#627378;color:#cbd5d4;box-shadow:none;opacity:.7}
+.vw-begin{margin-top:20px;min-width:230px}
+.vw-local-hint{display:block;color:#9eb1b5;font-size:11px;margin-top:14px}
+.vw-game-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr);gap:0;max-width:1500px;margin:0 auto;min-height:570px;border-left:1px solid #2a4856;border-right:1px solid #2a4856}
+.vw-map-wrap{min-width:0;background:#152b31;display:flex;flex-direction:column}
+.vw-map-top{height:40px;background:#162e3c;color:#d4d5c6;display:flex;align-items:center;justify-content:space-between;padding:0 19px;font-size:9px;font-weight:800;letter-spacing:.16em;border-bottom:1px solid #658081}
+.vw-map{position:relative;aspect-ratio:1000/640;min-height:430px;overflow:hidden;box-shadow:inset 0 0 120px #031317a5}
+.vw-map-art{display:block;width:100%;height:100%;position:absolute;inset:0}
+.vw-map:after{content:'';pointer-events:none;position:absolute;inset:0;background:linear-gradient(0deg,#081b25c9 0%,transparent 19%,transparent 82%,#081b2566 100%);box-shadow:inset 0 0 85px #09202b9c}
+.vw-map-spot{position:absolute;z-index:3;transform:translate(-50%,-50%);display:flex;align-items:center;flex-direction:column;gap:4px;background:transparent;border:0;color:#fff;text-align:center;padding:4px;min-width:66px}
+.vw-map-glyph{width:48px;height:48px;display:grid;place-items:center;border:2px solid #c6ae79;border-radius:50%;color:#f4e0b5;background:#152f38de;font:25px/1 Georgia,serif;box-shadow:0 3px 15px #081923c2,0 0 0 4px #cbaa6245;transition:background .18s,transform .18s}
+.vw-map-label{display:block;max-width:123px;padding:5px 7px;background:#102a35ea;border:1px solid #c6ae797a;border-radius:5px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;line-height:1.15;box-shadow:0 4px 14px #001922aa}
+.vw-map-spot:hover .vw-map-glyph,.vw-map-spot.is-active .vw-map-glyph{background:#e2bf86;color:#112832;transform:scale(1.09)}
+.vw-map-spot.is-active .vw-map-label{color:#ffe1a7;border-color:#f5d9a0}
+.vw-map-spot:disabled{opacity:.65}
+.vw-map-spot.is-open .vw-map-glyph{box-shadow:0 0 0 6px #d6b4734d,0 0 35px #e6bd8c}
+.vw-map-rose{position:absolute;left:18px;bottom:50px;z-index:3;font:22px/.85 Georgia,serif;text-align:center;color:#e2d7bc;text-shadow:0 3px 5px #122f37}
+.vw-map-rose span{font-size:35px}
+.vw-map-overlay{position:absolute;bottom:20px;right:25px;z-index:3;text-align:right;color:#d6cfb6;font:28px/.9 'Cormorant Garamond',Georgia,serif;letter-spacing:.15em;text-shadow:0 4px 10px #102333}
+.vw-map-overlay span{font:9px/2 Arial,sans-serif;letter-spacing:.2em}
+.vw-panel{border-left:1px solid #456371;background:linear-gradient(130deg,#162d3b,#0f222f);min-width:0}
+.vw-panel-inner{padding:29px 27px 23px}
+.vw-panel h2{font-size:clamp(28px,3vw,43px);margin:4px 0 5px;color:#f1e3ca}
+.vw-panel p{color:#bacbca;font-size:14px;line-height:1.65}
+.vw-welcome{padding:40px 32px}
+.vw-welcome p{font:19px/1.5 'Cormorant Garamond',Georgia,serif}
+.vw-welcome .vw-fine{font:12px/1.6 Arial,sans-serif;color:#a9bdb7}
+.vw-placehead{display:flex;align-items:center;gap:13px}
+.vw-placeicon{border:1px solid #987b56;width:50px;height:50px;display:grid;place-items:center;border-radius:50%;font:27px Georgia,serif;color:#e4c68e}
+.vw-placedesc{border-bottom:1px solid #53646a;padding:4px 0 16px;margin-bottom:14px}
+.vw-actionlist{display:grid;gap:8px}
+.vw-action{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#1b3642;border:1px solid #466170;border-radius:8px;padding:11px 12px;color:#eaf0ea;transition:border-color .2s,background .2s}
+.vw-action:not(:disabled):hover{background:#2d4c55;border-color:#d7ae75}
+.vw-action:disabled{opacity:.55}
+.vw-action-symbol{width:33px;height:33px;flex:0 0 33px;border-radius:6px;background:#284954;color:#e1c28f;display:grid;place-items:center;font:20px Georgia,serif}
+.vw-action-copy{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.vw-action-copy strong{font-size:13px;line-height:1.3}
+.vw-action-copy small{font-size:11px;line-height:1.5;color:#bacbc7}
+.vw-action-arrow{color:#cfb88e;font-size:16px}
+.vw-cost,.vw-done{display:block;color:#dfc18b;font-size:10px}
+.vw-workday{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #53646a;margin-top:18px;padding-top:17px}
+.vw-workday strong{display:block;margin-top:5px;color:#f4dca8;font-size:13px;min-height:19px;white-space:pre}
+.vw-event{background:#24394a;border:1px solid #b59162;padding:24px;border-radius:11px}
+.vw-event h2{font-size:35px}
+.vw-event-option{display:flex;width:100%;margin-top:9px}
+.vw-feedback{max-width:1500px;margin:0 auto;border-top:1px solid #354f5d;border-bottom:1px solid #354f5d;background:#1b3340;padding:16px 25px;color:#e7d6b8;font:16px/1.4 'Cormorant Garamond',Georgia,serif}
+.vw-feedback span{color:#d8b875}
+.vw-lower{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(330px,.8fr);gap:24px;padding:37px 28px 25px}
+.vw-storycard,.vw-journal,.vw-honours{padding:28px;background:#102838;border:1px solid #416172;border-radius:13px;box-shadow:0 14px 38px #06151c38}
+.vw-card-heading{display:flex;gap:14px;justify-content:space-between;align-items:start}
+.vw-card-heading h2,.vw-journal h2,.vw-honours h2{margin:8px 0 12px;font-size:clamp(29px,3.4vw,43px);color:#ecd7b4}
+.vw-storycard>p,.vw-journal p,.vw-honours p{color:#bcd0cf;font-size:14px;line-height:1.7}
+.vw-cluecount{white-space:nowrap;color:#f0c88e;background:#294756;border:1px solid #af885d;padding:8px 12px;font-size:12px;border-radius:30px}
+.vw-traces{margin-top:20px;display:grid;gap:10px}
+.vw-trace{display:flex;align-items:center;gap:15px;border:1px dashed #657781;background:#183441;border-radius:9px;padding:14px;color:#bac9c8}
+.vw-trace.found{border-style:solid;border-color:#9ba889;background:#213e42;color:#fff}
+.vw-trace>span{font:28px Georgia,serif;color:#e4bf7d}
+.vw-trace>div{flex:1}
+.vw-trace strong{display:block;font-size:13px;margin-bottom:5px}
+.vw-trace small{display:block;font-size:11px;color:#aebfc2}
+.vw-trace>a{white-space:nowrap;color:#f2d39e;font-size:12px;text-decoration:underline;text-underline-offset:4px}
+.vw-hint{font-style:italic;border-top:1px solid #456373;padding-top:14px;margin-top:22px}
+.vw-sidecol{display:grid;gap:24px;align-content:start}
+.vw-journal ol{margin:15px 0 0;padding-left:21px}
+.vw-journal li{padding:0 0 12px 6px;border-bottom:1px solid #3a515b;margin-bottom:15px}
+.vw-journal li::marker{color:#d4aa75}
+.vw-journal li small{color:#caa97a;font-size:10px;letter-spacing:.1em}
+.vw-journal li p{margin:6px 0;color:#d5dfd9;font-size:13px}
+.vw-badges{display:flex;flex-wrap:wrap;gap:8px}
+.vw-badges span{background:#294449;border:1px solid #977f59;color:#f1d5a8;border-radius:8px;padding:9px 12px;font-size:12px}
+.vw-chamber{margin-top:20px;padding:24px;background:linear-gradient(125deg,#2d393f,#1d3336);border:1px solid #bf9d70;border-radius:9px}
+.vw-chamber h3{font-size:33px;color:#f1cfa0;margin:8px 0}
+.vw-chamber p{font:19px/1.5 'Cormorant Garamond',Georgia,serif;color:#f3e2c7}
+.vw-chamber a{color:#ffdda0;text-decoration:underline;font-size:13px}
+.vw-savebar{max-width:1444px;margin:0 auto;padding:10px 24px 30px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;color:#a4baba;font-size:11px}
+.vw-savebar button{background:transparent;border:1px solid #627782;color:#c3d0ce;border-radius:5px;padding:8px 10px;margin-left:6px}
+.vw-savebar button:hover{border-color:#dfb97f;color:#fff}
+.vw-outro{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(180px,.65fr);gap:40px;background:linear-gradient(100deg,#1b3543,#2c464d);padding:50px max(24px,calc((100vw - 1290px)/2));border-top:1px solid #71828a}
+.vw-outro h2{font-size:clamp(32px,4vw,48px);margin:9px 0}
+.vw-outro p{font-size:14px;line-height:1.7;color:#bacdcd;max-width:640px}
+.vw-outro>div:last-child{display:flex;flex-direction:column;justify-content:center;gap:12px}
+.vw-outro a{display:block;padding:13px 16px;border:1px solid #8d957d;border-radius:7px;background:#283f45;text-decoration:none;font-size:12px;font-weight:800;color:#e8dfc8}
+.vw-outro a:hover{background:#3e5960}
+.vw-article-clue{margin:40px auto 28px;max-width:930px;padding:31px;background:radial-gradient(circle at 92% 40%,#87684238,transparent 35%),#172a35;border:1px solid #b59a6a;color:#eaddc8;border-radius:11px;box-shadow:0 10px 25px #03141d40}
+.vw-article-clue h2{font:600 40px/1 'Cormorant Garamond',Georgia,serif;margin:10px 0}
+.vw-article-clue p{font:18px/1.55 'Cormorant Garamond',Georgia,serif;color:#ddd8c7;margin:0 0 15px}
+.vw-clue-illustration{text-align:center;padding:13px;font:34px Georgia,serif;color:#dbb777;letter-spacing:.8em;margin:8px 0 20px;border-top:1px solid #566a69;border-bottom:1px solid #566a69}
+.vw-clue-illustration span{color:#f0e0bd}
+.vw-article-clue .vw-primary{color:#162a31;text-decoration:none}
+.vw-article-clue .vw-clue-status{font:14px/1.6 Arial,sans-serif;color:#d5ba8b;margin-top:14px}
+.vw-clue-back{font-size:12px;color:#f4d39e;text-decoration:underline;display:inline-block;margin:16px 0 0 16px}
+@media(max-width:1100px){
+  .vw-dashboard{grid-template-columns:1fr 2fr}.vw-morale{grid-column:1/-1}
+  .vw-game-grid{grid-template-columns:1fr}.vw-panel{border-left:0;border-top:1px solid #456371}
+  .vw-map{max-height:650px;min-height:0}
+  .vw-roles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vw-lower{grid-template-columns:1fr 1fr}
+}
+@media(max-width:720px){
+  .vw-hero{min-height:260px;padding:38px 20px}.vw-hero h1{font-size:clamp(70px,16vw,102px)}.vw-hero-mark{display:none}.vw-hero-meta{font-size:9px}
+  .vw-dashboard{display:block;padding:17px 15px}.vw-day{margin-bottom:15px}.vw-day strong{font-size:28px}
+  .vw-resources{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  .vw-resource{padding:9px 7px;gap:4px;min-width:0}.vw-resource>span{font-size:20px}.vw-resource small{font-size:8px}.vw-resource strong{font-size:17px}
+  .vw-morale{margin-top:15px}
+  .vw-onboard{padding:24px 15px}.vw-roles{gap:8px}.vw-role{padding:12px;min-height:135px}
+  .vw-map{aspect-ratio:1000/640;min-height:0}
+  .vw-map-top{font-size:8px;padding:0 11px}
+  .vw-map-glyph{width:38px;height:38px;font-size:20px;box-shadow:0 2px 13px #071e2e,0 0 0 2px #ad955c55}
+  .vw-map-label{font-size:8px;max-width:81px;padding:4px}
+  .vw-map-spot{min-width:47px;padding:0}
+  .vw-map-overlay{font-size:18px;right:10px;bottom:8px}.vw-map-overlay span{font-size:7px}.vw-map-rose{left:10px;bottom:14px;font-size:14px}.vw-map-rose span{font-size:22px}
+  .vw-panel-inner{padding:24px 17px}.vw-panel h2{font-size:33px}
+  .vw-lower{display:block;padding:20px 14px}.vw-sidecol{margin-top:16px}.vw-storycard,.vw-journal,.vw-honours{padding:21px}
+  .vw-card-heading{display:block}.vw-cluecount{display:inline-block;margin-bottom:10px}
+  .vw-outro{display:block;padding:35px 20px}.vw-outro>div:last-child{margin-top:23px}
+  .vw-article-clue{margin:28px 12px;padding:22px}.vw-article-clue h2{font-size:34px}
+}
+@media(max-width:410px){
+  .vw-map-label{display:none}.vw-map-glyph{width:43px;height:43px}
+  .vw-resources{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vw-resource{padding:10px}
+  .vw-trace{flex-wrap:wrap}.vw-trace>a{margin-left:40px}
+  .vw-workday{align-items:stretch;flex-direction:column}
+  .vw-workday .vw-primary{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.vw *{transition:none!important;animation:none!important}}
+
+/* First-class home-page entry point for the Living Viking World. */
+.vw-home-tease{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(170px,.65fr);align-items:center;gap:20px;padding:55px 6vw;background:radial-gradient(ellipse at 79% 25%,#b58a6940,transparent 50%),linear-gradient(120deg,#0f2838,#23445a);border-top:1px solid #5c7685;border-bottom:1px solid #5c7685;color:#f0e8d7}
+.vw-home-tease h2{font:400 clamp(40px,6vw,78px)/.99 'Bebas Neue',Impact,sans-serif;letter-spacing:.04em;margin:12px 0 10px}
+.vw-home-tease p{font:20px/1.45 'Cormorant Garamond',Georgia,serif;max-width:600px;color:#ced8d5;margin:0 0 23px}
+.vw-home-tease a{display:inline-block;padding:14px 19px;border:1px solid #d8b783;color:#f4dfb5;text-decoration:none;border-radius:5px;font-size:11px;font-weight:800;letter-spacing:.1em}
+.vw-home-tease a:hover{background:#38566c}
+.vw-home-tease-sigil{text-align:center;font:60px/1.5 Georgia,serif;color:#cdb68165;letter-spacing:.25em}
+@media(max-width:700px){.vw-home-tease{grid-template-columns:1fr;padding:45px 22px}.vw-home-tease-sigil{display:none}}
