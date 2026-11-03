@@ -108,3 +108,10 @@ test('seasons change predictably and morale/resources stay bounded',()=>{
   for(const value of Object.values(g.resources))assert.ok(value>=0 && value<=999);
   assert.ok(g.morale>=0 && g.morale<=100);
 });
+
+test('first visit without a saved game has no active event and must not crash',()=>{
+  assert.equal(readGame(fakeStorage()),null);
+  assert.equal(getEvent(null),null);
+  assert.equal(getEvent(undefined),null);
+  assert.equal(getEvent(createGame()),null);
+});
