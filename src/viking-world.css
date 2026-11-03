@@ -168,3 +168,12 @@
   .vw-workday .vw-primary{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.vw *{transition:none!important;animation:none!important}}
+
+/* First-class home-page entry point for the Living Viking World. */
+.vw-home-tease{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(170px,.65fr);align-items:center;gap:20px;padding:55px 6vw;background:radial-gradient(ellipse at 79% 25%,#b58a6940,transparent 50%),linear-gradient(120deg,#0f2838,#23445a);border-top:1px solid #5c7685;border-bottom:1px solid #5c7685;color:#f0e8d7}
+.vw-home-tease h2{font:400 clamp(40px,6vw,78px)/.99 'Bebas Neue',Impact,sans-serif;letter-spacing:.04em;margin:12px 0 10px}
+.vw-home-tease p{font:20px/1.45 'Cormorant Garamond',Georgia,serif;max-width:600px;color:#ced8d5;margin:0 0 23px}
+.vw-home-tease a{display:inline-block;padding:14px 19px;border:1px solid #d8b783;color:#f4dfb5;text-decoration:none;border-radius:5px;font-size:11px;font-weight:800;letter-spacing:.1em}
+.vw-home-tease a:hover{background:#38566c}
+.vw-home-tease-sigil{text-align:center;font:60px/1.5 Georgia,serif;color:#cdb68165;letter-spacing:.25em}
+@media(max-width:700px){.vw-home-tease{grid-template-columns:1fr;padding:45px 22px}.vw-home-tease-sigil{display:none}}
