@@ -2,8 +2,9 @@ import React,{useEffect,useState} from 'react';
 import {
   SAVE_KEY,ROLES,SITES,BUILDINGS,ACTIONS,CHAMBER_STORY,
   createGame,readGame,saveGame,clearGame,runeClue,clueCount,getSeason,
-  getEvent,takeAction,endDay,chooseEvent,buildingCost
+  getEvent,takeAction,endDay,chooseEvent,chooseWeekDecision,buildingCost
 } from './viking-world-engine.js';
+import {WEEK_STORY,getWeekChapter,weekDecisionCount} from './viking-world-week.js';
 import './viking-world.css';
 
 const storage=()=>{try{return window.localStorage}catch{return null}};
@@ -14,7 +15,9 @@ const achievementNames={
   'pathfinder':'The First Trace',
   'traces':'Three Traces',
   'first-week':'A Week in Skeldvik',
-  'keeper':'Keeper of the Stone'
+  'keeper':'Keeper of the Stone',
+  'harbor-witness':'Witness to the Unmarked Ship',
+  'seven-stories':'Seven Stories Told'
 };
 const pineTrees=[
   [78,175,1],[135,188,.8],[184,130,1.2],[231,170,.95],[123,297,1],[192,255,1.1],[271,252,.83],
@@ -172,6 +175,39 @@ function Onboarding({onStart}){
     <small className="vw-local-hint">Your journey is saved only in this browser, on this device.</small>
   </form>;
 }
+
+function WeekStory({game,setGame,setSite}){
+  const chapter=getWeekChapter(game);
+  const completed=weekDecisionCount(game);
+  if(!chapter){
+    const arrival=game.week?.choices?.[7];
+    return <section className="vw-week vw-week-after" aria-label="First seven days epilogue">
+      <div className="vw-week-heading"><div><span className="vw-kicker">THE FIRST SEVEN DAYS / AFTERWORD</span><h2>The fjord remembers.</h2></div><span className="vw-week-count">{completed} of 7 choices made</span></div>
+      <p>{arrival?arrival.result:'A week has passed. The fjord holds its secrets, and the choices you made are written in the village chronicle.'}</p>
+      <p>Skeldvik carries on. Follow the three traces to the Sealed Mound, or keep shaping the settlement.</p>
+    </section>;
+  }
+  const cannotPay=choice=>Object.entries(choice.delta).some(([k,v])=>v<0&&k!=='morale'&&(game.resources[k]||0)<-v);
+  const blocked=Boolean(game.event);
+  return <section className="vw-week" aria-label="The first seven days story">
+    <div className="vw-week-heading"><div><span className="vw-kicker">THE FIRST SEVEN DAYS / DAY {chapter.day}</span><h2>{chapter.title}</h2></div><span className="vw-week-count">{completed} of 7 choices made</span></div>
+    <div className="vw-week-progress" aria-label="Seven chapter progress">
+      {WEEK_STORY.map(entry=><span key={entry.day} className={'vw-week-step'+(game.week?.choices?.[entry.day]?' is-done':'')+(entry.day===game.day?' is-today':'')} title={'Day '+entry.day+': '+entry.title}>{entry.day}</span>)}
+    </div>
+    <div className="vw-week-scene">
+      <div className="vw-week-character" aria-hidden="true">{chapter.npc.charAt(0)}</div>
+      <div><span className="vw-kicker">{chapter.npc} / {chapter.role}</span><p>{chapter.scene}</p></div>
+    </div>
+    {chapter.completed?
+      <div className="vw-week-result" role="status"><strong>Your choice: {chapter.decision.label}</strong><p>{chapter.decision.result}</p><small>Your answer is recorded. End the day when you are ready.</small></div>:
+      blocked?<p className="vw-week-prompt">The village faces an urgent event. Resolve it in the actions panel before speaking with {chapter.npc}.</p>:
+      !chapter.ready?<div className="vw-week-task"><div><span className="vw-kicker">TODAY'S OBJECTIVE</span><strong>{chapter.goal}</strong></div><button type="button" onClick={()=>setSite(chapter.site)}>Go to {SITES.find(s=>s.id===chapter.site)?.name} ↓</button></div>:
+      <div className="vw-week-choices"><strong>{chapter.question}</strong><div>{chapter.choices.map((choice,i)=><button className="vw-week-choice" type="button" key={choice.id} disabled={cannotPay(choice)} onClick={()=>setGame(g=>chooseWeekDecision(g,i))}>{choice.label}<span aria-hidden="true">→</span>{cannotPay(choice)&&<small>Not enough supplies</small>}</button>)}</div></div>
+    }
+    {!chapter.completed&&<small className="vw-week-note">Finish today's objective and choose your response before ending the day. You may also skip the chapter by ending the day before completing its objective.</small>}
+  </section>;
+}
+
 function Mystery({game}){
   const clues=[
     {id:'stone',name:'The forest stone',location:'Explore the Standing Stone',href:null},
@@ -226,6 +262,7 @@ export default function VikingWorld(){
       <div className="vw-morale"><span className="vw-kicker">VILLAGE SPIRIT</span><strong>{game.morale}%</strong><div className="vw-meter"><span style={{width:game.morale+'%'}}/></div></div>
     </section>}
     {!game&&<Onboarding onStart={start}/>}
+    {game&&<WeekStory game={game} setGame={setGame} setSite={setSite}/>}
     <div className="vw-game-grid"><SettlementMap site={site} setSite={setSite} game={game}/><ActionPanel game={game} site={site} setGame={setGame}/></div>
     {game&&<>
       <div className="vw-feedback" role="status" aria-live="polite"><span aria-hidden="true">✦</span> {game.feedback}</div>

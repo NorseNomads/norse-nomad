@@ -177,3 +177,39 @@
 .vw-home-tease a:hover{background:#38566c}
 .vw-home-tease-sigil{text-align:center;font:60px/1.5 Georgia,serif;color:#cdb68165;letter-spacing:.25em}
 @media(max-width:700px){.vw-home-tease{grid-template-columns:1fr;padding:45px 22px}.vw-home-tease-sigil{display:none}}
+
+
+/* The First Seven Days — story chapters above the interactive village map. */
+.vw-week{max-width:1500px;margin:0 auto;padding:28px 32px 30px;background:radial-gradient(ellipse at 100% 0,#896f4522,transparent 45%),#132b37;border-bottom:1px solid #61717a}
+.vw-week-heading{display:flex;justify-content:space-between;align-items:start;gap:16px}
+.vw-week-heading h2{font-size:clamp(32px,3.5vw,48px);color:#f4dfbe;margin:7px 0 15px}
+.vw-week-count{color:#e9c997;font-size:12px;white-space:nowrap;background:#263f47;border:1px solid #917954;border-radius:25px;padding:8px 12px}
+.vw-week-progress{display:flex;gap:7px;margin-bottom:20px}
+.vw-week-step{display:grid;place-items:center;flex:1;height:27px;border:1px solid #546874;border-radius:5px;background:#172e3a;color:#93adb0;font-size:11px}
+.vw-week-step.is-done{background:#3b584c;border-color:#a0b58f;color:#f0f4df}
+.vw-week-step.is-today{border:2px solid #e7bf83;color:#ffdfa7;font-weight:bold}
+.vw-week-scene{display:flex;align-items:flex-start;gap:18px;max-width:950px;margin:0 0 18px}
+.vw-week-character{flex:0 0 64px;height:64px;display:grid;place-items:center;font:43px/1 'Cormorant Garamond',Georgia,serif;color:#fae3bb;background:linear-gradient(130deg,#38515a,#192b36);border:2px solid #c9a474;border-radius:50%}
+.vw-week-scene p{color:#e0dfd1;font:20px/1.5 'Cormorant Garamond',Georgia,serif;margin:6px 0 0}
+.vw-week-task,.vw-week-choices,.vw-week-result,.vw-week-prompt{border:1px solid #82785d;background:#1c3943;padding:16px 18px;border-radius:9px;max-width:1000px}
+.vw-week-task{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.vw-week-task strong,.vw-week-choices>strong,.vw-week-result strong{display:block;color:#f1e0c8;font-size:14px;line-height:1.55}
+.vw-week-task button{background:#cba970;color:#142832;border:1px solid #ffdaa0;font-weight:bold;border-radius:6px;padding:10px 15px;white-space:normal;text-align:left}
+.vw-week-task button:hover{background:#f0d19d}
+.vw-week-choices>div{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.vw-week-choice{display:flex;justify-content:space-between;gap:14px;align-items:center;flex:1;min-width:min(100%,270px);padding:13px 15px;background:#cbab76;color:#162c34;border-radius:7px;border:1px solid #edcc95;text-align:left;font-weight:bold}
+.vw-week-choice:hover:not(:disabled){background:#f2d4a1}
+.vw-week-choice:disabled{opacity:.55}
+.vw-week-choice small{font-size:10px}
+.vw-week-result{border-color:#86a88b;background:#203f3d}
+.vw-week-result p{font-size:13px;line-height:1.6;color:#dae7d9;margin:7px 0}
+.vw-week-result small,.vw-week-note{color:#a9c2be;font-size:11px;line-height:1.5}
+.vw-week-note{display:block;margin-top:12px}
+.vw-week-prompt{color:#ead4b1;font-size:13px;line-height:1.6}
+.vw-week-after p{font:19px/1.5 'Cormorant Garamond',Georgia,serif;color:#dce1d8;max-width:900px}
+@media(max-width:720px){
+  .vw-week{padding:22px 16px}.vw-week-heading{display:block}.vw-week-count{display:inline-block;margin-bottom:17px}
+  .vw-week-character{flex-basis:47px;height:47px;font-size:31px}.vw-week-scene{gap:12px}
+  .vw-week-scene p{font-size:18px}.vw-week-task{align-items:stretch;flex-direction:column}
+  .vw-week-choices>div{flex-direction:column}.vw-week-choice{width:100%;min-width:0}
+}

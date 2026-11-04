@@ -1,5 +1,6 @@
 // The Living Viking World — small, deterministic, offline-friendly game engine.
 // No network requests, accounts, analytics or real-time timers.
+import {getWeekChapter,markWeekProgress,weekDecisionCount} from './viking-world-week.js';
 export const SAVE_KEY = 'norse-nomad-skeldvik-v1';
 export const ROLES = [
   {id:'explorer',name:'Explorer',symbol:'✧',detail:'Finds more on the road. +1 stone from the quarry.'},
@@ -64,6 +65,7 @@ export function createGame(name='Wanderer',role='explorer'){
     buildings:{smokehouse:0,timberyard:0,watchtower:0,market:0},
     clues:{stone:false,rune:false,chart:false},
     chamber:false,achievements:[],event:null,
+    week:{progress:{},choices:{},arrival:null},
     journal:[{day:1,text:'You have reached Skeldvik. The hall needs hands, the boats need supplies, and the woods hold their silence.'}],feedback:'Your story begins at Skeldvik.'
   };
 }
@@ -73,7 +75,7 @@ export function readGame(storage){
     if(!raw)return null;
     const s=JSON.parse(raw);
     if(s?.version!==1||!s.resources||!s.buildings||!s.clues||!Array.isArray(s.achievements)||!Number.isInteger(s.day)||s.day<1)return null;
-    return {...createGame(s.player,s.role),...s,resources:{...createGame().resources,...s.resources},buildings:{...createGame().buildings,...s.buildings},clues:{...createGame().clues,...s.clues},journal:Array.isArray(s.journal)?s.journal.slice(0,22):[]};
+    return {...createGame(s.player,s.role),...s,resources:{...createGame().resources,...s.resources},buildings:{...createGame().buildings,...s.buildings},clues:{...createGame().clues,...s.clues},week:{progress:{...(s.week?.progress||{})},choices:{...(s.week?.choices||{})},arrival:s.week?.arrival||null},journal:Array.isArray(s.journal)?s.journal.slice(0,22):[]};
   }catch{return null;}
 }
 export function saveGame(storage,game){
@@ -157,6 +159,7 @@ export function takeAction(game,id){
   }
   next=add(next,changes);
   next=record(next,message);
+  next=markWeekProgress(next,id);
   if(['inscription','chart'].includes(id))next=earn(next,'pathfinder','First mystery trace found');
   if(clueCount(next)===3)next=earn(next,'traces','All three traces found');
   return next;
@@ -164,6 +167,8 @@ export function takeAction(game,id){
 export function endDay(game){
   if(!game)return null;
   if(game.event)return {...game,feedback:'Choose what to do about today’s event before nightfall.'};
+  const chapter=getWeekChapter(game);
+  if(chapter?.ready&&!chapter.completed)return {...game,feedback:'Before nightfall, answer '+chapter.npc+' in the First Seven Days chapter above the map.'};
   const b=game.buildings;
   const winter=getSeason(game.day)==='Winter';
   const foodCost=2+(winter?1:0);
@@ -185,4 +190,23 @@ export function chooseEvent(game,index){
   if(!opt)return {...game,feedback:'Choose a valid response.'};
   const next=add({...game,event:null},opt.delta);
   return record(next,opt.text);
+}
+
+export function chooseWeekDecision(game,index){
+  if(!game)return null;
+  if(game.event)return {...game,feedback:'Resolve the village event before answering this chapter.'};
+  const chapter=getWeekChapter(game);
+  if(!chapter||chapter.completed)return {...game,feedback:'There is no unanswered story choice today.'};
+  if(!chapter.ready)return {...game,feedback:'Complete today’s village task before choosing.'};
+  const option=chapter.choices[index];
+  if(!option)return {...game,feedback:'Choose one of the available responses.'};
+  if(!affordability(game,Object.fromEntries(Object.entries(option.delta).filter(([,v])=>v<0).map(([k,v])=>[k,-v])))){
+    return {...game,feedback:'You do not have the supplies for that choice. Try the other response.'};
+  }
+  const choices={...(game.week?.choices||{}),[game.day]:{id:option.id,label:option.label,result:option.result}};
+  let next=add({...game,week:{...game.week,progress:{...(game.week?.progress||{})},choices,arrival:game.day===7?option.id:game.week?.arrival||null}},option.delta);
+  next=record(next,chapter.npc+': '+option.result);
+  if(game.day===7)next=earn(next,'harbor-witness','The ship without a banner');
+  if(weekDecisionCount(next)===7)next=earn(next,'seven-stories','Seven stories told');
+  return next;
 }
