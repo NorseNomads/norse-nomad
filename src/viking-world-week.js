@@ -67,7 +67,7 @@ export const WEEK_STORY = [
     scene: 'Hakon unfolds a salt-stiffened chart. An inlet is drawn where no inlet exists. Its shore bears Edda’s three-stroke mark. "I bought this from a man who would not tell me his name," he says.',
     question: 'Something is approaching from beyond the headland. How do you prepare?',
     choices: [
-      {id:'watch',label:'Post a watch along the shoreline',delta:{wood:-2,morale:4},
+      {id:'watch',label:'Post a watch along the shoreline',delta:{morale:4},
         result:'Two villagers take the first watch. Before sunrise they hear oars, though no sail is visible.'},
       {id:'supply',label:'Trade for supplies and keep the news close',delta:{food:-2,silver:3},
         result:'Hakon leaves you extra silver for the supplies. At dawn he is gone, but his ship remains moored.'}
