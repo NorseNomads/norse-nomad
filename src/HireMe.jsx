@@ -9,13 +9,20 @@ const projects = [
   { slug: 'anger-sells', title: 'Anger Sells', category: 'MEDIA & TECHNOLOGY', alt: 'A smartphone containing gears and a red heart notification beside the headline Anger Sells', description: 'A familiar notification caught in machinery illustrates the attention economy, with one bold color carrying the focal point.' }
 ];
 
+const socialProjects = [
+  { slug: 'daybreak-cafe', title: 'Daybreak Café', category: 'FOOD & HOSPITALITY', alt: 'Daybreak Café social graphic featuring iced coffee, a croissant, and the headline Your Morning, Upgraded', description: 'Warm product imagery, spacious typography, and a simple promise for a welcoming café campaign.' },
+  { slug: 'momentum-fitness', title: 'Momentum Fitness', category: 'FITNESS & WELLNESS', alt: 'A woman training with battle ropes beside the headline Show Up. Get Strong.', description: 'A strong human focal point, energetic lime accents, and a direct call to action for a training promotion.' },
+  { slug: 'verdant-serum', title: 'Verdant Daily Serum', category: 'BEAUTY & PRODUCT', alt: 'Green Verdant serum bottle on a stone plinth beside the headline A Moment for You', description: 'Soft light, restrained color, and an uncluttered product composition establish a calm skincare identity.' },
+  { slug: 'nightshift-gaming', title: 'Nightshift Gaming', category: 'GAMING & ENTERTAINMENT', alt: 'An explorer faces a glowing alien portal beside the headline Tonight, We Explore', description: 'A cinematic world, electric color, and a clear event hierarchy give a gaming promotion an adventurous tone.' }
+];
+
 export default function HireMe() {
   return <main className="hire-page">
     <section className="hire-hero" aria-labelledby="hire-title">
       <div className="hire-hero-copy">
         <p className="hire-eyebrow">ERIN CARNEY / GRAPHIC DESIGNER</p>
         <h1 id="hire-title">Give your story<br/>a <span>stronger image.</span></h1>
-        <p className="hire-dek">YouTube thumbnails, social graphics, and visual storytelling. Over 20 years of design and layout experience, with Photoshop and AI tools in the creative toolkit.</p>
+        <p className="hire-dek">YouTube thumbnails, social graphics, publications, and visual storytelling. Over 20 years of design and layout experience, with Photoshop and AI tools in the creative toolkit.</p>
         <div className="hire-actions"><a className="hire-button" href={emailLink}>LET’S TALK ABOUT YOUR PROJECT <span aria-hidden="true">↗</span></a><a className="hire-text-link" href="#selected-work">VIEW THE WORK <span aria-hidden="true">↓</span></a></div>
         <div className="hire-disciplines"><span>YOUTUBE THUMBNAILS</span><span>SOCIAL GRAPHICS</span><span>LAYOUT & DESIGN</span></div>
       </div>
@@ -24,6 +31,8 @@ export default function HireMe() {
         <figcaption><span>FEATURED THUMBNAIL CONCEPT</span><span>POLITICAL COMMENTARY / 16:9</span></figcaption>
       </figure>
     </section>
+
+    <nav className="hire-section-nav" aria-label="Browse the creative portfolio"><span>EXPLORE THE WORK</span><a href="#selected-work">Thumbnails</a><a href="#social-design">Social graphics</a><a href="#creative-projects">Books & projects</a><a href="#design-services">Services</a></nav>
 
     <section id="selected-work" className="hire-work" aria-labelledby="hire-work-title">
       <div className="hire-section-heading"><div><p className="hire-eyebrow">THE PORTFOLIO</p><h2 id="hire-work-title">Selected thumbnail concepts.</h2></div><p>Bold subjects. Clear hierarchy.<br/>A story you can see at a glance.</p></div>
@@ -35,7 +44,39 @@ export default function HireMe() {
       </article>)}</div>
     </section>
 
-    <section className="hire-services" aria-labelledby="hire-services-title">
+    <section id="social-design" className="hire-work hire-social" aria-labelledby="hire-social-title">
+      <div className="hire-section-heading"><div><p className="hire-eyebrow">SOCIAL & CAMPAIGN DESIGN</p><h2 id="hire-social-title">Different brands.<br/>Different visual voices.</h2></div><p>From a quiet product moment<br/>to a high-energy promotion.</p></div>
+      <p className="hire-concept-note">AI-assisted portfolio concepts for illustrative brands, created with ChatGPT image generation.</p>
+      <div className="hire-projects">{socialProjects.map((project, index) => <article className="hire-project" key={project.slug}>
+        <a className="hire-project-image hire-social-image" href={'/images/portfolio/' + project.slug + '.webp'} target="_blank" rel="noopener noreferrer" aria-label={'View ' + project.title + ' design at full size (opens in a new tab)'}><img src={'/images/portfolio/' + project.slug + '.webp'} width="1448" height="1086" alt={project.alt} loading="lazy" decoding="async"/><span className="hire-image-action">VIEW FULL SIZE ↗</span></a>
+        <div className="hire-project-meta"><span>{String(index + 1).padStart(2, '0')} / {project.category}</span><span>CONCEPT</span></div>
+        <h3>{project.title}</h3><p>{project.description}</p>
+      </article>)}</div>
+    </section>
+
+    <section id="creative-projects" className="hire-owned-work" aria-labelledby="hire-owned-title">
+      <div className="hire-section-heading"><div><p className="hire-eyebrow">ORIGINAL PROJECTS & PUBLICATIONS</p><h2 id="hire-owned-title">Ideas built into<br/>something you can explore.</h2></div><p>My own creative projects,<br/>from an online world to the printed page.</p></div>
+      <div className="hire-owned-grid">
+        <article className="hire-owned-card">
+          <a className="hire-owned-visual hire-nomad-visual" href="/" aria-label="Explore the Norse Nomad website"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3IpabtiOPfcjx9gYL2Q54XlaVQj/447dbc2d-c81b-4108-b948-2d51c9cff8ad.png" alt="Norse Nomad’s atmospheric Norse world artwork" loading="lazy" width="1440" height="810"/><span>NORSE NOMAD<small>MYTH · HISTORY · STORIES</small></span></a>
+          <div className="hire-owned-body"><p className="hire-owned-status">LIVE WEBSITE / PERSONAL PROJECT</p><h3>Norse Nomad</h3><p>A creative home for Norse mythology, history, original fiction, digital products, and interactive experiences. A connected identity across content, imagery, and storytelling.</p><div className="hire-project-tags"><span>Visual identity</span><span>Content & storytelling</span><span>Interactive experiences</span></div><div className="hire-owned-links"><a href="/">EXPLORE THE WEBSITE →</a><a href="/viking-world">VISIT SKELDVIK →</a></div></div>
+        </article>
+        <article className="hire-owned-card">
+          <a className="hire-owned-visual hire-oath-visual" href="https://www.drivethrurpg.com/en/product/589062/Oath--Thorn-Free-Playtest" target="_blank" rel="noopener noreferrer" aria-label="View Oath and Thorn free playtest on DriveThruRPG (opens in a new tab)"><span className="hire-oath-kicker">AN ORIGINAL TABLETOP RPG</span><strong>OATH <i>&</i> THORN</strong><span className="hire-oath-caption">A NORSE-INSPIRED WORLD OF ADVENTURE</span></a>
+          <div className="hire-owned-body"><p className="hire-owned-status">FREE PLAYTEST / DRIVETHRURPG</p><h3>Oath &amp; Thorn</h3><p>An independent Norse-inspired tabletop roleplaying project, bringing together worldbuilding, game writing, visual direction, and publication layout.</p><div className="hire-project-tags"><span>Worldbuilding</span><span>Game writing</span><span>Publication design</span></div><div className="hire-owned-links"><a href="https://www.drivethrurpg.com/en/product/589062/Oath--Thorn-Free-Playtest" target="_blank" rel="noopener noreferrer">VIEW THE FREE PLAYTEST ↗</a></div></div>
+        </article>
+        <article className="hire-owned-card">
+          <div className="hire-owned-visual hire-books-visual"><span>BOOKS BY ERIN JAMES CARNEY</span><strong>Love Like a Dog</strong><small>What Dogs Teach Us About Love</small><span className="hire-book-divider" aria-hidden="true"></span><strong>Before the Gods:<br/>There Was Love</strong></div>
+          <div className="hire-owned-body"><p className="hire-owned-status">BOOKS / AMAZON EDITIONS</p><h3>Writing &amp; publishing</h3><p>Two personal book projects exploring love, companionship, and belief. Writing and developing a book calls for a different kind of storytelling: sustained ideas, a clear voice, and thoughtful presentation.</p><div className="hire-project-tags"><span>Authorship</span><span>Long-form storytelling</span><span>Publishing</span></div><div className="hire-book-links"><div><b>Love Like a Dog</b><a href="https://www.amazon.com/dp/B0HKK43559" target="_blank" rel="noopener noreferrer">Kindle ↗</a><a href="https://www.amazon.com/dp/B0HKC8Q6KS" target="_blank" rel="noopener noreferrer">Paperback ↗</a></div><div><b>Before the Gods: There Was Love</b><a href="https://www.amazon.com/dp/B0HKK2LG6V" target="_blank" rel="noopener noreferrer">Kindle ↗</a><a href="https://www.amazon.com/dp/B0HKK9P5FT" target="_blank" rel="noopener noreferrer">Paperback ↗</a></div></div></div>
+        </article>
+        <article className="hire-owned-card">
+          <a className="hire-owned-visual hire-downloads-visual" href="/shop" aria-label="Explore Norse Nomad digital products"><img src="/images/elder-futhark-pack.webp" alt="Elder Futhark Reference and Practice Pack cover" loading="lazy" width="440" height="570"/><img src="https://payhip.com/cdn-cgi/image/format=auto,width=600/https://pe56d.s3.amazonaws.com/o_1k49orhakh8r1l8m1fi02se5511c.png" alt="Saga Storybuilder cover" loading="lazy" width="440" height="570"/></a>
+          <div className="hire-owned-body"><p className="hire-owned-status">DIGITAL DOWNLOADS / NORSE NOMAD SHOP</p><h3>Guides, journals &amp; creative tools</h3><p>Rune reference and practice packs, mythology guides, a printable journal, and Saga Storybuilder. Educational and creative products that organize ideas into something useful.</p><div className="hire-project-tags"><span>Digital products</span><span>Page layout</span><span>Educational content</span></div><div className="hire-owned-links"><a href="/shop">BROWSE THE COLLECTION →</a></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="design-services" className="hire-services" aria-labelledby="hire-services-title">
       <div className="hire-section-heading"><div><p className="hire-eyebrow">WHAT I CAN HELP WITH</p><h2 id="hire-services-title">From the first idea<br/>to the final graphic.</h2></div><p>Design for creators, small businesses,<br/>and projects with something to say.</p></div>
       <div className="hire-service-grid">
         <article><span>01</span><h3>YouTube thumbnails</h3><p>Concept development, visual hooks, expressive subjects, and readable typography for commentary, essays, gaming, and storytelling.</p></article>

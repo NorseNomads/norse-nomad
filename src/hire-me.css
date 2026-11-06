@@ -1,6 +1,45 @@
 .hire-page{--hire-night:#101d2b;--hire-mist:#eef0ed;--hire-muted:#b8c5cc;--hire-accent:#e4c58d;background:var(--hire-night);color:var(--hire-mist)}
 .hire-page *{min-width:0}
 .hire-page a:focus-visible{outline:3px solid var(--hire-accent);outline-offset:6px}
+.hire-section-nav{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;padding:22px max(24px,calc((100vw - 1260px)/2));border-top:1px solid #3b5367;border-bottom:1px solid #3b5367;background:#193246}
+.hire-section-nav>span{font:700 10px/1.5 Arial,sans-serif;letter-spacing:.12em;color:#d7bc8d;margin-right:auto}
+.hire-section-nav a{font:700 13px/1.5 Arial,sans-serif;padding:8px 0;border-bottom:1px solid #62798a;color:#edf0ef}
+.hire-section-nav a:hover{color:var(--hire-accent)}
+.hire-owned-work{padding:78px max(24px,calc((100vw - 1260px)/2));background:#14283a;scroll-margin-top:110px}
+.hire-owned-work .hire-section-heading>p{color:#b9cbd7}
+.hire-owned-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:38px}
+.hire-owned-card{border:1px solid #4b667b;background:#1b3449;display:flex;flex-direction:column}
+.hire-owned-visual{display:flex;position:relative;aspect-ratio:16/9;overflow:hidden;background:#101d2b;align-items:center;justify-content:center}
+.hire-nomad-visual img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.hire-nomad-visual:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#071420dc,transparent)}
+.hire-nomad-visual>span{position:relative;z-index:1;align-self:end;padding:28px;font:400 clamp(30px,3.5vw,52px)/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.03em;text-shadow:0 2px 15px #000}
+.hire-nomad-visual small{display:block;font:700 10px/1.6 Arial,sans-serif;letter-spacing:.15em;margin-top:12px;color:#e4c58d}
+.hire-oath-visual{flex-direction:column;gap:24px;background:radial-gradient(ellipse at center,#3b4841,#0a1923);border-bottom:1px solid #7f7256;text-align:center;padding:25px;color:#e4c58d}
+.hire-oath-kicker,.hire-oath-caption{font:700 10px/1.6 Arial,sans-serif;letter-spacing:.16em}
+.hire-oath-visual strong{font:600 clamp(31px,3.6vw,56px)/1.15 'Cormorant Garamond',Georgia,serif;letter-spacing:.035em}
+.hire-oath-visual i{font-weight:400}
+.hire-books-visual{background:#e4ded1;color:#233c4b;flex-direction:column;gap:10px;text-align:center;padding:24px}
+.hire-books-visual>span:not(.hire-book-divider){font:700 9px/1.5 Arial,sans-serif;letter-spacing:.14em;color:#675638}
+.hire-books-visual strong{font:600 clamp(24px,2.8vw,38px)/1.1 'Cormorant Garamond',Georgia,serif}
+.hire-books-visual small{font:italic 13px/1.5 Georgia,serif}
+.hire-book-divider{width:60px;height:1px;background:#b49b72;margin:8px 0}
+.hire-downloads-visual{gap:24px;padding:24px 40px;background:linear-gradient(135deg,#294657,#0c1d2c)}
+.hire-downloads-visual img{width:38%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 12px #0006)}
+.hire-owned-body{padding:28px;display:flex;flex:1;flex-direction:column}
+.hire-owned-status{font:700 10px/1.6 Arial,sans-serif;letter-spacing:.08em;color:#dec498;margin:0 0 14px}
+.hire-owned-body h3{font:600 32px/1.12 'Cormorant Garamond',Georgia,serif;margin:0 0 16px}
+.hire-owned-body>p:not(.hire-owned-status){font:15px/1.75 Arial,sans-serif;color:#c1d0da;margin:0 0 20px}
+.hire-project-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 25px}
+.hire-project-tags span{padding:6px 9px;border:1px solid #567184;font:11px/1.5 Arial,sans-serif;color:#cbd9e0}
+.hire-owned-links{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:auto}
+.hire-owned-links a{font:700 11px/1.5 Arial,sans-serif;letter-spacing:.04em;color:#ead2a7;border-bottom:1px solid #7f8e91;padding:6px 0}
+.hire-book-links{margin-top:auto;display:grid;gap:18px}
+.hire-book-links>div{display:flex;flex-wrap:wrap;gap:10px 17px}
+.hire-book-links b{width:100%;font-size:13px;line-height:1.6}
+.hire-book-links a{font-size:12px;color:#ead2a7;border-bottom:1px solid #7f8e91;padding-bottom:4px}
+.hire-social{border-top:1px solid #b2bbb9}
+.hire-project-image.hire-social-image img{aspect-ratio:4/3}
+#social-design,#design-services{scroll-margin-top:110px}
 .hire-hero,.hire-work,.hire-services,.hire-approach,.hire-contact{padding:78px max(24px,calc((100vw - 1260px)/2))}
 .hire-hero{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center;background:radial-gradient(ellipse at 85% 35%,#29475e66,transparent 65%),#101d2b}
 .hire-page .hire-eyebrow{font:700 11px/1.6 Arial,sans-serif;letter-spacing:.16em;color:var(--hire-accent);margin:0 0 20px}
@@ -47,3 +86,4 @@
 @media(max-width:1000px){.hire-hero{grid-template-columns:1fr;gap:40px}.hire-hero-copy{max-width:700px}.hire-feature{max-width:800px;transform:none}.hire-hero h1{font-size:66px}.hire-approach{gap:35px}}
 @media(max-width:650px){.hire-hero,.hire-work,.hire-services,.hire-approach,.hire-contact{padding:48px 22px}.hire-hero h1{font-size:clamp(42px,11vw,62px)}.hire-dek{font-size:16px}.hire-feature figcaption{flex-direction:column;gap:3px;padding:12px}.hire-disciplines{font-size:8px;gap:12px}.hire-section-heading{display:block}.hire-section-heading>p{margin-top:18px}.hire-projects,.hire-service-grid,.hire-approach{grid-template-columns:1fr;gap:34px}.hire-project-meta{font-size:9px;letter-spacing:.035em}.hire-project h3{font-size:28px}.hire-contact h2{font-size:42px}.hire-button{width:100%;padding:16px 14px;font-size:10px}.hire-actions{gap:12px}.hire-text-link{padding:12px 0}.hire-contact .hire-button{max-width:420px}}
 @media(prefers-reduced-motion:reduce){.hire-project-image img{transition:none}}
+@media(max-width:650px){.hire-section-nav{padding:18px 22px;gap:8px 22px}.hire-section-nav>span{width:100%}.hire-section-nav a{font-size:12px}.hire-owned-work{padding:48px 22px}.hire-owned-grid{grid-template-columns:1fr;gap:28px}.hire-owned-body{padding:24px}.hire-oath-visual{gap:18px}.hire-oath-caption,.hire-oath-kicker{font-size:8px}.hire-books-visual{aspect-ratio:auto;min-height:240px}.hire-downloads-visual{padding:22px;gap:15px}.hire-owned-body h3{font-size:29px}}
