@@ -44,6 +44,7 @@ const pages = {
   '/blog': ['Norse Nomad Blog', 'Articles, explainers, source notes, and journeys into the Norse world.'],
   '/shop': ['Norse Nomad Shop', 'Explore Norse Nomad digital downloads, rune practice packs, writing kits, and journals.'],
   '/about': ['About Norse Nomad', 'Learn why Norse Nomad exists and its approach to Norse history, mythology, and evidence.'],
+  '/hire-me': ['Hire Erin Carney — Graphic Design & YouTube Thumbnails', 'YouTube thumbnail concepts, social graphics, and visual storytelling by Erin Carney. View the portfolio and get in touch about your next design project.'],
   '/contact': ['Contact Norse Nomad', 'Contact Norse Nomad with questions, corrections, collaborations, and source suggestions.'],
   '/sources': ['Source Standard', 'How Norse Nomad separates archaeology, inscriptions, medieval texts, folklore, and scholarship.'],
   '/privacy': ['Privacy Policy', 'How Norse Nomad handles visitor information, contact forms, and community submissions.'],
@@ -110,3 +111,4 @@ for (const path of [...paths, '/search', '/thanks']) {
   await writeFile(target, renderHtml(path), 'utf8');
 }
 console.log('Prerendered metadata for ' + (paths.length + 1) + ' HTML routes.');
+
