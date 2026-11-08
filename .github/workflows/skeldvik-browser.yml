@@ -1,0 +1,29 @@
+name: Skeldvik browser journeys
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: 'Deployed site URL (blank tests the checkout locally)'
+        required: false
+        default: ''
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+        env:
+          SKELDVIK_BASE_URL: ${{ inputs.base_url }}
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: skeldvik-browser-results
+          path: test-results/
