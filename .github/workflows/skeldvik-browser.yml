@@ -1,5 +1,7 @@
 name: Skeldvik browser journeys
 on:
+  push:
+    branches: ['test/skeldvik-browser-week']
   pull_request:
   workflow_dispatch:
     inputs:
