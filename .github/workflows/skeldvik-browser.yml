@@ -24,6 +24,11 @@ jobs:
       - run: npm run test:browser
         env:
           SKELDVIK_BASE_URL: ${{ inputs.base_url }}
+      - name: Check production Skeldvik
+        if: github.event_name == 'push'
+        run: npm run test:browser
+        env:
+          SKELDVIK_BASE_URL: https://norsenomad.com
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
