@@ -32,7 +32,7 @@
 .vw-onboard{max-width:1290px;margin:0 auto;padding:30px 22px;background:#0d2534;border-bottom:1px solid #38505b}
 .vw-onboard-label{font-size:10px;color:#c5a36c;font-weight:800;letter-spacing:.19em;margin-bottom:14px}
 .vw-onboard>label{display:block;font:26px 'Cormorant Garamond',Georgia,serif;margin-bottom:10px}
-.vw-onboard input{border:1px solid #708893;background:#e8e9e2;color:#152a32;padding:12px 16px;border-radius:7px;width:min(100%,360px);font-size:16px;margin-bottom:22px}
+.vw-onboard>input{border:1px solid #708893;background:#e8e9e2;color:#152a32;padding:12px 16px;border-radius:7px;width:min(100%,360px);font-size:16px;margin-bottom:22px}
 .vw-fieldlabel{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.15em;color:#bdc8c4;margin-bottom:11px}
 .vw-roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .vw-role{display:flex;align-items:flex-start;text-align:left;flex-direction:column;gap:6px;padding:17px;background:#193846;border:1px solid #496674;border-radius:10px;min-height:135px;color:#e6ece7}
@@ -212,4 +212,28 @@
   .vw-week-character{flex-basis:47px;height:47px;font-size:31px}.vw-week-scene{gap:12px}
   .vw-week-scene p{font-size:18px}.vw-week-task{align-items:stretch;flex-direction:column}
   .vw-week-choices>div{flex-direction:column}.vw-week-choice{width:100%;min-width:0}
+}
+
+/* Skeldvik illustrations */
+.vw-hero{isolation:isolate;min-height:clamp(330px,42vw,580px)}
+.vw-hero::before{z-index:1;background:linear-gradient(90deg,#07121bea 0%,#07121bc2 32%,#07121b30 66%,transparent),linear-gradient(0deg,#07121ba3,transparent 38%)}
+.vw-village-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 54%;z-index:0}
+.vw-portrait{display:block;object-fit:cover;object-position:center}
+.vw-portrait-picker{min-width:0;border:0;padding:0;margin:20px 0}
+.vw-portrait-picker legend{margin-bottom:10px;font-weight:700;color:#e6d4b4}
+.vw-portrait-options{display:grid;grid-template-columns:repeat(2,minmax(0,160px));gap:12px}
+.vw-portrait-option{position:relative;display:grid;overflow:hidden;cursor:pointer;border:2px solid #8a7955;border-radius:8px;background:#172a34;color:#f6ede0}
+.vw-portrait-option:has(input:checked){border-color:#e4bd7b;box-shadow:0 0 0 1px #e4bd7b}
+.vw-portrait-option:focus-within{outline:2px solid #f6ede0;outline-offset:4px}
+.vw-portrait-option input{position:absolute;top:8px;left:8px;margin:0;accent-color:#d4ad6e}
+.vw-portrait-option .vw-portrait{width:100%;height:auto;aspect-ratio:1}
+.vw-portrait-option span{padding:8px;text-align:center}
+.vw-settler{display:flex;align-items:center;gap:12px;min-width:0}
+.vw-settler-portrait{width:52px;height:52px;flex:none;border:1px solid #c9a474;border-radius:50%}
+.vw-week .vw-week-character{display:block;width:100px;height:100px;flex:0 0 100px;border-radius:8px}
+@media(max-width:640px){
+  .vw-hero{min-height:390px;align-items:flex-end}
+  .vw-hero::before{background:linear-gradient(0deg,#07121bf5 0%,#07121bbd 36%,#07121b08 83%)}
+  .vw-village-art{object-position:60% center}
+  .vw-week .vw-week-character{width:68px;height:68px;flex-basis:68px}
 }
