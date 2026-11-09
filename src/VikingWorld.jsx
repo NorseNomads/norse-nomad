@@ -7,6 +7,17 @@ import {
 import {WEEK_STORY,getWeekChapter,weekDecisionCount} from './viking-world-week.js';
 import './viking-world.css';
 
+const artRoot='/images/skeldvik';
+const portraitOptions=[
+  {id:'traveler',label:'Male traveler'},
+  {id:'wanderer',label:'Female traveler'}
+];
+const npcPortraits={Sigrid:'sigrid',Torsten:'torsten',Yrsa:'yrsa',Leif:'leif',Edda:'edda',Hakon:'hakon'};
+
+function Portrait({id,className=''}) {
+  return <img className={'vw-portrait '+className} src={artRoot+'/'+id+'.webp'} alt="" width="256" height="256" decoding="async"/>;
+}
+
 const storage=()=>{try{return window.localStorage}catch{return null}};
 const pretty={wood:'Timber',food:'Food',stone:'Stone',silver:'Silver'};
 const glyph={wood:'♣',food:'✿',stone:'◆',silver:'◇'};
@@ -165,10 +176,21 @@ function ActionPanel({game,site,setGame}){
 function Onboarding({onStart}){
   const [name,setName]=useState('');
   const [role,setRole]=useState('explorer');
-  return <form className="vw-onboard" onSubmit={e=>{e.preventDefault();onStart(name,role)}}>
+  const [portrait,setPortrait]=useState('traveler');
+  return <form className="vw-onboard" onSubmit={e=>{e.preventDefault();onStart(name,role,portrait)}}>
     <div className="vw-onboard-label">A NEW LIFE IN THE NORTH</div>
     <label htmlFor="vw-name">What will they call you?</label>
     <input id="vw-name" maxLength={24} value={name} onChange={e=>setName(e.target.value)} placeholder="Wanderer" autoComplete="off"/>
+    <fieldset className="vw-portrait-picker">
+      <legend>Choose your portrait</legend>
+      <div className="vw-portrait-options">
+        {portraitOptions.map(option=><label className="vw-portrait-option" key={option.id}>
+          <input type="radio" name="portrait" value={option.id} checked={portrait===option.id} onChange={()=>setPortrait(option.id)}/>
+          <Portrait id={option.id}/>
+          <span>{option.label}</span>
+        </label>)}
+      </div>
+    </fieldset>
     <span className="vw-fieldlabel">Choose your path</span>
     <div className="vw-roles">{ROLES.map(r=><button type="button" key={r.id} aria-pressed={role===r.id} className={'vw-role'+(role===r.id?' is-selected':'')} onClick={()=>setRole(r.id)}><span>{r.symbol}</span><strong>{r.name}</strong><small>{r.detail}</small></button>)}</div>
     <button className="vw-primary vw-begin" type="submit">Begin your story <span>→</span></button>
@@ -195,7 +217,7 @@ function WeekStory({game,setGame,setSite}){
       {WEEK_STORY.map(entry=><span key={entry.day} className={'vw-week-step'+(game.week?.choices?.[entry.day]?' is-done':'')+(entry.day===game.day?' is-today':'')} title={'Day '+entry.day+': '+entry.title}>{entry.day}</span>)}
     </div>
     <div className="vw-week-scene">
-      <div className="vw-week-character" aria-hidden="true">{chapter.npc.charAt(0)}</div>
+      <Portrait id={npcPortraits[chapter.npc]} className="vw-week-character"/>
       <div><span className="vw-kicker">{chapter.npc} / {chapter.role}</span><p>{chapter.scene}</p></div>
     </div>
     {chapter.completed?
@@ -248,16 +270,19 @@ export default function VikingWorld(){
   const [saved,setSaved]=useState(true);
   const [confirmReset,setConfirmReset]=useState(false);
   useEffect(()=>{if(game)setSaved(saveGame(storage(),game));},[game]);
-  const start=(name,role)=>{setGame(createGame(name,role));setSite('hall');};
+  const start=(name,role,portrait)=>{setGame({...createGame(name,role),portrait});setSite('hall');};
   const reset=()=>{clearGame(storage());setGame(null);setConfirmReset(false);setSite('hall');};
   const evt=getEvent(game);
   return <main className="vw" id="living-viking-world">
     <section className="vw-hero">
       <div className="vw-hero-text"><span className="vw-kicker">NORSE NOMAD PRESENTS / AN INTERACTIVE VIKING WORLD</span><h1>SKELD<span>VIK</span></h1><p>A settlement to shape. A fjord to explore. A secret buried where no one remembers.</p><div className="vw-hero-meta"><span>✦ PLAY FREE</span><span>✦ YOUR CHOICES MATTER</span><span>✦ SAVES ON THIS DEVICE</span></div></div>
-      <div className="vw-hero-mark" aria-hidden="true">ᚠᚢᚦᚬᚱᚴ</div>
+      <img className="vw-village-art" src={artRoot+'/village.webp'} alt="Timber halls and a harbor beneath the hills of Skeldvik" fetchPriority="high" width="1440" height="960"/>
     </section>
     {game&&<section className="vw-dashboard" aria-label="Village status">
-      <div className="vw-day"><span className="vw-kicker">YOUR SETTLEMENT</span><strong>Day {game.day} <span>·</span> {getSeason(game.day)}</strong><small>{game.player} · {ROLES.find(r=>r.id===game.role)?.name}</small></div>
+      <div className="vw-settler">
+        {portraitOptions.some(option=>option.id===game.portrait)&&<Portrait id={game.portrait} className="vw-settler-portrait"/>}
+        <div className="vw-day"><span className="vw-kicker">YOUR SETTLEMENT</span><strong>Day {game.day} <span>·</span> {getSeason(game.day)}</strong><small>{game.player} · {ROLES.find(r=>r.id===game.role)?.name}</small></div>
+      </div>
       <div className="vw-resources">{Object.keys(pretty).map(k=><div className="vw-resource" key={k}><span aria-hidden="true">{glyph[k]}</span><div><small>{pretty[k]}</small><strong>{game.resources[k]}</strong></div></div>)}</div>
       <div className="vw-morale"><span className="vw-kicker">VILLAGE SPIRIT</span><strong>{game.morale}%</strong><div className="vw-meter"><span style={{width:game.morale+'%'}}/></div></div>
     </section>}
