@@ -134,10 +134,13 @@ function SettlementMap({site,setSite,game}){
   </div>;
 }
 function CostTag({cost}){return cost?<span className="vw-cost">Costs {cost.wood} timber · {cost.stone} stone</span>:null;}
-function ActionPanel({game,site,setGame}){
+function ActionPanel({game,site,setGame,setSite}){
   const selected=SITES.find(s=>s.id===site)||SITES[0];
   const event=getEvent(game);
   const current=game||createGame();
+  const foodCost=getSeason(current.day)==='Winter'?3:2;
+  const overnightFood=Math.min(999,current.resources.food+current.buildings.smokehouse*2);
+  const lowFood=overnightFood<=foodCost;
   return <aside className="vw-panel" aria-label="Village actions">
     {!game?<div className="vw-panel-inner vw-welcome">
       <span className="vw-kicker">FIRST, A NAME AND A PATH</span>
@@ -168,6 +171,11 @@ function ActionPanel({game,site,setGame}){
           </button>;
         })}
       </div>
+      {lowFood&&<div className="vw-week-prompt" role="status" aria-live="polite">
+        <strong>{overnightFood<foodCost?'Not enough food for tonight':'Food will run out tonight'}</strong>
+        <p>You have {current.resources.food} food. Your smokehouse adds {current.buildings.smokehouse*2} overnight; the village needs {foodCost}.{overnightFood<foodCost?' Village spirit will fall if you end the day now.':' There will be none left by morning.'}</p>
+        {game.energy>0?<button className="vw-primary" type="button" onClick={()=>setSite('shore')}>Go fishing →</button>:<p>No daylight remains. Fish or forage first thing tomorrow.</p>}
+      </div>}
       <div className="vw-workday"><div><span className="vw-kicker">DAYLIGHT REMAINING</span><strong>{'◈ '.repeat(game.energy)}{game.energy===0?'Night is near':''}</strong></div><button className="vw-primary" type="button" onClick={()=>setGame(g=>endDay(g))}>End the day <span>→</span></button></div>
       </>}
     </div>}
@@ -288,7 +296,7 @@ export default function VikingWorld(){
     </section>}
     {!game&&<Onboarding onStart={start}/>}
     {game&&<WeekStory game={game} setGame={setGame} setSite={setSite}/>}
-    <div className="vw-game-grid"><SettlementMap site={site} setSite={setSite} game={game}/><ActionPanel game={game} site={site} setGame={setGame}/></div>
+    <div className="vw-game-grid"><SettlementMap site={site} setSite={setSite} game={game}/><ActionPanel game={game} site={site} setGame={setGame} setSite={setSite}/></div>
     {game&&<>
       <div className="vw-feedback" role="status" aria-live="polite"><span aria-hidden="true">✦</span> {game.feedback}</div>
       <div className="vw-lower">
