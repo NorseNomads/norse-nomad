@@ -1,0 +1,16 @@
+.illustrated-certificate{width:100%;margin:auto;position:relative;line-height:0}
+.illustrated-certificate svg{display:block;width:100%;height:auto;aspect-ratio:1427/1102}
+.certificate-load-source{display:none!important}
+.fate-certificate .certificate-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.fate-certificate .certificate-actions button:disabled{opacity:.55;cursor:wait}
+.certificate-error{color:#fff;background:#662b26;padding:12px;line-height:1.5}
+@media print{
+  @page{size:letter landscape;margin:.25in}
+  html,body,#root{margin:0!important;padding:0!important;background:white!important}
+  body:has(#fate-certificate) *{visibility:hidden!important}
+  #fate-certificate{position:fixed!important;inset:0!important;width:100%!important;max-width:none!important;padding:0!important;margin:0!important;border:0!important;background:none!important}
+  #fate-certificate .illustrated-certificate,#fate-certificate .illustrated-certificate *{visibility:visible!important}
+  #fate-certificate .illustrated-certificate{width:10.3in;max-width:100%;margin:0 auto;break-inside:avoid}
+  #fate-certificate .certificate-actions,#fate-certificate .certificate-email-preview,#fate-certificate .certificate-error{display:none!important}
+  .illustrated-certificate svg{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
