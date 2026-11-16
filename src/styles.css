@@ -1167,14 +1167,7 @@ footer{align-items:start}
 .certificate-email-preview{max-width:620px;margin:24px auto 0;padding:22px 24px;border:1px solid rgba(182,155,110,.35);background:rgba(15,25,22,.55)}
 .certificate-email-preview small{font:700 9px/1 Arial,sans-serif;letter-spacing:.16em;color:#b69b6e}.certificate-email-preview h3{margin:8px 0 6px;font:30px/1 'Bebas Neue',Impact,sans-serif}.certificate-email-preview p{margin:0 0 15px;color:#c9ccc8;font-size:14px;line-height:1.5}.certificate-email-preview label{display:block;font:700 9px/1 Arial,sans-serif;letter-spacing:.12em;color:#b69b6e}.certificate-email-preview input{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:12px;border:1px solid #4b5751;background:#111916;color:#d7d9d6}.certificate-email-preview input:disabled{opacity:.62;cursor:not-allowed}.certificate-email-preview>span{display:block;margin-top:8px;color:#929b96;font-size:11px;line-height:1.4}
 @media(max-width:700px){.fate-story-head{display:block}.fate-status{margin-top:16px}.certificate-inner{padding:48px 24px 38px}.certificate-corner{font-size:21px}.certificate-footer{gap:8px}.certificate-footer span{font-size:6px}.certificate-inner p{font-size:17px}}
-@media print{
-  @page{size:letter landscape;margin:.35in}
-  body *{visibility:hidden!important}
-  #fate-certificate,#fate-certificate *{visibility:visible!important}
-  #fate-certificate{position:absolute;left:0;top:0;width:100%;max-width:none;margin:0!important}
-  #fate-certificate .certificate-actions,#fate-certificate .certificate-email-preview{display:none!important}
-  .certificate-inner{box-shadow:none;min-height:6.9in;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-}
+
 
 .related-paths{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.related-paths a{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border:1px solid #526d62;font:700 10px/1.4 Arial,sans-serif;letter-spacing:.12em;color:#173d36;text-decoration:none}.related-paths a:hover,.related-paths a:focus-visible{background:#173d36;color:#fff;border-color:#173d36;outline:2px solid #173d36;outline-offset:3px}
 
@@ -1328,3 +1321,4 @@ footer>small a{color:inherit;text-underline-offset:3px}
   --article-subheading-color:#d7b47e;
 }
 .visual-callouts{--article-subheading-color:#d7b47e}
+
