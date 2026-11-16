@@ -6,7 +6,16 @@ function FittedText({children, width, ...props}) {
   const ref = useRef(null);
   const [compressed, setCompressed] = useState(false);
   useLayoutEffect(() => {
-    const measure = () => setCompressed(ref.current?.getComputedTextLength() > width);
+    const measure = () => {
+      const text = ref.current;
+      if (!text) return;
+      // Measure natural width even when the previous render fitted the text.
+      const previousLength = text.getAttribute('textLength');
+      text.removeAttribute('textLength');
+      const needsCompression = text.getComputedTextLength() > width;
+      if (previousLength !== null) text.setAttribute('textLength', previousLength);
+      setCompressed(needsCompression);
+    };
     measure();
     let active = true;
     document.fonts?.ready.then(() => { if (active) measure(); });
