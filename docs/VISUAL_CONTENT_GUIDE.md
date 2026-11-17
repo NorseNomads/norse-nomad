@@ -1,0 +1,5 @@
+# Norse Nomad visual content direction
+
+User preference, November 17, 2026: make future website work more visual and approachable, rather than textbook-like. Use short sections, photographs, historical images, sketches, and accurate diagrams where they help tell the story. Prefer authentic artifact photographs and historical material when available, with verified reuse permissions, explicit photographer/institution credits, meaningful alt text, and source links. Label reconstructions and original illustrations clearly; do not pass generated imagery off as archaeological evidence. Keep original artifact details unaltered.
+
+For Instagram and X, pair a bold, readable headline with relevant imagery. Use separate platform layouts when useful. User prefers fresh content and does not want yesterday's image automatically reused. Keep claims accurate, dated where changing, and supported by primary sources. Maintain the blue-and-silver Norse Nomad identity and avoid corny copy. Apply this direction to new work and improve older pages gradually; this is not authorization to replace every existing image or perform an unrelated whole-site redesign.

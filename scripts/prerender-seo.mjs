@@ -104,7 +104,7 @@ if (!paths.includes('/') || new Set(paths).size !== paths.length) throw Error('S
 
 for (const path of [...paths, '/search', '/thanks']) {
   // The standalone rune chart already has its own HTML, canonical, and content.
-  if (path === '/rune-reference') continue;
+  if (path === '/rune-reference' || path === '/discoveries/morstad-hoard') continue;
   if (path !== '/' && !/^\/[a-z0-9/-]+$/.test(path)) throw Error('Unsafe route path: ' + path);
   const target = new URL(path === '/' ? 'index.html' : path.slice(1) + '.html', dist);
   await mkdir(dirname(target.pathname), { recursive: true });
