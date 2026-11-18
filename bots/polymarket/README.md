@@ -8,7 +8,7 @@ A standalone, GitHub-managed Cloudflare Worker. This folder does not modify the 
 - Finds the current five-minute BTC contract and validates its BRTI settlement rules, opening benchmark, active status and outcome mapping.
 - Uses the public US settlement-average history without averaging it a second time. A damped-momentum model estimates the closing average; probabilities are explicitly uncalibrated.
 - Checks order-book freshness, depth, tick alignment, fees and a slippage reserve.
-- Requires two qualifying snapshots at least 1.2 seconds apart, a full-sized $15 paper entry, at least 5 percentage points of modeled edge, and at most 70 cents per share including modeled costs.
+- Requires two qualifying snapshots at least 1.2 seconds apart, a full-sized $1 paper entry, at least 5 percentage points of modeled edge, and at most 70 cents per share including modeled costs.
 - Saves at most one paper entry per market. Conservatively uses the worst consumed level and rounds fees/cost upward. No partial paper fill is assumed.
 - Starts with **$300 of imaginary money**. No deposit is required. Limits: $30 open cost, $150 daily entry cost, $30 daily worst-case loss budget including pending positions.
 - Settles only official resolved-market complementary payouts of 0, 0.5 or 1. An unresolved market locks its paper cash until an official result arrives.
@@ -72,3 +72,5 @@ Official references:
 - https://developers.cloudflare.com/workers/configuration/cron-triggers/
 
 Production validation found that the Workers runtime requires redirect mode `manual`; the public API helper now uses that mode and refuses non-success responses. The initial scheduled scan successfully initialized D1 and saved its skipped-run reason. Follow-up scans must verify the compatibility fix and paper results.
+
+New paper entries were reduced to a $1 budget at the owner’s request. Existing $15 paper entries retain their original accounting and settle normally. One entry per independent contract remains the rule; splitting the same outcome into multiple entries does not diversify it.

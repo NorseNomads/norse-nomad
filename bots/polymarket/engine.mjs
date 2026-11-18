@@ -1,5 +1,5 @@
 export const RULES = Object.freeze({
-  bankroll: 300, stake: 15, maxPrice: 0.70, minEdge: 0.05,
+  bankroll: 300, stake: 1, maxPrice: 0.70, minEdge: 0.05,
   dailyLoss: 30, dailySpend: 150, openLimit: 30,
   slippage: 0.002, maxAge: 5, minRemaining: 15,
   temperature: 1.25, warmup: 600, live: false

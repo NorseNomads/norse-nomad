@@ -33,8 +33,8 @@ test('constructs No asks from Yes bids and rejects stale or crossed books',()=>{
 });
 test('requires full visible size and applies fees, slippage, price and edge caps',()=>{
  const m=parseMarket(market(),base+120),q=quote([{price:.4,qty:200}],.8,m);
- assert.ok(q.cost<=15&&q.cost>14.95);assert.ok(q.fees>0&&q.effective>.4&&q.edge>=.05);
- assert.equal(quote([{price:.4,qty:1}],.8,m),null);assert.equal(quote([{price:.7,qty:200}],.98,m),null);
+ assert.ok(q.cost<=RULES.stake&&q.cost>RULES.stake-.05);assert.ok(q.fees>0&&q.effective>.4&&q.edge>=.05);
+ assert.equal(quote([{price:.4,qty:.1}],.8,m),null);assert.equal(quote([{price:.7,qty:200}],.98,m),null);
  assert.equal(quote([{price:.4,qty:200}],.42,m),null);assert.throws(()=>quote([{price:.4,qty:200}],NaN,m),/Invalid probability/);
 });
 test('only settles final complementary contract payouts, including half payout',()=>{
@@ -88,3 +88,5 @@ test('audit uses completed Eastern calendar days, counts real coverage and refus
  const db=database(),s=new Store(db);await s.init();const r=await s.audit(base+120);
  assert.equal(r.week.daily.length,7);assert.equal(r.week.startDay,'2026-11-11');assert.equal(r.week.endExclusiveDay,'2026-11-18');assert.equal(r.evidenceGatePassed,false);assert.equal(r.liveEnabled,false);
 });
+
+test("new entries stay within the one-dollar budget including rounded fees",()=>{const m=parseMarket(market(),base+120),q=quote([{price:.31,qty:200}],.8,m);assert.equal(RULES.stake,1);assert.ok(q&&q.cost<=1&&q.cost>=.97);assert.ok(q.fees>0);});
