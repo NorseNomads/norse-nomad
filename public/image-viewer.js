@@ -30,7 +30,7 @@
   document.addEventListener('click', e => { const image=e.target.closest?.('[data-enlarge]'); if(image) open(image); });
   document.addEventListener('keydown', e => { if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('[data-enlarge]')) { e.preventDefault(); open(e.target); } });
   function prepare() {
-    document.querySelectorAll('main figure img:not([data-enlarge]),.ref-article img:not([data-enlarge])').forEach(image => {
+    document.querySelectorAll('main figure img:not([data-enlarge]),.ref-article img:not([data-enlarge]),.evidence-gallery img:not([data-enlarge])').forEach(image => {
       if (image.closest('a,button,dialog') || !image.alt) return;
       image.dataset.enlarge=''; image.tabIndex=0; image.setAttribute('role','button');
       image.setAttribute('aria-label','Enlarge image: '+image.alt);

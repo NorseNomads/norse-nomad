@@ -1,0 +1,86 @@
+{
+  "edda": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Beginning_of_Atlam%C3%A1l.jpg/1920px-Beginning_of_Atlam%C3%A1l.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Beginning_of_Atlam%C3%A1l.jpg",
+    "credit": "The Árni Magnússon Institute for Icelandic Studies",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "alt": "The beginning of Atlamál in a medieval Eddic manuscript.",
+    "caption": "A detail of Atlamál from the Codex Regius of the Eddic poems. This is a medieval manuscript, not a Viking-Age handwritten record.",
+    "href": "/sagas/poetic-edda-guide",
+    "width": 1920,
+    "height": 359
+  },
+  "gokstad": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Gokstad_ship01.jpg/1920px-Gokstad_ship01.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Gokstad_ship01.jpg",
+    "credit": "Jim G from Silicon Valley, CA, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "alt": "The wooden hull of the Gokstad ship on museum display.",
+    "caption": "The surviving Gokstad burial ship, photographed on museum display.",
+    "href": "/history/gokstad-ship-burial",
+    "width": 1920,
+    "height": 2560
+  },
+  "jelling": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/JellingStoneTextside.jpg/1920px-JellingStoneTextside.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:JellingStoneTextside.jpg",
+    "credit": "Niels Elgaard Larsen",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "alt": "The runic inscription on a Jelling stone in Denmark.",
+    "caption": "The inscription side of a Jelling stone: writing, memorial, and royal history on the same object.",
+    "href": "/runes/jelling-stones",
+    "width": 1920,
+    "height": 1440
+  },
+  "kylver": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Kylverstenen_2.jpg/1920px-Kylverstenen_2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kylverstenen_2.jpg",
+    "credit": "Photographer unknown",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "alt": "The Kylver stone with its incised runic row.",
+    "caption": "The Kylver stone from Gotland preserves an early Elder Futhark rune row. The photograph shows the actual inscription.",
+    "href": "/runes/elder-futhark",
+    "width": 1920,
+    "height": 1113
+  },
+  "vinland": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/L%27Anse_Aux_Meadows_-_Exterior_of_reconstructed_Viking_house_at_L%27Anse_aux_Meadows.jpg/1920px-L%27Anse_Aux_Meadows_-_Exterior_of_reconstructed_Viking_house_at_L%27Anse_aux_Meadows.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:L%27Anse_Aux_Meadows_-_Exterior_of_reconstructed_Viking_house_at_L%27Anse_aux_Meadows.jpg",
+    "credit": "Eric Titcombe",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "alt": "Reconstructed turf-covered Norse buildings at L’Anse aux Meadows.",
+    "caption": "Modern reconstructed Norse buildings at L’Anse aux Meadows. These are reconstructions, not surviving original houses.",
+    "href": "/history/greenland-vinland-and-the-west",
+    "width": 1920,
+    "height": 1440
+  },
+  "oseberg": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Oseberg_Ship_-_Viking_Ship_Museum_%28Oslo%29.jpg/1920px-Oseberg_Ship_-_Viking_Ship_Museum_%28Oslo%29.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Oseberg_Ship_-_Viking_Ship_Museum_(Oslo).jpg",
+    "credit": "Larry Lamsa",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "alt": "The preserved wooden Oseberg ship on museum display.",
+    "caption": "The surviving Oseberg burial ship, photographed in the former Viking Ship Museum.",
+    "href": "/history/oseberg-ship-burial",
+    "width": 1920,
+    "height": 1280
+  },
+  "oseberg-excavation": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Osebergschiff.jpg/1920px-Osebergschiff.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Osebergschiff.jpg",
+    "credit": "Photographer unknown",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "alt": "Historical black-and-white photograph of the Oseberg ship during excavation.",
+    "caption": "A historical photograph of the Oseberg ship during excavation.",
+    "href": "/history/oseberg-ship-burial",
+    "width": 1920,
+    "height": 1702
+  }
+}
