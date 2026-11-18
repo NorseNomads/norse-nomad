@@ -1,58 +1,71 @@
-# Polymarket bot: GitHub-managed market reader
+# Polymarket US paper bot
 
-This folder runs independently of the Norse Nomad website. It targets the existing Cloudflare Worker `polymarket-paper-bot`.
+A standalone, GitHub-managed Cloudflare Worker. This folder does not modify the website's source. Production bot branch: `codex/polymarket-bot`; project root: `bots/polymarket`; existing Worker: `polymarket-paper-bot`.
 
-## What exists now
+## What it does
 
-- Reads ten markets from the public Polymarket US API.
-- Shows displayed quotes when its public page is opened.
-- Includes a once-per-minute cron configuration; it takes effect only after a successful deployment.
-- Logs scheduled results in Cloudflare. Logs have limited retention and are not a permanent trade ledger.
-- Rejects POST requests; never calls a trading endpoint and needs no Polymarket credentials.
+- Wakes once a minute through a Cloudflare cron trigger.
+- Finds the current five-minute BTC contract and validates its BRTI settlement rules, opening benchmark, active status and outcome mapping.
+- Uses the public US settlement-average history without averaging it a second time. A damped-momentum model estimates the closing average; probabilities are explicitly uncalibrated.
+- Checks order-book freshness, depth, tick alignment, fees and a slippage reserve.
+- Requires two qualifying snapshots at least 1.2 seconds apart, a full-sized $15 paper entry, at least 5 percentage points of modeled edge, and at most 70 cents per share including modeled costs.
+- Saves at most one paper entry per market. Conservatively uses the worst consumed level and rounds fees/cost upward. No partial paper fill is assumed.
+- Starts with **$300 of imaginary money**. No deposit is required. Limits: $30 open cost, $150 daily entry cost, $30 daily worst-case loss budget including pending positions.
+- Settles only official resolved-market complementary payouts of 0, 0.5 or 1. An unresolved market locks its paper cash until an official result arrives.
+- Saves a daily risk review on the first cron after 8 a.m. America/New_York. It never activates real trading.
 
-This is the connection-test stage. It does not estimate fair probabilities, select bets, simulate fills, save a paper portfolio, or place real orders. The name "paper bot" describes the intended project, not completed trading functionality. No profitable strategy has been demonstrated.
+This is experimental paper trading, not a proven income source. Visible book depth and a second check cannot establish that a real order would fill. Overlapping forecast errors are not independent samples. The strategy must be evaluated on real forward paper results over time. A profitable week alone is insufficient evidence of a durable edge.
 
-## One-time Cloudflare connection
+## Free hosting and persistence
 
-Use the Cloudflare account in which the current Worker already exists. Open Workers & Pages, select **polymarket-paper-bot**, then **Settings > Builds** and connect a Git repository. Labels can vary slightly.
+`wrangler.jsonc` includes one D1 binding named `DB`, with database name `polymarket-paper-ledger`. Wrangler provisions this database on deployment if it does not exist, then inherits/reuses the binding on subsequent deployments. Never change that name or binding to restart a losing record. Schema creation is idempotent inside the scheduled handler.
 
-Use these settings:
+The build token must have access to create/bind a D1 database. If deployment fails for lack of permission, the previous live reader remains intact; the account owner must adjust the account authorization. Do not enable paid plans or paid add-ons. The expected workload is far below Workers Free and D1 Free quotas, but free hosting is not an uptime guarantee.
+
+Paper trades and reviews are retained. Minute scan logs retain 14 days. A database lease blocks overlapping runs and unique market keys prevent duplicate entries. If storage cannot be written, the bot cannot add a paper entry.
+
+## Dashboard and read-only endpoints
+
+- `/`: responsive dashboard, refreshed every 60 seconds.
+- `/api/status`: latest saved scheduled scan, model diagnostics and paper balances.
+- `/api/trades`: latest 50 saved paper trades and simulation evidence.
+- `/api/review`: latest saved daily review.
+
+These are public **paper-only** reports. Do not put credentials or actual account information in these reports. HTTP visits do not run the strategy, mutate the database or contact the exchange. POST is refused. The dashboard marks scan data older than three minutes as stale.
+
+No Polymarket API key is needed. The program only sends unsigned GET requests to `gateway.polymarket.us`. There is no live-order path or automatic real-money promotion.
+
+## GitHub deployment connection
+
+The owner connected the existing Worker to this repository through Cloudflare Workers Builds. Settings:
 
 | Setting | Value |
 | --- | --- |
 | Repository | NorseNomads/norse-nomad |
 | Production branch | codex/polymarket-bot |
-| Root directory | bots/polymarket |
+| Root / Path | bots/polymarket |
 | Build command | npm test |
 | Deploy command | npm run deploy |
-| Build watch paths, if offered | bots/polymarket/** |
+| Preview builds | Prefer off; these never enable real betting |
+| Build watch paths, if available | bots/polymarket/** |
 
-Keep preview/non-production deployment disabled for this Worker. Review any automatically suggested command and replace it with the deploy command above; `wrangler versions upload` alone does not enable the cron configuration. Workers Builds installs the folder's locked dependencies before building.
+Pushes to that branch trigger builds. The bot can operate from this branch without merging the draft PR. A future branch change needs matching integration settings. No Cloudflare password or token should be committed to GitHub.
 
-Cloudflare may ask you to authorize its GitHub integration. That is an account-access step for the owner to review. No sign-in password, Cloudflare token, or Polymarket secret belongs in this repository or chat.
+## Verification
 
-After a successful build, the deployed cron setting should show `* * * * *`. Allow up to 15 minutes for a new cron trigger to propagate, then check Cloudflare's recent invocation logs for a scheduled run. Refreshing the public page verifies HTTP reads only; it does not prove the cron ran.
-
-For later updates, changes pushed to the selected branch and folder trigger a build and deployment. This repository's website deployment uses its own main branch; this bot branch need not be merged to use it. Changing the selected branch or merging this draft requires revisiting the integration settings.
-
-## Local checks
-
-```sh
-cd bots/polymarket
+```
 npm ci
 npm test
 npm run check
 ```
 
-No credentials are required for tests or dry-run bundling. Local tests use mock responses; a separate live public read is needed to verify connectivity from a new hosting location.
+The tests cover reference boundary verification, missing/stale data, order-book complements, fee/depth limits, official settlement, cash/risk accounting, lease expiry, duplicates, a complete scheduled cycle, no-order API restrictions and dashboard HTML escaping. Tests use synthetic feeds and an in-memory SQLite adapter. `npm run check` bundles with Wrangler without deploying. Local `wrangler dev --test-scheduled` also exercises the actual D1 runtime; its `__scheduled` test route is local-only.
 
-## Costs and next steps
-
-The code uses no paid AI API and requests a single market-list response per scheduled run. Use Workers Free and the included build quota; do not enable a paid plan or paid add-ons for this stage. Free services have quotas and are not an uptime guarantee.
-
-Next development: choose a market and an explicit forecasting method, add persistent paper-trade records with realistic fees and fill handling, then evaluate results. Do not treat a low contract price as evidence that it is underpriced. A profitable week alone does not establish that a strategy will keep making money.
+After deployment, inspect `/api/status` for a saved recent `latest.at` timestamp. That proves a scheduled run saved data. A working dashboard alone does not prove the cron ran. Confirm at least two timestamps advance over separate minutes. Do not claim a real profit, a full week of results, or a live order based on tests.
 
 Official references:
+- https://docs.polymarket.us/fees
 - https://docs.polymarket.us/api-reference/introduction
 - https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/
+- https://developers.cloudflare.com/d1/platform/pricing/
 - https://developers.cloudflare.com/workers/configuration/cron-triggers/

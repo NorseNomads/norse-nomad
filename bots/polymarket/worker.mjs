@@ -1,53 +1,27 @@
-// Step 1: public market reader. Cannot place orders.
-async function scan() {
-  const url = "https://gateway.polymarket.us/v1/markets?closed=false&limit=10";
-  const response = await fetch(url, {
-    signal: AbortSignal.timeout(10000),
-    headers: { Accept: "application/json" }
-  });
-  if (!response.ok) throw new Error("Polymarket returned HTTP " + response.status);
-  const data = await response.json();
-  if (!Array.isArray(data.markets)) throw new Error("Unexpected market data");
-  const markets = data.markets.filter(m => m.active && !m.closed);
-  const lines = [
-    "POLYMARKET BOT — CONNECTION TEST",
-    "Build: GitHub connection verified — reader-v2",
-    "Checked: " + new Date().toISOString(),
-    "Mode: read-only. No trades.",
-    "Prices are displayed quotes, not guaranteed fills.",
-    ""
-  ];
-  for (const market of markets) {
-    lines.push(market.title || market.question || market.slug);
-    for (const side of market.marketSides || []) {
-      const raw = side.quote?.value ?? side.price;
-      const price = raw == null || raw === "" ? NaN : Number(raw);
-      lines.push("  " + side.description + ": " +
-        (Number.isFinite(price) ? (price * 100).toFixed(1) + " cents" : "unavailable"));
-    }
-    lines.push("");
-  }
-  if (!markets.length) lines.push("No active markets in this response.");
-  return lines.join("\n");
+import {RULES} from './engine.mjs';
+import {Store} from './store.mjs';
+import {runPaper,BUILD,clock} from './runner.mjs';
+import {dashboard} from './dashboard.mjs';
+const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'};
+const json=(data,status=200)=>Response.json(data,{status,headers});
+export async function readDashboard(env) {
+ const db=env.DB?.withSession?env.DB.withSession('first-primary'):env.DB;
+ const store=new Store(db),now=clock();
+ const [latest,stats,trades,runs,review]=await Promise.all([store.latest(),store.stats(now),store.trades(),store.runs(),store.lastReview()]);
+ return {build:BUILD,mode:'PAPER',liveEnabled:false,now,rules:RULES,latest,stats,trades,runs,review};
 }
-
 export default {
-  async fetch(request) {
-    if (!["GET", "HEAD"].includes(request.method)) {
-      return new Response("Use GET", { status: 405 });
-    }
-    try {
-      return new Response(await scan(), {
-        headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" }
-      });
-    } catch (error) {
-      return new Response("Market check failed: " + error.message, {
-        status: 502,
-        headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" }
-      });
-    }
-  },
-  async scheduled() {
-    console.log(await scan());
-  }
+ async fetch(request,env) {
+  if(!['GET','HEAD'].includes(request.method)) return new Response('Read-only dashboard',{status:405,headers:{...headers,Allow:'GET, HEAD'}});
+  const path=new URL(request.url).pathname;
+  if(!['/','/api/status','/api/trades','/api/review'].includes(path)) return new Response('Not found',{status:404,headers});
+  let data;
+  try { data=await readDashboard(env); }
+  catch { data={build:BUILD,mode:'PAPER',liveEnabled:false,now:clock(),storageError:true}; }
+  if(path==='/api/status') return json({...data,trades:undefined,runs:undefined,review:undefined},data.storageError?503:200);
+  if(path==='/api/trades') return json({build:BUILD,mode:'PAPER',liveEnabled:false,trades:data.trades||[],storageError:!!data.storageError},data.storageError?503:200);
+  if(path==='/api/review') return json({build:BUILD,mode:'PAPER',liveEnabled:false,review:data.review||null,storageError:!!data.storageError},data.storageError?503:200);
+  return new Response(request.method==='HEAD'?null:dashboard(data),{headers:{...headers,'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"}});
+ },
+ async scheduled(controller,env) { await runPaper(env); }
 };
