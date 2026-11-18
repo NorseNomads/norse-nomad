@@ -41,6 +41,6 @@ test('dashboard escapes external titles and reports unstarted strategies without
 });
 test('public adapter refuses order paths and credentials, including redirects',async()=>{
  await assert.rejects(readPublic('https://api.exchange.coinbase.com/orders'),/Unapproved/);
- let opts;await readPublic('https://api.exchange.coinbase.com/products/BTC-USD',async(_,o)=>{opts=o;return Response.json(product);});assert.equal(opts.method,'GET');assert.equal(opts.credentials,'omit');assert.equal(opts.redirect,'manual');
+ let opts;await readPublic('https://api.exchange.coinbase.com/products/BTC-USD',async(_,o)=>{opts=o;return Response.json(product);});assert.equal(opts.headers['User-Agent'],'NomadPaperBot/1.0');assert.equal(opts.method,'GET');assert.equal(opts.credentials,'omit');assert.equal(opts.redirect,'manual');
  await assert.rejects(readPublic('https://api.exchange.coinbase.com/products/BTC-USD',async()=>new Response(null,{status:302})),/HTTP 302/);
 });

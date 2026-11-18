@@ -6,8 +6,8 @@ export async function readPublic(url,fetcher=fetch) {
  const u=new URL(url);
  if(u.username||u.password) throw Error('Credentials are not allowed');
  if(!((u.origin===COINBASE&&/^\/products\/BTC-USD(?:\/ticker|\/candles)?$/.test(u.pathname))||u.href===FED)) throw Error('Unapproved data source');
- const r=await fetcher(u.href,{method:'GET',redirect:'manual',credentials:'omit',signal:AbortSignal.timeout(8000),headers:{Accept:u.href===FED?'application/rss+xml':'application/json','Cache-Control':'no-cache'}});
- if(!r.ok) throw Error('Data source returned HTTP '+r.status);
+ const r=await fetcher(u.href,{method:'GET',redirect:'manual',credentials:'omit',signal:AbortSignal.timeout(8000),headers:{Accept:u.href===FED?'application/rss+xml':'application/json','Cache-Control':'no-cache','User-Agent':'NomadPaperBot/1.0'}});
+ if(!r.ok) {const detail=(await r.text()).slice(0,160).replace(/[\r\n]/g,' ');throw Error(u.pathname+' returned HTTP '+r.status+': '+detail);}
  return u.href===FED?r.text():r.json();
 }
 const positive=x=>Number.isFinite(x)&&x>0;
