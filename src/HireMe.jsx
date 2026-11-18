@@ -1,6 +1,7 @@
 import React from 'react';
 import './hire-me.css';
 
+const socialOfferEmail = 'mailto:contact@norsenomad.com?subject='+encodeURIComponent('$25 custom social graphic inquiry')+'&body='+encodeURIComponent('Platform and size:\nText for the graphic:\nPreferred colors/style:\nPhotos or logo I can provide:\nPreferred deadline:\n');
 const emailLink = 'mailto:contact@norsenomad.com?subject=Design%20project%20inquiry';
 const projects = [
   { slug: 'congress-flips', title: 'Congress Flips — Now What?', category: 'POLITICAL COMMENTARY', alt: 'Donald Trump beside a blue-lit Capitol with the headline Congress Flips — Now What?', description: 'A recognizable face, a two-word question, and a shift from red to blue give a political story an immediate visual hook.' },
@@ -23,7 +24,7 @@ export default function HireMe() {
         <p className="hire-eyebrow">ERIN CARNEY / GRAPHIC DESIGNER</p>
         <h1 id="hire-title">Give your story<br/>a <span>stronger image.</span></h1>
         <p className="hire-dek">YouTube thumbnails, social graphics, publications, and visual storytelling. Over 20 years of design and layout experience, with Photoshop and AI tools in the creative toolkit.</p>
-        <div className="hire-actions"><a className="hire-button" href={emailLink}>LET’S TALK ABOUT YOUR PROJECT <span aria-hidden="true">↗</span></a><a className="hire-text-link" href="#selected-work">VIEW THE WORK <span aria-hidden="true">↓</span></a></div>
+        <div className="hire-actions"><a className="hire-button" href="#social-graphic-offer">CUSTOM SOCIAL GRAPHIC — $25 <span aria-hidden="true">↓</span></a><a className="hire-text-link" href="#selected-work">VIEW THE WORK <span aria-hidden="true">↓</span></a></div>
         <div className="hire-disciplines"><span>YOUTUBE THUMBNAILS</span><span>SOCIAL GRAPHICS</span><span>LAYOUT & DESIGN</span></div>
       </div>
       <figure className="hire-feature">
@@ -32,7 +33,12 @@ export default function HireMe() {
       </figure>
     </section>
 
-    <nav className="hire-section-nav" aria-label="Browse the creative portfolio"><span>EXPLORE THE WORK</span><a href="#selected-work">Thumbnails</a><a href="#social-design">Social graphics</a><a href="#creative-projects">Books & projects</a><a href="#design-services">Services</a></nav>
+    <nav className="hire-section-nav" aria-label="Browse the creative portfolio"><span>EXPLORE THE WORK</span><a href="#social-graphic-offer">$25 graphic</a><a href="#selected-work">Thumbnails</a><a href="#social-design">Social graphics</a><a href="#creative-projects">Books & projects</a><a href="#design-services">Services</a></nav>
+
+    <section id="social-graphic-offer" className="hire-fixed-offer" aria-labelledby="social-offer-title">
+      <div className="hire-fixed-copy"><p className="hire-eyebrow">A SIMPLE PLACE TO START</p><h2 id="social-offer-title">Custom social graphic</h2><p className="hire-fixed-price">$25 <span>USD</span></p><p>One static graphic for your next promotion, announcement, or social post.</p><ul><li>One custom design in one agreed size</li><li>One round of revisions</li><li>A finished PNG or JPG ready to post</li></ul><p>Send your wording, preferred platform and size, colors, and any photos or logo you want used. I’ll confirm the brief and availability by email before you pay.</p><a className="hire-button" href={socialOfferEmail}>ASK ABOUT A $25 GRAPHIC <span aria-hidden="true">↗</span></a><p className="hire-fixed-note">Need extra sizes, several designs, or ongoing work? Email me for a separate quote.</p></div>
+      <figure><img src="/images/portfolio/daybreak-cafe.webp" width="1448" height="1086" alt="Daybreak Café social graphic with iced coffee and a croissant, shown as an illustrative portfolio concept" loading="lazy" decoding="async"/><figcaption>Example of my social graphic work · AI-assisted portfolio concept for an illustrative brand.</figcaption></figure>
+    </section>
 
     <section id="selected-work" className="hire-work" aria-labelledby="hire-work-title">
       <div className="hire-section-heading"><div><p className="hire-eyebrow">THE PORTFOLIO</p><h2 id="hire-work-title">Selected thumbnail concepts.</h2></div><p>Bold subjects. Clear hierarchy.<br/>A story you can see at a glance.</p></div>
