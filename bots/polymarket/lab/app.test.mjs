@@ -7,7 +7,7 @@ const product={id:'BTC-USD',status:'online',min_market_funds:'1',base_increment:
 const ticker={bid:'60000',ask:'60001',time:new Date(now*1000).toISOString()};
 const rows=Array.from({length:31},(_,i)=>[Math.floor(now/60)*60-i*60,59000,61000,60000,60000,1]);
 const xml='<rss><channel><item><title><![CDATA[Rates & outlook]]></title><link><![CDATA[https://www.federalreserve.gov/newsevents/test.htm]]></link><pubDate>Wed, 18 Nov 2026 19:00:00 GMT</pubDate></item></channel></rss>';
-function database(){const db=new DatabaseSync(':memory:');return {db,prepare(sql){let args=[];const s={bind(...a){args=a;return s;},async first(){return db.prepare(sql).get(...args)||null;},async run(){return {meta:{changes:Number(db.prepare(sql).run(...args).changes)}};}};return s;}};}
+function database(){const db=new DatabaseSync(':memory:');return {db,prepare(sql){let args=[];const s={bind(...a){args=a;return s;},async first(){return db.prepare(sql).get(...args)||null;},async all(){return {results:db.prepare(sql).all(...args)};},async run(){return {meta:{changes:Number(db.prepare(sql).run(...args).changes)}};}};return s;}};}
 test('crypto watcher rejects bad quotes, incomplete history and unavailable products; never declares execution verified',()=>{
  const q=cryptoObservation(product,ticker,rows,now,65000);assert.equal(q.anchor,65000);assert.equal(q.gridSignal,true);assert.equal(q.executionVerified,false);assert.equal(q.budgetFitsBeforeFees,false);assert.match(q.tradingBlock,/before fees/);
  assert.throws(()=>cryptoObservation(product,{...ticker,time:new Date((now-11)*1000).toISOString()},rows,now),/stale/);
@@ -28,7 +28,7 @@ test('scheduled watch state persists, caches news and preserves grid anchor acro
  t+=20;fail=true;await runLab({DB},{read,now:()=>t});const outage=await new LabStore(DB).latest();assert.equal(outage.crypto,null);assert.equal(outage.savedAnchor,60001);assert.equal(newsReads,1);
  t+=20;fail=false;await runLab({DB},{read,now:()=>t});assert.equal((await new LabStore(DB).latest()).crypto.anchor,60001);
  await new LabStore(DB).save({...first,at:now-1});assert.equal((await new LabStore(DB).latest()).at,t);
- assert.equal(DB.db.prepare("SELECT COUNT(*) n FROM sqlite_master WHERE type='table'").get().n,1);
+ assert.equal(DB.db.prepare("SELECT COUNT(*) n FROM sqlite_master WHERE type='table'").get().n,4);
 });
 test('one failed source does not hide the other; stale observations do not show running status',async()=>{
  const DB=database();const r=await runLab({DB},{now:()=>now,read:async url=>{if(url.includes('federalreserve'))return xml;throw Error('No price source');}});

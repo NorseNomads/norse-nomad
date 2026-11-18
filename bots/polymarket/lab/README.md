@@ -67,3 +67,17 @@ The minute scheduler runs the existing paper engine and an independent public-da
 Coinbase Exchange currently publishes a $1 BTC-USD minimum before fees. The app therefore blocks orders under the requested $1 total cost cap. Account fee rates remain unknown. No crypto fill, wallet return, or fully working multi-level grid is implied. News is monitoring only; ETF requires paper brokerage credentials. Shared lab trading controls are tested draft functions, not yet active across the existing Polymarket ledger. Separate lab wallets will be created when an executable paper adapter is connected.
 
 No weather strategy, IPO module, or Metaculus connection has been added.
+
+## Crypto paper execution, version crypto-paper-v1
+
+The scheduled lab now runs an actual persistent simulator in `paper.mjs`. It records entries and exits in `crypto_paper_trades`, durable engine status in `crypto_paper_state`, and guards writes with a separate expiring lease. No real-money API or account connection exists. Public page visits do not trigger orders.
+
+Each crypto strategy starts with $100 imaginary cash. A purchase targets $2 notional, capped at $2.04 including modeled fees/slippage. This intentionally supersedes the unusable $1 total crypto budget: the public venue minimum is $1 before costs, and a minimum-sized holding can become too small to sell after a tiny decline. Minimum quantities, fresh quotes, and exit minimums remain checked. An exit blocked by the venue minimum retains its exposure and unrealized loss; it is never erased or treated as a settled win.
+
+The grid seeds rung 0 on its first valid scheduled scan. It can subsequently buy rungs 1 and 2 at 3% and 6% below the durable anchor. Each rung is unique while open; a strategy waits an hour after an exit before buying again. The dip buyer waits for ask <= 97% of the mean of 30 completed one-minute candles. Only one new position per strategy per minute may be entered.
+
+Profit targets use proceeds after modeled costs: grid 4%, dip 5%. Price-loss triggers: grid 4%, dip 3% from modeled entry price. Observed quotes may gap past triggers; no fixed loss is guaranteed. Crypto strategies share $6.12 maximum open cost and a daily loss reserve that subtracts all open costs. Polymarket's existing $1 entries, history, bankroll, and risk limits remain separate.
+
+Simulation assumes 0.6% fees each way, 0.1% slippage each way, and adverse cent rounding. These are explicit experimental assumptions, not a user's verified fee tier. The simulator does not reproduce real liquidity, queues, broker eligibility, or actual fills. Historical draft signal helpers in `strategies.mjs` are not the live scheduled simulator. The immutable version/config is saved with entry evidence. ETF and news trade execution remain unconnected.
+
+Validation: 34 passing tests, including two-wallet risk reserves, durable restart behavior, duplicate and expired-lease rejection, profit/loss accounting, unavailable/stale data, and venue-minimum exits. Existing Polymarket coverage remains passing.
