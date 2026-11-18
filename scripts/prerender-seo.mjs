@@ -14,6 +14,10 @@ const homeHtml = await readFile(new URL('index.html', dist), 'utf8');
 const sitemap = await readFile(new URL('sitemap.xml', dist), 'utf8');
 
 const pages = {
+  '/discoveries': ['Latest Discoveries', 'Archaeological discoveries, real museum photographs, and the people behind the finds.'],
+  '/glossary': ['Norse Glossary', 'Plain-language definitions of Norse terms, runic writing, and archaeological vocabulary.'],
+  '/oath-and-thorn': ['Oath & Thorn', 'Explore Erin Carney’s Norse-inspired tabletop roleplaying game and find the free playtest.'],
+  '/social': ['From Instagram & X', 'Find Norse Nomad stories, certificates, products, and the links featured on Instagram and X.'],
   '/': ['Norse Nomad — Myth • History • Runes • Sagas', 'Explore Norse mythology, Viking-Age history, runes, sagas, language, archaeology, and the evidence behind the stories.'],
   '/viking-world': ['The Living Viking World — Skeldvik', 'Build and grow a Viking-inspired settlement, make meaningful choices, explore the fjord, and uncover a hidden mystery.'],
   '/mythology': ['Norse Mythology — Gods, Monsters, Magic & Ragnarök', 'Explore Norse gods, giants, dwarfs, monsters, magic, the afterlife, Yggdrasil, and Ragnarök.'],
