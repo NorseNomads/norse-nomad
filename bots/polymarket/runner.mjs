@@ -1,7 +1,7 @@
 import {RULES,parseMarket,estimate,sideBooks,choose,finalPayout,riskReason} from "./engine.mjs";
 import {Store} from "./store.mjs";
 
-export const BUILD="paper-v3.4";
+export const BUILD="paper-v3.5";
 export const clock=()=>Date.now()/1000;
 export function slugAt(now) {
   return "cpc-btc-updown-5m-"+new Date(Math.floor(now/300)*300000).toISOString().slice(0,16).replace("T","-").replace(":","")+"z";

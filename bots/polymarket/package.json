@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "test": "node --test worker.test.mjs lab/strategies.test.mjs lab/app.test.mjs lab/paper.test.mjs",
+    "test": "node --test worker.test.mjs lab/strategies.test.mjs lab/app.test.mjs lab/paper.test.mjs lab/equity.test.mjs",
     "deploy": "wrangler deploy",
     "check": "wrangler deploy --dry-run",
     "test:lab": "node --test lab/strategies.test.mjs"
