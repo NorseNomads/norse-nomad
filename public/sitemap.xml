@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://norsenomad.com/discoveries</loc></url>
+  <url><loc>https://norsenomad.com/glossary</loc></url>
+  <url><loc>https://norsenomad.com/oath-and-thorn</loc></url>
+  <url><loc>https://norsenomad.com/social</loc></url>
+  <url><loc>https://norsenomad.com/discoveries/morstad-hoard</loc></url>
   <url><loc>https://norsenomad.com/rune-reference</loc></url>
   <url><loc>https://norsenomad.com/viking-world</loc></url>
   <url><loc>https://norsenomad.com/</loc></url>
