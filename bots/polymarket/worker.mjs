@@ -11,6 +11,7 @@ async function scan() {
   const markets = data.markets.filter(m => m.active && !m.closed);
   const lines = [
     "POLYMARKET BOT — CONNECTION TEST",
+    "Build: GitHub connection verified — reader-v2",
     "Checked: " + new Date().toISOString(),
     "Mode: read-only. No trades.",
     "Prices are displayed quotes, not guaranteed fills.",
