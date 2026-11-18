@@ -17,5 +17,6 @@
       "binding": "DB",
       "database_name": "polymarket-paper-ledger"
     }
-  ]
+  ],
+  "keep_vars": true
 }
