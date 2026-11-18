@@ -57,3 +57,13 @@ The tests cover the five selected module IDs, strictly paper proposals, shared e
 - Kraken quotes and candles: https://docs.kraken.com/api-reference/market-data/get-ticker-information and https://docs.kraken.com/api-reference/market-data/get-ohlc-data
 - SEC APIs: https://www.sec.gov/search-filings/edgar-application-programming-interfaces
 - Federal Reserve RSS: https://www.federalreserve.gov/feeds/feeds.htm
+
+## Integrated dashboard, November 18
+
+The Worker home page now displays all five strategies. `/polymarket` retains the original paper ledger and risk dashboard; all original API routes are unchanged. `/api/app` exposes the combined status.
+
+The minute scheduler runs the existing paper engine and an independent public-data watcher. The latter saves only `lab_status`, never paper fills or balances. It shares a BTC-USD quote/candle snapshot between the grid and dip watches, persists the first grid anchor across restarts, validates the 30 completed one-minute candles, and caches the official Federal Reserve RSS for 15 minutes. Feed failures do not stop the existing Polymarket engine.
+
+Coinbase Exchange currently publishes a $1 BTC-USD minimum before fees. The app therefore blocks orders under the requested $1 total cost cap. Account fee rates remain unknown. No crypto fill, wallet return, or fully working multi-level grid is implied. News is monitoring only; ETF requires paper brokerage credentials. Shared lab trading controls are tested draft functions, not yet active across the existing Polymarket ledger. Separate lab wallets will be created when an executable paper adapter is connected.
+
+No weather strategy, IPO module, or Metaculus connection has been added.
