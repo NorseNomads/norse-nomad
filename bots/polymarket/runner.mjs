@@ -1,7 +1,7 @@
 import {RULES,parseMarket,estimate,sideBooks,choose,finalPayout,riskReason} from "./engine.mjs";
 import {Store} from "./store.mjs";
 
-export const BUILD="paper-v3";
+export const BUILD="paper-v3.1";
 export const clock=()=>Date.now()/1000;
 export function slugAt(now) {
   return "cpc-btc-updown-5m-"+new Date(Math.floor(now/300)*300000).toISOString().slice(0,16).replace("T","-").replace(":","")+"z";
@@ -11,7 +11,7 @@ export async function publicRead(path,fetcher=fetch) {
   const u=new URL(path,"https://gateway.polymarket.us");
   if(u.origin!=="https://gateway.polymarket.us" || !/^\/v1\/(market\/slug\/|markets\/|asset-prices\/history)/.test(u.pathname)) throw Error("Only public market reads are allowed");
   u.searchParams.set("_",String(Date.now()));
-  const response=await fetcher(u.toString(),{method:"GET",headers:{Accept:"application/json"},signal:AbortSignal.timeout(8000),credentials:"omit",redirect:"error"});
+  const response=await fetcher(u.toString(),{method:"GET",headers:{Accept:"application/json"},signal:AbortSignal.timeout(8000),credentials:"omit",redirect:"manual"});
   if(!response.ok) throw Error("Public market API returned HTTP "+response.status);
   return response.json();
 }

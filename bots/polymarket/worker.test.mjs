@@ -76,6 +76,15 @@ test('HTTP reads never run the trader; missing storage, unknown routes and remot
  assert.equal((await worker.fetch(new Request('https://bot.test',{method:'POST'}),{DB:db})).status,405);assert.equal((await worker.fetch(new Request('https://bot.test/run'),{DB:db})).status,404);
 });
 test('API helper allows only unsigned public GETs and rejects orders or foreign hosts',async()=>{
- let checked=false;await publicRead('/v1/asset-prices/history',async(url,o)=>{checked=true;assert.equal(new URL(url).origin,'https://gateway.polymarket.us');assert.equal(o.method,'GET');assert.equal(o.headers.Authorization,undefined);assert.equal(o.credentials,'omit');return Response.json({series:[]});});
+ let checked=false;await publicRead('/v1/asset-prices/history',async(url,o)=>{checked=true;assert.equal(new URL(url).origin,'https://gateway.polymarket.us');assert.equal(o.method,'GET');assert.equal(o.headers.Authorization,undefined);assert.equal(o.credentials,'omit');assert.equal(o.redirect,'manual');return Response.json({series:[]});});
  assert.equal(checked,true);await assert.rejects(publicRead('https://example.test/v1/markets/x'),/Only public/);await assert.rejects(publicRead('/v1/orders'),/Only public/);assert.equal(RULES.live,false);
+});
+
+test('audit uses completed Eastern calendar days, counts real coverage and refuses an empty green week',async()=>{
+ const {midnight}=await import('./store.mjs');
+ assert.equal(midnight('2026-11-18'),Date.parse('2026-11-18T05:00:00Z')/1000);
+ assert.equal((midnight('2026-03-09')-midnight('2026-03-08'))/3600,23);
+ assert.equal((midnight('2026-11-02')-midnight('2026-11-01'))/3600,25);
+ const db=database(),s=new Store(db);await s.init();const r=await s.audit(base+120);
+ assert.equal(r.week.daily.length,7);assert.equal(r.week.startDay,'2026-11-11');assert.equal(r.week.endExclusiveDay,'2026-11-18');assert.equal(r.evidenceGatePassed,false);assert.equal(r.liveEnabled,false);
 });

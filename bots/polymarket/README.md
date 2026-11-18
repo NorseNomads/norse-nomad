@@ -30,6 +30,7 @@ Paper trades and reviews are retained. Minute scan logs retain 14 days. A databa
 - `/api/status`: latest saved scheduled scan, model diagnostics and paper balances.
 - `/api/trades`: latest 50 saved paper trades and simulation evidence.
 - `/api/review`: latest saved daily review.
+- `/api/report`: fresh audit of seven completed Eastern calendar days, saved-scan coverage, realized paper P/L, fees, drawdown, unresolved entries and Brier score. Its evidence gate never enables real betting.
 
 These are public **paper-only** reports. Do not put credentials or actual account information in these reports. HTTP visits do not run the strategy, mutate the database or contact the exchange. POST is refused. The dashboard marks scan data older than three minutes as stale.
 
@@ -59,7 +60,7 @@ npm test
 npm run check
 ```
 
-The tests cover reference boundary verification, missing/stale data, order-book complements, fee/depth limits, official settlement, cash/risk accounting, lease expiry, duplicates, a complete scheduled cycle, no-order API restrictions and dashboard HTML escaping. Tests use synthetic feeds and an in-memory SQLite adapter. `npm run check` bundles with Wrangler without deploying. Local `wrangler dev --test-scheduled` also exercises the actual D1 runtime; its `__scheduled` test route is local-only.
+The eleven tests cover reference boundary verification, missing/stale data, order-book complements, fee/depth limits, official settlement, cash/risk accounting, lease expiry, duplicates, a complete scheduled cycle, no-order API restrictions and dashboard HTML escaping. Tests use synthetic feeds and an in-memory SQLite adapter. `npm run check` bundles with Wrangler without deploying. Local `wrangler dev --test-scheduled` also exercises the actual D1 runtime; its `__scheduled` test route is local-only.
 
 After deployment, inspect `/api/status` for a saved recent `latest.at` timestamp. That proves a scheduled run saved data. A working dashboard alone does not prove the cron ran. Confirm at least two timestamps advance over separate minutes. Do not claim a real profit, a full week of results, or a live order based on tests.
 
@@ -69,3 +70,5 @@ Official references:
 - https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/
 - https://developers.cloudflare.com/d1/platform/pricing/
 - https://developers.cloudflare.com/workers/configuration/cron-triggers/
+
+Production validation found that the Workers runtime requires redirect mode `manual`; the public API helper now uses that mode and refuses non-success responses. The initial scheduled scan successfully initialized D1 and saved its skipped-run reason. Follow-up scans must verify the compatibility fix and paper results.

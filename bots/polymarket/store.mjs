@@ -2,6 +2,18 @@ import {RULES} from "./engine.mjs";
 
 const dayFormat=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"});
 const hourFormat=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour:"numeric",hourCycle:"h23"});
+const boundaryFormat=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
+export function midnight(day) {
+  const target=Date.parse(day+"T00:00:00Z")/1000;
+  let guess=target;
+  for(let i=0;i<3;i++) {
+    const p=Object.fromEntries(boundaryFormat.formatToParts(new Date(guess*1000)).map(x=>[x.type,x.value]));
+    const asUTC=Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second)/1000;
+    guess=target-(asUTC-guess);
+  }
+  return guess;
+}
+const shiftDay=(day,n)=>new Date(Date.parse(day+"T12:00:00Z")+n*86400000).toISOString().slice(0,10);
 export function localDay(now) {
   const parts=dayFormat.formatToParts(new Date(now*1000));
   const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));
@@ -90,5 +102,28 @@ export class Store {
   async lastReview() {
     const r=await this.statement("SELECT report FROM reviews ORDER BY day DESC LIMIT 1").first();
     return r?JSON.parse(r.report):null;
+  }
+  async audit(now) {
+    const today=localDay(now),startDay=shiftDay(today,-7),start=midnight(startDay),end=midnight(today);
+    const daily=[];
+    for(let i=0;i<7;i++) {
+      const day=shiftDay(startDay,i),a=midnight(day),b=midnight(shiftDay(day,1));
+      const coverage=await this.statement("SELECT COUNT(*) AS observed,COALESCE(SUM(healthy),0) AS healthy FROM runs WHERE minute>=? AND minute<?",Math.ceil(a/60),Math.ceil(b/60)).first();
+      const activity=await this.statement("SELECT COUNT(*) AS entries,COALESCE(SUM(CASE WHEN settled IS NOT NULL THEN 1 ELSE 0 END),0) AS settled,COALESCE(SUM(pnl),0) AS pnl FROM trades WHERE entry_day=?",day).first();
+      const expected=(b-a)/60;
+      daily.push({day,expectedScans:expected,observedScans:coverage.observed,healthyScans:coverage.healthy,healthyCoverage:coverage.healthy/expected,...activity});
+    }
+    const trades=(await this.statement("SELECT side,probability,cost,fees,pnl,payout,settled,entered FROM trades WHERE entered>=? AND entered<? ORDER BY settled,slug",start,end).all()).results;
+    const settled=trades.filter(t=>t.settled!==null),unresolved=trades.length-settled.length;
+    const overdue=await this.statement("SELECT COUNT(*) AS n FROM trades WHERE settled IS NULL AND end<?",now-600).first();
+    let equity=RULES.bankroll,peak=equity,drawdown=0;
+    for(const t of settled){equity+=t.pnl;peak=Math.max(peak,equity);drawdown=Math.max(drawdown,peak-equity);}
+    const realized=settled.reduce((s,t)=>s+t.pnl,0),binary=settled.filter(t=>t.payout===0||t.payout===1);
+    const conditions={sevenCompleteDaysOfCoverage:daily.every(d=>d.healthyCoverage>=.95),settledEntryEveryDay:daily.every(d=>d.settled>=1),atLeast50SettledEntries:settled.length>=50,positiveNetPnl:realized>0,drawdownAtMost45:drawdown<=45,noUnresolvedWeekEntries:unresolved===0,noOverdueEntries:overdue.n===0};
+    const latest=await this.latest();
+    return {at:now,mode:"PAPER",liveEnabled:false,lastCycleAt:latest?.at??null,latestHealthy:latest?.healthy??false,stats:await this.stats(now),
+      week:{startDay,endExclusiveDay:today,start,end,daily,entries:trades.length,settled:settled.length,unresolved,realized,estimatedFees:settled.reduce((s,t)=>s+t.fees,0),maxRealizedDrawdown:drawdown,binaryBrier:binary.length?binary.reduce((s,t)=>s+(t.probability-t.payout)**2,0)/binary.length:null,binarySamples:binary.length},
+      overdueEntries:overdue.n,overdueDefinition:"Unsettled more than 10 minutes after the contract window ended",conditions,
+      evidenceGatePassed:Object.values(conditions).every(Boolean),verdict:"PAPER ONLY; no automatic real-money promotion",notes:["Coverage means healthy saved minute scans, not continuous tick-by-tick monitoring.","Brier scores and simulated P/L do not prove executable profitability.","Fees are conservative estimates; slippage reserves are included in costs."]};
   }
 }

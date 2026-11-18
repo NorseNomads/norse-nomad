@@ -14,7 +14,11 @@ export default {
  async fetch(request,env) {
   if(!['GET','HEAD'].includes(request.method)) return new Response('Read-only dashboard',{status:405,headers:{...headers,Allow:'GET, HEAD'}});
   const path=new URL(request.url).pathname;
-  if(!['/','/api/status','/api/trades','/api/review'].includes(path)) return new Response('Not found',{status:404,headers});
+  if(!['/','/api/status','/api/trades','/api/review','/api/report'].includes(path)) return new Response('Not found',{status:404,headers});
+  if(path==='/api/report') {
+   try {return json({build:BUILD,...await new Store(env.DB).audit(clock())});}
+   catch {return json({build:BUILD,mode:'PAPER',liveEnabled:false,storageError:true},503);}
+  }
   let data;
   try { data=await readDashboard(env); }
   catch { data={build:BUILD,mode:'PAPER',liveEnabled:false,now:clock(),storageError:true}; }
