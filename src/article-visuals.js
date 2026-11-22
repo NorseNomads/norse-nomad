@@ -116,7 +116,7 @@ export const articleVisuals={
 "runes/runes-and-magic":{
   kicker:"WRITING • PROTECTION • CURSES • RITUAL",
   facts:[["True","Some inscriptions are explicitly magical"],["False","Not every rune was a magic symbol"],["Contexts","Amulets • objects • literary spells"],["Method","Read the inscription before assigning meaning"]],
-  callouts:[["MAGIC EXISTED","Protective and ritual inscriptions are part of the historical record."],["WRITING CAME FIRST","Runes also recorded names, ownership, memorials, trade, jokes, and prayers."],["MYSTERIOUS ≠ MAGICAL","An unreadable sequence may simply be damaged or linguistically difficult."]],
+  callouts:[["MAGIC EXISTED","Protective and ritual inscriptions are part of the historical record."],["WRITING CAME FIRST","Runes also recorded names, ownership, memorials, trade, jokes, and prayers."],["MYSTERIOUS ≠ MAGICAL","An unreadable sequence may simply be damaged or hard to understand in the original language."]],
   diagram:{title:"RUNES IN CONTEXT",center:"RUNES",nodes:["WRITING","MAGIC","MEMORY","PRAYER","OWNERSHIP","GRAFFITI"]}
 },
 "sagas/njals-saga":{
@@ -133,3 +133,4 @@ export const articleVisuals={
 }
 };
 export const getArticleVisual=(category,slug)=>articleVisuals[category+'/'+slug]||null;
+

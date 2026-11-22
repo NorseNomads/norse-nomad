@@ -4,15 +4,15 @@ export const historyEnrichment={
 ["Navigation without modern instruments","Norse sailors combined experience, coastline knowledge, winds, currents, bird behavior, wave patterns, landmarks, and the position of the sun and stars. Claims about standardized use of devices such as 'sun stones' remain debated and should not be treated as universal Viking technology."]
 ],sources:["Skuldelev ship finds","Viking Ship Museum Roskilde research"]},
 "farms-families-and-work":{sections:[
-["The household was an economic engine","Textile production, dairying, animal care, storage, brewing, food preservation, woodworking, and repair work turned the household into a production center. Much of this labor is less visible in heroic literature than raids and feuds, but archaeology shows how essential it was."],
+["What people made at home","Textile production, dairying, animal care, storage, brewing, food preservation, woodworking, and repair work turned the household into a production center. Much of this labor is less visible in heroic literature than raids and feuds, but archaeology shows how essential it was."],
 ["Status shaped daily life","Free farmers, wealthy landowners, dependents, servants, enslaved people, and itinerant specialists did not experience the same Viking Age. Housing size, diet, grave goods, legal rights, and access to imported objects could differ dramatically."]
 ],sources:["Settlement archaeology","Household and farmstead studies"]},
 "trade-from-baghdad-to-dublin":{sections:[
 ["Silver connected distant economies","Large quantities of Islamic dirhams found in Scandinavia show how deeply northern trade connected with routes reaching the Abbasid world. Coins were often valued by weight rather than face value and could be cut into hacksilver."],
-["Trade and violence overlapped","The same person might raid in one season, trade in another, or participate in both at once. Captives, tribute, protection payments, and market exchange were all part of the broader economy, which makes simple labels such as 'merchant' and 'raider' less tidy than they sound."]
+["A person could trade and raid","The same person might raid in one season, trade in another, or participate in both at once. Captives, tribute, protection payments, and market exchange were all part of the broader economy, which makes simple labels such as 'merchant' and 'raider' less tidy than they sound."]
 ],sources:["Arabic silver hoards","Numismatic and trade-network studies"]},
 "greenland-vinland-and-the-west":{sections:[
-["Greenland was not a temporary outpost","The Eastern and Western Settlements supported farms, churches, livestock, hunting, trade, and connections with Iceland and Norway for centuries. Norse Greenlanders exported products such as walrus ivory and adapted to a demanding environment."],
+["People lived in Greenland for centuries","The Eastern and Western Settlements supported farms, churches, livestock, hunting, trade, and connections with Iceland and Norway for centuries. Norse Greenlanders exported products such as walrus ivory and adapted to a demanding environment."],
 ["Vinland remains larger than one site","L'Anse aux Meadows proves a Norse presence in North America, but the saga name Vinland probably referred to a broader region. The exact geography, duration of visits, and scale of contact with Indigenous peoples remain open questions."]
 ],sources:["L'Anse aux Meadows archaeology","Greenland Norse settlement research"]},
 "who-was-a-viking":{sections:[
@@ -144,3 +144,4 @@ export const historyEnrichment={
 ["Why people buried silver","Hoards may represent savings, emergency concealment, ritual deposition, merchant stock, or political instability. The reason for burial cannot always be recovered, which is why context matters."]
 ],sources:["Cuerdale Hoard studies","Scandinavian hacksilver research"]}
 };
+

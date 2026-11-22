@@ -461,3 +461,8 @@ First implementation: story-led homepage, a shared uncluttered reference-article
 Next passes: expand Odin, Thor and Freyja; build stronger history and saga features; audit repeated prose across entries; then revise category landings, folklore and fiction. Check mobile reading and image composition throughout.
 
 Shop direction: organize existing published goods into Gods & Beasts, The Wanderer, Beyond the Known, and Troublemakers. Introduce each with artwork and a short story, retaining Etsy/Payhip checkout. Recent design drafts are not yet published products and must not be presented as available inventory. Final print masters must be verified at 300 DPI at intended dimensions before product production.
+
+
+## Clear writing for all readers — November 22, 2026
+The owner wants the whole site to be understandable to teens and younger newcomers as well as adults. Apply [the writing standard](EDITORIAL_STYLE.md) to existing pages and all new work. Keep useful vocabulary, including cosmology and divination, and explain unfamiliar terms rather than removing them. Use concrete details and direct storytelling instead of flowery or abstract commentary. Add simple pronunciation hints at first use for selected unfamiliar names. Preserve the depth of long articles and keep reading-time labels off the site.
+
