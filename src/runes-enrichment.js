@@ -33,7 +33,7 @@ export const runesEnrichment={
 ],sources:["Sigrdrífumál","Runic amulets","Scandinavian magical inscriptions"]},
 "bind-runes-history-and-modern-use":{sections:[
 ["Historical bind runes were practical as well as decorative","Combining rune forms could save space, create monograms, or produce distinctive signatures. Their historical use was not limited to magical symbols."],
-["Modern bind-rune design is a living tradition","Contemporary practitioners often combine rune shapes to represent words, wishes, or concepts. That can be meaningful modern symbolism, but it should not be presented as an unchanged Viking-Age system unless a older example to compare it with exists."]
+["Modern bind-rune design is a living tradition","Contemporary practitioners often combine rune shapes to represent words, wishes, or concepts. That can be meaningful modern symbolism, but it should not be presented as an unchanged Viking-Age system unless an older example supports that claim."]
 ],sources:["Runic inscriptions","Medieval manuscripts"]},
 "rune-poems":{sections:[
 ["The poems are teaching texts","Rune poems likely helped preserve rune names and associations that helped people remember them. Their short verses connect each rune with an image, object, social idea, or natural force."],
