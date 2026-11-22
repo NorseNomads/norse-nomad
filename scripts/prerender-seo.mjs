@@ -1,5 +1,6 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
+import { odinJesusEssay } from '../src/odin-jesus-essay.js';
 import { articles } from '../src/content.js';
 import { ancestryArticles } from '../src/ancestry.js';
 
@@ -14,6 +15,7 @@ const homeHtml = await readFile(new URL('index.html', dist), 'utf8');
 const sitemap = await readFile(new URL('sitemap.xml', dist), 'utf8');
 
 const pages = {
+  ['/blog/' + odinJesusEssay.slug]: [odinJesusEssay.title, odinJesusEssay.summary],
   '/discoveries': ['Latest Discoveries', 'Archaeological discoveries, real museum photographs, and the people behind the finds.'],
   '/glossary': ['Norse Glossary', 'Plain-language definitions of Norse terms, runic writing, and archaeological vocabulary.'],
   '/oath-and-thorn': ['Oath & Thorn', 'Explore Erin Carney’s Norse-inspired tabletop roleplaying game and find the free playtest.'],
