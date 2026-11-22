@@ -1,6 +1,6 @@
 export const sagasEnrichment={
 "sagas-of-icelanders":{sections:[
-["Written later than the events they describe","Most family sagas were written in the thirteenth and fourteenth centuries about people supposedly living two or three centuries earlier. They preserve cultural memory, but they also reflect the literary concerns of medieval Iceland."],
+["Written later than the events they describe","Most family sagas were written in the thirteenth and fourteenth centuries about people supposedly living two or three centuries earlier. They preserve stories and memories passed down over time, but they also reflect the literary concerns of medieval Iceland."],
 ["Understatement is part of the style","Characters often respond to death, humiliation, and revenge with clipped dialogue rather than emotional monologues. That restraint makes the violence more powerful and rewards close reading."]
 ],sources:["Íslendingasögur scholarship","Medieval Icelandic literary studies"]},
 "erik-the-red-and-vinland":{sections:[
@@ -32,8 +32,8 @@ export const sagasEnrichment={
 ["Paganism and Christianity overlap","The saga depicts conversion alongside older rituals, ghosts, and legal disputes, making it especially valuable for studying how medieval Iceland imagined religious transition."]
 ],sources:["Eyrbyggja saga","Icelandic landscape studies"]},
 "kings-sagas":{sections:[
-["Royal history was political literature","Kings' sagas preserve skaldic verse and older traditions, but they were written in worlds where royal legitimacy, Icelandic independence, and Norwegian politics still mattered."],
-["Speeches are literary constructions","Long speeches attributed to kings and chieftains cannot be treated as transcripts. They reveal how medieval authors wanted political choices to be understood."]
+["Royal history was political literature","Kings' sagas preserve skaldic verse and older traditions, but they were written in worlds where a ruler’s right to rule, Icelandic independence, and Norwegian politics still mattered."],
+["Speeches may have been written by the author","Long speeches attributed to kings and chieftains cannot be treated as exact records of what was said. They reveal how medieval authors wanted political choices to be understood."]
 ],sources:["Heimskringla","Morkinskinna","Fagrskinna"]},
 "poetic-edda-guide":{sections:[
 ["The manuscript is younger than many poems","Codex Regius was written in the thirteenth century, but some poems may preserve much older material. Dating individual lays is difficult and often debated."],
@@ -52,8 +52,8 @@ export const sagasEnrichment={
 ["Loyalty becomes impossible","Family, marriage, sworn brotherhood, and revenge obligations pull characters in conflicting directions. The tragedy comes from duties that cannot all be honored at once."]
 ],sources:["Gísla saga Súrssonar","Saga scholarship"]},
 "hrafnkels-saga":{sections:[
-["A legal victory is not the end","Hrafnkell loses power through law, yet later rebuilds influence and eventually dominates his opponents again. The saga questions whether formal justice can permanently reshape social hierarchy."],
-["Its historicity is debated","Because the story is unusually compact and artfully structured, scholars have often used it in debates over how much saga narrative reflects oral history versus literary invention."]
+["A legal victory is not the end","Hrafnkell loses power through law, yet later rebuilds influence and eventually dominates his opponents again. The saga questions whether formal justice can permanently reshape ranks in society."],
+["Did these events really happen?","Because the story is unusually compact and artfully structured, scholars have often used it in debates over how much saga narrative reflects oral history versus details invented by a writer."]
 ],sources:["Hrafnkels saga","Saga historicity studies"]},
 "eirik-the-red-saga":{sections:[
 ["Greenland society frames the voyages","The saga gives unusual attention to farms, Christianity, prophecy, and settlement life before moving into exploration."],
@@ -68,8 +68,8 @@ export const sagasEnrichment={
 ["They preserve outsiders at court","Many stories feature Icelanders confronting kings or elite households abroad, where wit and verbal nerve matter as much as combat."]
 ],sources:["Morkinskinna","Flateyjarbók"]},
 "hemskringla-guide":{sections:[
-["Skaldic verse gives the work unusual depth","Snorri often quotes older poems as evidence, which can preserve material closer in time to the events than his own prose narrative."],
-["The title is modern","Heimskringla takes its conventional title from the opening words of one manuscript. It is a later name for a collection of royal biographies."]
+["Skaldic verse gives the work unusual depth","Snorri often quotes older poems as evidence, which can preserve material closer in time to the events than his own account."],
+["The title is modern","Heimskringla takes the title usually used today from the opening words of one manuscript. It is a later name for a collection of royal biographies."]
 ],sources:["Heimskringla","Skaldic source studies"]},
 "saxo-and-norse-tradition":{sections:[
 ["Saxo turns myth into history","Writing in Latin for a Danish elite audience, Saxo often recasts gods or legendary figures as ancient rulers and warriors."],
@@ -81,6 +81,7 @@ export const sagasEnrichment={
 ],sources:["Beowulf","Lejre archaeology","Germanic heroic studies"]},
 "legendary-sagas-fornaldarsogur":{sections:[
 ["The past becomes deliberately fantastic","These sagas are set before Iceland's settlement and freely use monsters, magic swords, giants, distant kingdoms, and legendary heroes."],
-["Fantasy still preserves cultural memory","Even when historically impossible, legendary sagas can preserve names, motifs, heroic traditions, and medieval ideas about an imagined ancient North."]
+["Fantasy still preserves stories and memories passed down over time","Even when historically impossible, legendary sagas can preserve names, motifs, heroic traditions, and medieval ideas about an imagined ancient North."]
 ],sources:["Fornaldarsögur Norðurlanda","Legendary saga scholarship"]}
 };
+

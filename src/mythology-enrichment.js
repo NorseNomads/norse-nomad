@@ -9,14 +9,14 @@ sources:["John Lindow, Norse Mythology: A Guide to the Gods, Heroes, Rituals, an
 "thor-defender-of-gods-and-humans":{
 sections:[
 ["Thor in worship and place names","Thor's popularity is reflected in personal names, place names, amulets, and literary references across the Norse world. During the conversion period, hammer pendants appear in large numbers and are sometimes interpreted as visible statements of attachment to traditional religion in a landscape where crosses were becoming increasingly common."],
-["Protector of ordered space","Many myths place Thor at the boundary between the gods' world and dangerous outside forces. His battles with jötnar are not simply monster fights; they repeatedly dramatize the defense of homes, communities, and cosmic order. This helps explain why Thor could function at once as a thunder god, a divine fighter, and a figure invoked for protection and blessing."]
+["Protecting homes and the gods’ world","Many myths place Thor at the boundary between the gods' world and dangerous outside forces. His battles with jötnar are not simply monster fights; they repeatedly dramatize the defense of homes, communities, and cosmic order. This helps explain why people could see Thor as both a fighter and a god to ask for protection."]
 ],
 sources:["John Lindow, Norse Mythology","Anders Andrén, Tracing Old Norse Cosmology"]
 },
 "ragnarok-doom-of-the-gods":{
 sections:[
-["A patchwork of traditions","Ragnarök is reconstructed from several poems and prose accounts that do not always present the same sequence or emphasis. Völuspá is the most influential poetic source, while Snorri Sturluson later arranged scattered traditions into a more continuous narrative. The familiar modern version is therefore a synthesis, not a single ancient script."],
-["Christian influence and older material","Scholars have long debated how much Christian apocalyptic imagery shaped surviving accounts. The texts were preserved in Christian Iceland, yet many individual motifs appear deeply rooted in pre-Christian Germanic tradition. The safest reading is neither to dismiss Ragnarök as Christian borrowing nor to treat every surviving detail as untouched pagan doctrine."]
+["Several accounts of Ragnarök","Ragnarök is reconstructed from several poems and prose accounts that do not always present the same sequence or emphasis. Völuspá is the most influential poetic source, while Snorri Sturluson later arranged scattered traditions into a more continuous narrative. The familiar modern story joins details from several accounts. It is not one complete ancient text."],
+["Christian influence and older material","Scholars have long debated how much Christian apocalyptic imagery shaped surviving accounts. The texts were preserved in Christian Iceland, yet many individual motifs appear deeply rooted in pre-Christian Germanic tradition. Some details may have been influenced by Christianity. Others appear to be older. We cannot assume that every part came from the same time."]
 ],
 sources:["Völuspá","John Lindow, Norse Mythology","Rudolf Simek, Dictionary of Northern Mythology"]
 },
@@ -106,15 +106,15 @@ sources:["Völuspá","Vafþrúðnismál","Gylfaginning"]
 },
 "dwarfs-in-norse-myth":{
 sections:[
-["Dwarfs and the origins of craftsmanship","Dwarfs repeatedly appear as makers of objects that the gods themselves cannot produce: Mjölnir, Gungnir, Draupnir, Skíðblaðnir, and golden hair for Sif. Their craftsmanship gives them enormous narrative importance even though they usually remain outside the main divine community."],
-["Appearance and categories are uncertain","Modern fantasy convention makes dwarfs a visually standardized race. Old Norse texts are much less consistent. Boundaries among dwarfs, dark elves, subterranean beings, and other supernatural categories can be difficult to reconstruct, and the sources rarely offer systematic physical descriptions."]
+["Dwarfs and the origins of craftsmanship","Dwarfs repeatedly appear as makers of objects that the gods themselves cannot produce: Mjölnir, Gungnir, Draupnir, Skíðblaðnir, and golden hair for Sif. The gods depend on the objects they make, even though dwarfs are usually not part of the gods’ own household."],
+["Appearance and categories are uncertain","Modern fantasy convention makes dwarfs a visually standardized race. Old Norse texts are much less consistent. Boundaries among dwarfs, dark elves, beings said to live underground, and other supernatural categories can be difficult to reconstruct, and the sources rarely offer systematic physical descriptions."]
 ],
 sources:["Skáldskaparmál","Völuspá","Rudolf Simek, Dictionary of Northern Mythology"]
 },
 "frigg-queen-and-foreknowledge":{
 sections:[
 ["Frigg and Freyja are not interchangeable","Because both goddesses are associated with sexuality, marriage, wealth, or high status in different sources, scholars have debated their relationship. In the surviving Old Norse corpus, however, they function as distinct figures. Treating them as simply two names for one goddess goes beyond what the medieval texts actually say."],
-["Foreknowledge without control","Lokasenna and other sources credit Frigg with knowledge of fate, yet Baldr's death still occurs despite her efforts. That tension is characteristic of Norse myth: knowing that something will happen does not necessarily provide the power to stop it."]
+["Knowing the future does not mean stopping it","Lokasenna and other sources credit Frigg with knowledge of fate, yet Baldr's death still occurs despite her efforts. That tension is characteristic of Norse myth: knowing that something will happen does not necessarily provide the power to stop it."]
 ],
 sources:["Lokasenna","Gylfaginning","John Lindow, Norse Mythology"]
 },
@@ -128,49 +128,49 @@ sources:["Skírnismál","Ynglinga saga","Adam of Bremen, Gesta Hammaburgensis ec
 "njord-sea-wealth-and-ships":{
 sections:[
 ["The god at Nóatún","Njörðr's home, Nóatún, means something like 'ship-enclosure' or 'ship-yard,' reinforcing his maritime associations. Grímnismál connects him with wealth and with a divine world in which the Vanir and Æsir are linked by exchange and settlement."],
-["The Skaði marriage story","Njörðr's failed marriage to Skaði dramatizes incompatible landscapes. He cannot bear the wolves of the mountains; she cannot bear the cries of seabirds by the coast. The episode gives geography emotional force and preserves one of the clearest mythic contrasts between shore and highland."]
+["The Skaði marriage story","Njörðr's failed marriage to Skaði dramatizes incompatible landscapes. He cannot bear the wolves of the mountains; she cannot bear the cries of seabirds by the coast. Their argument is about where to live: he prefers the coast, and she prefers the mountains."]
 ],
 sources:["Grímnismál","Gylfaginning","Skáldskaparmál"]
 },
 "skadi-mountains-hunting-and-revenge":{
 sections:[
-["Compensation instead of annihilation","Skaði arrives armed after the death of her father, yet the gods negotiate with her. The compensation includes a husband chosen under unusual conditions and an attempt to make her laugh. The episode shows feud settlement and compensation logic projected into divine myth."],
-["A jötunn among the gods","Skaði never fits a simple gods-versus-giants division. She is born among the jötnar, marries a Vanir god, and is treated as a divine figure in later tradition. Her story is evidence that mythic categories were porous and kinship often crossed supposed cosmic boundaries."]
+["An agreement instead of a fight","Skaði arrives armed after the death of her father, yet the gods negotiate with her. The compensation includes a husband chosen under unusual conditions and an attempt to make her laugh. The gods settle the quarrel by offering compensation, much as people could settle some disputes without more fighting."],
+["A jötunn among the gods","Skaði never fits a simple gods-versus-giants division. She is born among the jötnar, marries a Vanir god, and is treated as a divine figure in later tradition. Her story shows that gods and jötnar can belong to the same families, even when other stories set them against one another."]
 ],
 sources:["Skáldskaparmál","Gylfaginning","John Lindow, Norse Mythology"]
 },
 "heimdall-guardian-of-bifrost":{
 sections:[
 ["A mysterious origin","Heimdall is said to have nine mothers, a detail preserved in poetry but never fully explained. The lost poem Heimdallargaldr may once have supplied more context. Surviving fragments show how much Norse mythological material has simply disappeared."],
-["Rígr and social order","In Rígsþula, a figure named Rígr—identified by later prose tradition with Heimdall—travels among human households and fathers the ancestors of social classes. Whether this identification reflects an old tradition or later interpretation remains debated, but the poem connects divine activity with social hierarchy."]
+["Rígr and social order","In Rígsþula, a figure named Rígr—identified by later prose tradition with Heimdall—travels among human households and fathers the ancestors of social classes. Whether this identification reflects an old tradition or later interpretation remains debated, but the poem connects divine activity with ranks in society."]
 ],
 sources:["Völuspá","Rígsþula","Gylfaginning"]
 },
 "idunn-and-the-apples":{
 sections:[
-["Apples and divine mortality","The gods depend on Iðunn's fruit to remain youthful. That dependence is important: Norse gods are powerful but not naturally immortal in the absolute sense familiar from some later religious traditions. Their continued vitality requires maintenance."],
+["Apples and divine mortality","The gods depend on Iðunn's fruit to remain youthful. That dependence is important: Norse gods are powerful but not naturally immortal in the absolute sense familiar from some later religious traditions. They need help to stay young."],
 ["Loki as cause and rescuer","Iðunn's abduction follows a recurring Loki pattern. Under pressure, he helps create the crisis, then becomes essential to solving it. The episode therefore says as much about Loki's unstable role among the gods as it does about Iðunn."]
 ],
 sources:["Skáldskaparmál","Haustlöng","John Lindow, Norse Mythology"]
 },
 "bragi-poetry-and-memory":{
 sections:[
-["God or deified poet?","Bragi's relationship to the ninth-century skald Bragi Boddason has been debated for generations. Some scholars have suggested that the divine Bragi may reflect the elevation of a famous poet, while others see the god as older. The surviving evidence does not settle the question."],
-["Poetry as social power","In Norse elite culture, poetry could preserve reputation, insult enemies, commemorate rulers, and transmit historical memory. A divine figure associated with poetry therefore represents more than artistic entertainment; verse was a form of political and cultural power."]
+["A god, or a poet remembered as one?","Bragi's relationship to the ninth-century skald Bragi Boddason has been debated for generations. Some scholars have suggested that the divine Bragi may reflect the elevation of a famous poet, while others see the god as older. The surviving evidence does not settle the question."],
+["Poetry as social power","In Norse elite culture, poetry could preserve reputation, insult enemies, commemorate rulers, and transmit historical memory. A divine figure associated with poetry therefore represents more than artistic entertainment; verse was a way to influence people and preserve reputations."]
 ],
 sources:["Skáldskaparmál","Lokasenna","Skaldic poetry studies"]
 },
 "vidar-silent-avenger":{
 sections:[
-["The thick shoe","Snorri says Víðarr possesses a special shoe assembled from leather scraps cut away when people make footwear. At Ragnarök he uses it to brace against Fenrir. The explanation links ordinary human craft waste to cosmic salvation in a distinctly mythic piece of etiological storytelling."],
-["A god defined by one moment","Víðarr has little narrative presence before Ragnarök, yet his revenge for Odin gives him a major role in the world's renewal. This imbalance is a reminder that the myths we possess are fragments; a god with few surviving stories was not necessarily unimportant historically."]
+["The thick shoe","Snorri says Víðarr possesses a special shoe assembled from leather scraps cut away when people make footwear. At Ragnarök he uses it to brace against Fenrir. In the story, scraps left over from making shoes become the material that helps Víðarr kill Fenrir."],
+["Víðarr and the final battle","Víðarr has little narrative presence before Ragnarök, yet his revenge for Odin gives him a major role in the world's renewal. This imbalance is a reminder that the myths we possess are fragments; a god with few surviving stories was not necessarily unimportant historically."]
 ],
 sources:["Vafþrúðnismál","Gylfaginning","Grímnismál"]
 },
 "vali-avenger-of-baldr":{
 sections:[
-["Born for revenge","Váli is conceived specifically to avenge Baldr and reaches fighting maturity almost immediately. The speed of his growth marks him as a mythic exception and turns kin-revenge into a cosmic obligation."],
-["Vengeance and continuity","Like Víðarr, Váli survives Ragnarök in several accounts. Gods associated with avenging the dead therefore also belong to the renewed world, tying the fulfillment of old obligations to what comes after catastrophe."]
+["Born for revenge","Váli is conceived specifically to avenge Baldr and reaches fighting maturity almost immediately. The speed of his growth marks him as a mythic exception and makes family revenge part of the gods’ story."],
+["Vengeance and continuity","Like Víðarr, Váli survives Ragnarök in several accounts. Gods associated with avenging the dead therefore also belong to the renewed world, connecting their revenge with the world that follows the final battle."]
 ],
 sources:["Baldrs draumar","Vafþrúðnismál","Gylfaginning"]
 },
@@ -184,36 +184,37 @@ sources:["Grímnismál","Atlakviða","Scandinavian theophoric place-name studies
 "aegir-ran-and-the-sea":{
 sections:[
 ["The sea as host and threat","Ægir can appear as a generous host who brews ale for the gods, while Rán is associated with a net that gathers the drowned. Together they express two realities of maritime life: the sea sustains travel and wealth but can also take lives without warning."],
-["God, jötunn, or personification?","Sources classify Ægir inconsistently. He is linked genealogically with giant figures yet socializes with the gods. Attempts to force him into one category miss the fluidity of Old Norse myth, where personified natural forces and divine families overlap."]
+["Is Ægir a god, a jötunn, or the sea itself?","Sources classify Ægir inconsistently. He is linked genealogically with giant figures yet socializes with the gods. The texts do not always give him the same label. A being can represent part of nature and also have relatives and a home in a story."]
 ],
 sources:["Lokasenna","Skáldskaparmál","Old Norse skaldic sea kennings"]
 },
 "bifrost-the-burning-bridge":{
 sections:[
 ["A bridge, rainbow, and boundary","Snorri identifies Bifröst with the rainbow, but poetic references use terms that can suggest a trembling or burning road. The bridge's exact imagined appearance is less important than its function: it marks controlled passage between divine and other spaces."],
-["Even the cosmic road can fail","Bifröst is strong enough for the gods' daily travel yet not indestructible. Its breaking at Ragnarök reinforces a central idea in Norse cosmology: no structure, however sacred, is permanently safe from the world's final crisis."]
+["Even the cosmic road can fail","Bifröst is strong enough for the gods' daily travel yet not indestructible. Its breaking at Ragnarök reinforces a central idea in Norse cosmology: even the gods’ bridge can be destroyed at Ragnarök."]
 ],
 sources:["Grímnismál","Gylfaginning","Rudolf Simek, Dictionary of Northern Mythology"]
 },
 "valhalla-what-it-really-was":{
 sections:[
 ["A hall for a selected dead","Grímnismál describes Valhalla as an enormous hall where chosen warriors feast and prepare for Ragnarök. The einherjar fight each day and return to feast afterward. This is not a general paradise for everyone who dies honorably; it is closely tied to Odin and warfare."],
-["Why modern Valhalla is different","Modern popular culture often treats Valhalla as the Norse equivalent of heaven. Medieval sources describe a much narrower destination and mention other places for the dead. The simplification owes much to later nationalism, romantic literature, opera, fantasy, and modern media."]
+["Why modern Valhalla is different","Modern popular culture often treats Valhalla as the Norse equivalent of heaven. Medieval sources describe a much narrower destination and mention other places for the dead. Later writers, artists, operas, films, and games helped spread that simpler picture."]
 ],
 sources:["Grímnismál","Vafþrúðnismál","Gylfaginning"]
 },
 "folkvangr-freyjas-field":{
 sections:[
 ["One stanza, large implications","Most of what is known about Fólkvangr comes from a short passage in Grímnismál stating that Freyja chooses half of those slain while Odin receives the other half. The text gives little explanation of how the division works."],
-["Do not invent the missing system","Because evidence is so limited, modern claims about Fólkvangr as a peaceful alternative to Valhalla or a destination defined by particular moral qualities are speculative. The honest answer is that the source preserves the place name and Freyja's share of the slain, but not a complete afterlife theology."]
+["Do not invent the missing system","Because evidence is so limited, modern claims about Fólkvangr as a peaceful alternative to Valhalla or a destination defined by particular moral qualities are speculative. The honest answer is that the source preserves the place name and Freyja's share of the slain, but not a full explanation of what happens after death."]
 ],
 sources:["Grímnismál","John Lindow, Norse Mythology","Rudolf Simek, Dictionary of Northern Mythology"]
 },
 "draugr-the-restless-dead":{
 sections:[
 ["The dead remain physical","Saga draugar are often swollen, heavy, strong, and difficult to destroy. They can leave burial mounds, attack the living, guard property, spread fear, and in some stories enlarge or darken in appearance. This is much closer to a dangerous revenant than to a transparent modern ghost."],
-["Burial, memory, and social disorder","Draugr stories often cluster around improper death, greed, unresolved hostility, contested property, or dangerous burial places. The monster therefore expresses social anxieties as much as supernatural fear. Restoring order may require reopening a grave, destroying a corpse, or correcting a wrong."]
+["Burial, memory, and social disorder","Draugr stories often cluster around improper death, greed, unresolved hostility, contested property, or dangerous burial places. These stories show fears about neighbors, property, and unsettled quarrels as well as fear of the dead. Restoring order may require reopening a grave, destroying a corpse, or correcting a wrong."]
 ],
 sources:["Grettis saga","Eyrbyggja saga","Old Norse folklore and revenant studies"]
 }
 };
+
