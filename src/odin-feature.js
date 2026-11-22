@@ -1,4 +1,5 @@
 export const odinFeature = {
+  productLinks: [{section: 'The ravens and the wolves', text: 'Huginn and Muninn', productId: '6af79a1a9629bbe85403c049'}],
   "category": "mythology",
   "slug": "odin-wanderer-king-seeker",
   "tag": "ODIN",

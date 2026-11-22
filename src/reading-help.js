@@ -48,7 +48,7 @@ export const readingTerms = [
  {words:['grave goods'],meaning:'objects placed in a grave with the dead'},
  {words:['outlawry'],meaning:'being placed outside the protection of the law'},
  {words:['fosterage'],meaning:'raising a child in another household'},
- {words:['einherjar'],meaning:'the dead warriors gathered in Valhalla'},
+ {words:['einherjar'],say:'ayn-HAIR-yar',meaning:'the dead warriors gathered in Valhalla'},
  {words:['archaeology'],meaning:'the study of the past through objects, buildings, and other remains'},
  {words:['inscriptions'],meaning:'writing carved or placed on an object'},
  {words:['prose'],meaning:'writing in ordinary sentences rather than verse'}
