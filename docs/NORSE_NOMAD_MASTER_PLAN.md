@@ -450,3 +450,15 @@ Norse Nomad can welcome fiction and creative interpretation without mixing it in
 
 ## Long-Term Position
 Norse Nomad should become a place where someone can arrive because they searched for Thor, a rune, an Irish-Norse ancestor, a saga, a Viking ship, a ghost story, or an original piece of fiction — and then discover an entire connected Norse world.
+
+
+## Illustrated magazine redesign — agreed November 22, 2026
+The owner wants an illustrated magazine: substantial connected prose, stories and atmosphere, larger relevant images with useful captions, varied compositions, and quiet readable pages. Replace the repeated exam/study-guide pattern of fact boxes, numbered sections, duplicated callouts, and decorative diagrams. Preserve evidence distinctions without repeating the same warning above every section.
+
+Major myths, gods and historical subjects should normally support 2,000–4,000 words; narrower entries around 1,000–2,000 where the evidence warrants it. These are editorial targets, not padding quotas. Reading times must use actual word counts. Original fiction requires developed scenes and consequences, not three-paragraph outlines.
+
+First implementation: story-led homepage, a shared uncluttered reference-article layout, and a complete Fenrir feature of approximately 2,500 words. Existing shorter entries still need individual expansion; the new layout does not imply that the full archive has been rewritten.
+
+Next passes: expand Odin, Thor and Freyja; build stronger history and saga features; audit repeated prose across entries; then revise category landings, folklore and fiction. Check mobile reading and image composition throughout.
+
+Shop direction: organize existing published goods into Gods & Beasts, The Wanderer, Beyond the Known, and Troublemakers. Introduce each with artwork and a short story, retaining Etsy/Payhip checkout. Recent design drafts are not yet published products and must not be presented as available inventory. Final print masters must be verified at 300 DPI at intended dimensions before product production.

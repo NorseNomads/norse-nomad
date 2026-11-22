@@ -1,3 +1,4 @@
+import { fenrirFeature } from './fenrir-feature.js';
 import { mythologyEnrichment } from './mythology-enrichment.js';
 import { historyEnrichment } from './history-enrichment.js';
 import { runesEnrichment } from './runes-enrichment.js';
@@ -528,6 +529,7 @@ sources:["Poetic Edda","Prose Edda","Skáldskaparmál","Vafþrúðnismál","Þry
 const baseArticles=[...coreArticles,...moreArticles,...expansionArticles,...qaArticles];
 
 export const articles=baseArticles.map(a=>{
+  if(a.category==='mythology'&&a.slug===fenrirFeature.slug)return fenrirFeature;
   const extra=
     a.category==='mythology'?mythologyEnrichment[a.slug]:
     a.category==='history'?historyEnrichment[a.slug]:

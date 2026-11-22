@@ -14,6 +14,8 @@ jobs:
           node-version: '22'
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Test content routes and interactive features
+        run: npm test
       - name: Build site and generate sitemap
         run: npm run build
       - name: Validate output
