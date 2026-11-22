@@ -1,3 +1,4 @@
+import { odinFeature } from './odin-feature.js';
 import { fenrirFeature } from './fenrir-feature.js';
 import { mythologyEnrichment } from './mythology-enrichment.js';
 import { historyEnrichment } from './history-enrichment.js';
@@ -529,6 +530,7 @@ sources:["Poetic Edda","Prose Edda","Skáldskaparmál","Vafþrúðnismál","Þry
 const baseArticles=[...coreArticles,...moreArticles,...expansionArticles,...qaArticles];
 
 export const articles=baseArticles.map(a=>{
+  if(a.category==='mythology'&&a.slug===odinFeature.slug)return odinFeature;
   if(a.category==='mythology'&&a.slug===fenrirFeature.slug)return fenrirFeature;
   const extra=
     a.category==='mythology'?mythologyEnrichment[a.slug]:
