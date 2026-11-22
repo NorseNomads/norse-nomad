@@ -41,7 +41,6 @@
 .magazine-article-heading{max-width:880px;margin:0 auto 40px}
 .magazine-article h1{font-size:clamp(44px,5.5vw,80px);line-height:1.06;margin:22px 0}
 .magazine-standfirst{font:clamp(21px,2.2vw,28px)/1.5 Georgia,serif;color:var(--mag-muted)}
-.magazine-reading-time{font:.85rem/1.5 Arial,sans-serif;color:var(--mag-muted);margin-top:28px}
 .magazine-article-art{margin:0 auto 58px;max-width:1000px}
 .magazine-article-art img{display:block;width:100%;max-height:560px;object-fit:cover}
 .magazine-article-art.is-historical{max-width:730px}

@@ -485,9 +485,8 @@ const a=findArticle(category,slug);if(!a)return <NotFound/>;
 const v=getArticleVisual(category,slug);
 const isFenrir=category==='mythology'&&slug==='fenrir-the-great-wolf';
 const image=isFenrir?'https://upload.wikimedia.org/wikipedia/commons/1/18/Tyr_and_Fenrir-John_Bauer.jpg':(v?.hero||data[category]?.[0]);
-const words=a.sections.map(([,p])=>p).join(' ').trim().split(/\s+/).length;
 return <Shell><main className="magazine-article">
-<header className="magazine-article-heading"><a className="magazine-eyebrow" href={'/'+category}>{category}</a><h1>{a.title}</h1><p className="magazine-standfirst">{a.summary}</p><p className="magazine-reading-time">{Math.max(1,Math.ceil(words/220))} minute read · Norse Nomad</p></header>
+<header className="magazine-article-heading"><a className="magazine-eyebrow" href={'/'+category}>{category}</a><h1>{a.title}</h1><p className="magazine-standfirst">{a.summary}</p></header>
 <figure className={'magazine-article-art'+(isFenrir?' is-historical':'')}><img src={image} alt={isFenrir?'Týr places his hand in Fenrir’s mouth in John Bauer’s 1911 illustration':'Illustrative artwork accompanying '+a.title} style={{objectPosition:v?.heroPosition||'center'}}/><figcaption>{isFenrir?<><cite>Týr and Fenrir</cite>, John Bauer, 1911. Public domain. A modern illustration of the medieval story, not Viking-Age evidence. <a href="https://commons.wikimedia.org/wiki/File:Tyr_and_Fenrir-John_Bauer.jpg" target="_blank" rel="noopener noreferrer">Image source</a></>:'Illustrative artwork; historical objects below are credited separately.'}</figcaption></figure>
 <div className="magazine-article-layout"><aside className="magazine-contents"><details><summary>In this article</summary><nav aria-label="Article sections">{a.sections.map(([h],i)=><a href={'#section-'+i} key={h}>{h}</a>)}</nav></details></aside>
 <article className="magazine-reading">{a.sections.map(([h,p],i)=><section id={'section-'+i} key={h}><h2>{h}</h2>{p.split(/\n\n+/).map((paragraph,j)=><p key={j}><GlossaryText text={paragraph}/></p>)}</section>)}
