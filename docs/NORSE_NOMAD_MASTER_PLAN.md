@@ -264,7 +264,6 @@ Every story can include:
 - Cover art
 - Author name/profile
 - Genre
-- Reading time
 - Content note if needed
 - Related historical/reference links
 - Series navigation
@@ -455,7 +454,7 @@ Norse Nomad should become a place where someone can arrive because they searched
 ## Illustrated magazine redesign — agreed November 22, 2026
 The owner wants an illustrated magazine: substantial connected prose, stories and atmosphere, larger relevant images with useful captions, varied compositions, and quiet readable pages. Replace the repeated exam/study-guide pattern of fact boxes, numbered sections, duplicated callouts, and decorative diagrams. Preserve evidence distinctions without repeating the same warning above every section.
 
-Major myths, gods and historical subjects should normally support 2,000–4,000 words; narrower entries around 1,000–2,000 where the evidence warrants it. These are editorial targets, not padding quotas. Reading times must use actual word counts. Original fiction requires developed scenes and consequences, not three-paragraph outlines.
+Major myths, gods and historical subjects should normally support 2,000–4,000 words; narrower entries around 1,000–2,000 where the evidence warrants it. These are editorial targets, not padding quotas. Do not display reading-time estimates; the owner prefers clean pages without this metadata. Original fiction requires developed scenes and consequences, not three-paragraph outlines.
 
 First implementation: story-led homepage, a shared uncluttered reference-article layout, and a complete Fenrir feature of approximately 2,500 words. Existing shorter entries still need individual expansion; the new layout does not imply that the full archive has been rewritten.
 
