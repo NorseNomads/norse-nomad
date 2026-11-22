@@ -66,7 +66,8 @@ export function addReadingHelp(text,seen=new Set()){
   const following=text.slice(offset+word.length);
   // Leave existing immediate explanations in place.
   if(/^\s*\(/.test(following))return word;
-  const explained=/^\s*(?:,\s*(?:a|an|the|one)\b|(?:is|are|means|refers? to)\s+(?:a|an|the|writing|trying|ideas|DNA|people|women|beings)\b)/i.test(following);
+  const explained=/^\s*(?:[,—–]\s*(?:a|an|the|one)\b|(?:is|are|means|refers? to)\s+(?:a|an|the|writing|trying|ideas|DNA|people|women|beings)\b)/i.test(following)
+   ||/\b(?:is|are)\s+(?:called|known as)\s+(?:the\s+)?$/i.test(text.slice(0,offset));
   if(!entry.say&&explained)return word;
   const explanation=[entry.say,explained?null:entry.meaning].filter(Boolean).join('; ');
   return word+' ('+explanation+')';

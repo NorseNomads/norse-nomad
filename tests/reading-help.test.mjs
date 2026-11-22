@@ -17,6 +17,8 @@ test('reading aids keep useful terms and respect word boundaries and explanation
  assert.match(addReadingHelp('Explore material culture.'),/material culture \(the physical things/);
  assert.equal(addReadingHelp('Týr (TEER) meets Thor.'),'Týr (TEER) meets Thor.');
  assert.equal(addReadingHelp('The Prose Edda explains a story.'),'The Prose Edda explains a story.');
+ assert.equal(addReadingHelp('Archaeology—the study of objects from the past—helps us.'),'Archaeology—the study of objects from the past—helps us.');
+ assert.equal(addReadingHelp('These warriors are called the einherjar.'),'These warriors are called the einherjar.');
 });
 
 test('the two rewritten features keep their depth, paragraphs and source links',()=>{
