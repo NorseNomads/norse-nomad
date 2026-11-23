@@ -597,12 +597,13 @@ const norm=s=>s.trim().toLowerCase().replace(/[.!?]+$/,'').replace(/\s+/g,' '),r
 function Translator(){const[m,setM]=useState('en'),[t,setT]=useState('');const out=useMemo(()=>{if(!t.trim())return'';if(m==='en')return dict[norm(t)]||'';if(m==='on')return rev[norm(t)]||'';const map=m==='elder'?elder:younger;return t.toLowerCase().split('').map(c=>map[c]??c).join('')},[m,t]);return <Shell><Hero image={I.translator} eyebrow="LANGUAGE / TRANSLATOR" title="ENGLISH ↔" accent="OLD NORSE." dek="Translate common words and phrases, or switch to runic transliteration."/><section className="tool"><div className="tabs">{[['en','ENGLISH → OLD NORSE'],['on','OLD NORSE → ENGLISH'],['younger','YOUNGER FUTHARK'],['elder','ELDER FUTHARK']].map(x=><button key={x[0]} className={m===x[0]?'active':''} onClick={()=>{setM(x[0]);setT('')}}>{x[1]}</button>)}</div><div className="cols"><textarea aria-label="Text to translate or transliterate" value={t} onChange={e=>setT(e.target.value)} placeholder="Type a word or short phrase..."/><div>→</div><section role="status" aria-live="polite">{out||<i>{t.trim()?"No matching phrase in the dictionary. Try a common word or switch to rune transliteration.":"Your result appears here."}</i>}</section></div><p>Language translation uses a curated built-in phrase set. Rune output is transliteration, not scholarly Old Norse translation.</p></section></Shell>}
 function Blog(){return <Shell><Hero image={I.blog} eyebrow="STORIES / ESSAYS / JOURNAL" title="THE NORSE" accent="NOMAD BLOG." dek="Stories, explainers, investigations, and journeys into the stranger corners of the Norse world."/><main className="archive"><div className="posts">{posts.map(p=><article key={p[0]}><small>{p[1]}</small><h2>{p[2]}</h2><p>{p[3]}</p><a href={'/blog/'+p[0]}>READ ARTICLE →</a></article>)}</div></main></Shell>}
 function OdinJesusEssay() {
- const {title, summary, author, slug, sections} = odinJesusEssay;
+ const {title, summary, author, slug, sections, cover} = odinJesusEssay;
  setSEO(title, summary, '/blog/' + slug);
  return <Shell>
    <Hero image={I.blog} eyebrow={'OPINION / ' + author} title={title} dek={summary}/>
    <main className="prose">
      <article>
+       <img src={cover.src} alt={cover.alt} width={cover.width} height={cover.height} style={{width:'100%', height:'auto', marginBottom:'1.5rem'}}/>
        {sections.map(({heading, paragraphs}) => <section key={heading || 'intro'}>
          {heading && <h2>{heading}</h2>}
          {paragraphs.map(({text, references}) => <React.Fragment key={text}>
