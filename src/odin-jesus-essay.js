@@ -8,7 +8,7 @@ export const odinJesusEssay = {
       "heading": null,
       "paragraphs": [
         {
-          "text": "What if the story of Jesus on the cross picked up a piece of an older story about Odin? That’s the possibility I keep coming back to. I’m an atheist. I see Odin as a character in a myth, and I don’t believe Jesus was born of a virgin or came back from the dead. I’m interested in what people do with these stories when they tell them again."
+          "text": "What if the story of Jesus on the cross borrowed from an older story about Odin? I think it did. I’m an atheist. I see Odin as a character in a myth, and I don’t believe Jesus was born of a virgin or came back from the dead. I think people retold older stories and changed what they meant. Odin on the tree is one story I think they drew from."
         }
       ]
     },
@@ -41,7 +41,7 @@ export const odinJesusEssay = {
       "heading": "Why does Paul use both “tree” and “cross”?",
       "paragraphs": [
         {
-          "text": "Read Deuteronomy 21:22–23 in order. The person is put to death first. Then the body is hung up. The law says to take it down and bury it that same day. That reads to me like a public warning. Put the body where people can see what happens to someone convicted of that crime. The Hebrew word is *etz*. It can mean a tree or wood, and some translations say a wooden stake. The order is the part I care about. The person is already dead when they hang him up.",
+          "text": "Read Deuteronomy 21:22–23 in order. The person is put to death first. Then the body is hung up. The law says to take it down and bury it that same day. That reads to me like a public warning. Put the body where people can see what happens to someone convicted of that crime. The Hebrew word is etz. It can mean a tree or wood, and some translations say a wooden stake. The order is the part I care about. The person is already dead when they hang him up.",
           "references": [
             {
               "label": "Deuteronomy 21:22–23",
@@ -50,7 +50,7 @@ export const odinJesusEssay = {
           ]
         },
         {
-          "text": "In Galatians 3:13, Paul takes the line about someone being cursed for hanging on a tree and applies it to Jesus. The Greek word there is *xylon*, meaning wood or tree. In Galatians 6:14, he uses *stauros*. He calls it “the cross of our Lord Jesus Christ.” Both are in the same letter, three chapters apart. Paul even uses the Greek verb translated as “crucified” at the start of chapter 3. So when he gets to the tree line, he’s taking an older law about displaying a dead body and using it to explain a story where hanging on the cross is how Jesus dies. That’s a change in what the image is doing, and I think it matters.",
+          "text": "In Galatians 3:13, Paul takes the line about someone being cursed for hanging on a tree and applies it to Jesus. The Greek word there is xylon, meaning wood or tree. In Galatians 6:14, he uses stauros. He calls it “the cross of our Lord Jesus Christ.” The word “the” caught my attention because he’s talking about Jesus’ specific cross. Both words appear in the same letter, three chapters apart. Paul even uses a form of the Greek verb stauroō, translated as “crucified,” at the start of chapter 3. That means he already had the language of crucifixion available when he chose to bring in the tree. So when he gets to the tree line, he’s taking an older law about displaying a dead body and using it to explain a story where hanging on the cross is how Jesus dies. That’s a change in what the image is doing, and I think it matters.",
           "references": [
             {
               "label": "Galatians 3",
@@ -63,7 +63,7 @@ export const odinJesusEssay = {
           ]
         },
         {
-          "text": "What if an older Odin story was already going around? Maybe somebody heard the Jesus story and said, “That sounds like Odin.” Maybe Paul or the people telling the story before him leaned on the word *cross* to put some distance between the two. I can imagine a retelling keeping the hanging and the spear while giving the tree a different name and the sacrifice a different purpose."
+          "text": "What if an older Odin story was already going around? Maybe somebody heard the Jesus story and said, “That sounds like Odin.” Maybe Paul or the people telling the story before him leaned on the word cross to put some distance between the two. I can imagine a retelling keeping the hanging and the spear while giving the tree a different name and the sacrifice a different purpose."
         }
       ]
     },
@@ -71,7 +71,7 @@ export const odinJesusEssay = {
       "heading": "Why give him a tomb?",
       "paragraphs": [
         {
-          "text": "Why does the story need a private rock-cut tomb for someone who is supposed to be back in three days? Matthew has a rich follower, Joseph of Arimathea, hand over his own new tomb. The Gospel also puts a prediction of the resurrection in Jesus’ mouth. I don’t take a prediction written into the story as proof that Jesus said it before he died. The tomb gives the next part of the story somewhere to happen. People can go back, find it empty, and tell everyone what they think that means.",
+          "text": "Why would a man who’d just been executed get a rich man’s private tomb? Matthew’s answer is that Joseph of Arimathea, a wealthy follower, asked for the body and put it in his own new tomb cut into the rock. That raises a second question for me. If Jesus was supposed to be back in three days, why does the story need that tomb at all? The Gospel says Jesus predicted his return. I don’t assume he knew he was going to rise just because the writer gives him a line saying so. The tomb gives the next part of the story somewhere to happen. People can go back to a specific place, find it empty, and tell everyone what they think that means.",
           "references": [
             {
               "label": "Matthew 27:57–66",
@@ -111,7 +111,7 @@ export const odinJesusEssay = {
       "heading": "What if Mary’s story began with an ordinary pregnancy?",
       "paragraphs": [
         {
-          "text": "If Mary got pregnant, I think she had sex with somebody. Maybe it was Joseph. If it was someone else and Joseph knew he couldn’t be the father, imagine what it would have cost her to tell him. She was betrothed to him. She had reason to fear disgrace or worse. There’s even a law in Deuteronomy prescribing death in certain cases involving a betrothed woman and another man. I can see why she might have said the child was from God, and I can see why Joseph might have wanted to believe her. Maybe he loved her and wanted to stand by her. That makes more sense to me than a divine pregnancy.",
+          "text": "I believe Mary got pregnant the ordinary way. She had sex with somebody. Maybe it was Joseph. If Joseph knew he hadn’t slept with her, imagine what it would have cost her to tell him there was someone else. She was betrothed to him, and there’s a law in Deuteronomy that prescribes death in certain cases involving a betrothed woman and another man. If she was afraid of disgrace, punishment, or even being killed, I can see why she might have said the child was from God. I can also see why Joseph might have wanted to believe her. Maybe he loved her and wanted to stand by her. I’m guessing about who the father was and what they said to each other. On the pregnancy itself, my view is simple. I believe it was an ordinary pregnancy.",
           "references": [
             {
               "label": "Matthew 1:18–25",
@@ -150,12 +150,24 @@ export const odinJesusEssay = {
       "heading": "What about Noah’s birds?",
       "paragraphs": [
         {
-          "text": "The birds on Noah’s ark made me think of Odin, too. Noah sends out a raven and a dove to find out what’s happening beyond the ark. Odin sends out Huginn and Muninn to see what’s happening out in the world. Both stories have someone sending two birds out to find out what he can’t see for himself. I wonder if that’s another piece of a Norse story that got carried over and changed in the telling."
+          "text": "The birds on Noah’s ark made me think of Odin, too. Noah sends out two birds in four releases. He sends the raven once and the dove three times. The dove comes back empty, then brings an olive leaf, then stays away. Odin sends out his two ravens, Huginn and Muninn, to bring him news of the world. Both stories have someone sending two birds out to find out what he can’t see for himself. I wonder if that’s another piece of a Norse story that got carried over and changed in the telling.",
+          "references": [
+            {
+              "label": "Genesis 8:6–12",
+              "href": "https://www.biblegateway.com/passage/?search=Genesis+8%3A6-12&version=NRSVUE"
+            }
+          ]
         },
         {
-          "text": "My hunch is that some version of Odin’s story was told long before the version we have reached the page. Maybe some of it found its way into the Christian story. Odin comes back with the runes. Jesus comes back after a sacrifice that’s supposed to save everyone else. The part I can’t shake is how familiar the two stories sound even though the people telling them wanted them to mean different things."
+          "text": "My hunch is that some version of Odin’s story was told long before the version we have reached the page. I think some of it found its way into the Christian story. Odin comes back with the runes. Jesus comes back after a sacrifice that’s supposed to save everyone else. The part I can’t shake is how familiar the two stories sound even though the people telling them wanted them to mean different things."
         }
       ]
     }
-  ]
+  ],
+  "cover": {
+    "src": "/images/blog/odin-windswept-ash.webp",
+    "alt": "Odin stands beneath a windswept tree holding a spear. One raven perches on a branch while the other flies over a misty valley.",
+    "width": 1440,
+    "height": 753
+  }
 };

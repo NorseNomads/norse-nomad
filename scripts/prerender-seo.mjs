@@ -93,6 +93,12 @@ function renderHtml(path) {
     meta('property', 'og:title', title + ' | Norse Nomad'),
     meta('property', 'og:description', description),
     meta('property', 'og:url', url),
+    ...(path === '/blog/' + odinJesusEssay.slug ? [
+      meta('property', 'og:image', base + odinJesusEssay.cover.src),
+      meta('property', 'og:image:alt', odinJesusEssay.cover.alt),
+      meta('name', 'twitter:image', base + odinJesusEssay.cover.src),
+      meta('name', 'twitter:image:alt', odinJesusEssay.cover.alt)
+    ] : []),
     meta('name', 'twitter:title', title + ' | Norse Nomad'),
     meta('name', 'twitter:description', description),
     '<script type="application/ld+json" data-norse-schema>' + JSON.stringify(schema).replace(/</g, '\\u003c') + '</script>'
@@ -101,6 +107,7 @@ function renderHtml(path) {
     .replace(/<title>[\s\S]*?<\/title>\s*/i, '')
     .replace(/<link\b[^>]*\brel=["']canonical["'][^>]*>\s*/gi, '')
     .replace(/<meta\b[^>]*\b(?:name|property)=["'](?:description|robots|og:type|og:title|og:description|og:url|twitter:title|twitter:description)["'][^>]*>\s*/gi, '')
+    .replace(/<meta\b[^>]*\b(?:name|property)=["'](?:og:image|twitter:image)["'][^>]*>\s*/gi, match => path === '/blog/' + odinJesusEssay.slug ? '' : match)
     .replace('</head>', tags + '\n</head>');
 }
 
