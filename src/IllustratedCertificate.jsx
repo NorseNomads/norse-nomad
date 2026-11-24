@@ -26,6 +26,7 @@ function FittedText({children, width, ...props}) {
 
 export default function IllustratedCertificate({player, rank}) {
   const details = certificateDetails(player, rank);
+  const imageUrl = `${details.image}?v=print-master-2`;
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
@@ -65,9 +66,9 @@ export default function IllustratedCertificate({player, rank}) {
   };
   return <>
     <div className="illustrated-certificate">
-      <img className="certificate-load-source" ref={imageRef} src={details.image} alt="" onLoad={() => setLoaded(true)} onError={() => {setLoaded(false); setError('The certificate artwork could not load. Please reload this page.');}} />
+      <img className="certificate-load-source" ref={imageRef} src={imageUrl} alt="" onLoad={() => setLoaded(true)} onError={() => {setLoaded(false); setError('The certificate artwork could not load. Please reload this page.');}} />
       <svg viewBox="0 0 1427 1102" role="img" aria-label={`Norse Nomad certificate awarded to ${details.name}: ${details.title}. Virtue earned: ${details.virtue}.`}>
-        <image href={details.image} width="1427" height="1102" />
+        <image href={imageUrl} width="1427" height="1102" />
         <g textAnchor="middle" dominantBaseline="central" fontFamily="Georgia, serif">
           <FittedText x="714" y="411" fontSize="72" fontStyle="italic" fill="#171811" width={620}>{details.name}</FittedText>
           <FittedText x={details.titleX} y="578" fontSize={details.titleSize} fill="#123d49" width={details.titleWidth}>{details.title}</FittedText>
