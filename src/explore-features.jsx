@@ -70,7 +70,10 @@ export function OathAndThorn() {
           <h2>Oaths carry weight on the Two Shores.</h2>
           <p>Build a hero from the shores of Skeld or Caerwyn. Protect homes and crossings as a Hearthguard, get your crew through rough country as a Wayfinder, or take on one of five other callings.</p>
           <p>The starter includes character options, equipment, spells, creatures, and guidance for the Keeper. It’s self-contained, so you can run it with this book alone.</p>
-          <p className="feature-footnote">The starter PDF is being prepared for direct download from this site.</p>
+          <a className="feature-button" href="/downloads/Oath_and_Thorn_Free_Playtest_Starter_v0.1.pdf" download>
+            Download the free playtest PDF
+          </a>
+          <p className="feature-footnote">Version 0.1 · 22.6 MiB</p>
         </div>
       </section>
 
