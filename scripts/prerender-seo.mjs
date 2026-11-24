@@ -1,3 +1,4 @@
+import { shopEditorialFeatures } from '../src/shop-editorial-features.js';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { odinJesusEssay } from '../src/odin-jesus-essay.js';
@@ -15,6 +16,7 @@ const homeHtml = await readFile(new URL('index.html', dist), 'utf8');
 const sitemap = await readFile(new URL('sitemap.xml', dist), 'utf8');
 
 const pages = {
+  ...Object.fromEntries(shopEditorialFeatures.map(({slug,title,summary})=>['/blog/'+slug,[title,summary]])),
   ['/blog/' + odinJesusEssay.slug]: [odinJesusEssay.title, odinJesusEssay.summary],
   '/discoveries': ['Latest Discoveries', 'Archaeological discoveries, real museum photographs, and the people behind the finds.'],
   '/glossary': ['Norse Glossary', 'Plain-language definitions of Norse terms, runic writing, and archaeological vocabulary.'],

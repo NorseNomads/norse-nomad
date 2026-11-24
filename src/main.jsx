@@ -1,3 +1,4 @@
+import { shopEditorialFeatures } from './shop-editorial-features.js';
 import { odinJesusEssay } from './odin-jesus-essay.js';
 import { withReadingHelp } from './reading-help.js';
 import './magazine.css';
@@ -490,22 +491,42 @@ function ArticleParagraph({text,links=[]}){
  return <><GlossaryText text={text.slice(0,offset)}/><a className="glossary-inline" href={product.href} title={product.title+' on Etsy'} aria-label={link.text+' — view our raven T-shirt on Etsy'}>{link.text}</a><GlossaryText text={text.slice(offset+link.text.length)}/></>;
 }
 
-function ReferenceArticle({category,slug}){
-const a=findArticle(category,slug);if(!a)return <NotFound/>;
+function featuredProduct(feature){
+ return feature?.product ?? printedProducts.find(product=>product.id===feature?.productId);
+}
+
+function ArticleShopFeature({feature}){
+ const product=featuredProduct(feature);
+ if(!product)return null;
+ return <aside className="magazine-sources" aria-label="Related item from the Norse Nomad shop">
+  {!feature.showAsHero&&<img className="magazine-shop-image" src={product.cover} alt={feature.alt} loading="lazy"/>}
+  <nav aria-label="Etsy listings">
+   <a href={product.href}>{feature.linkText}</a>
+   {feature.additionalLinks?.map(([label,href])=><a href={href} key={href}>{label}</a>)}
+  </nav>
+ </aside>;
+}
+
+function ReferenceArticle({category,slug,entry}){
+const a=entry??findArticle(category,slug);if(!a)return <NotFound/>;
 const v=getArticleVisual(category,slug);
 const isFenrir=category==='mythology'&&slug==='fenrir-the-great-wolf';
-const image=isFenrir?'https://upload.wikimedia.org/wikipedia/commons/1/18/Tyr_and_Fenrir-John_Bauer.jpg':(v?.hero||data[category]?.[0]);
+const heroProduct=a.shopFeature?.showAsHero?featuredProduct(a.shopFeature):null;
+const image=heroProduct?.cover ?? (entry?null:isFenrir?'https://upload.wikimedia.org/wikipedia/commons/1/18/Tyr_and_Fenrir-John_Bauer.jpg':(v?.hero||data[category]?.[0]));
 return <Shell><main className="magazine-article">
-<header className="magazine-article-heading"><a className="magazine-eyebrow" href={'/'+category}>{category}</a><h1>{a.title}</h1><p className="magazine-standfirst">{a.summary}</p></header>
-<figure className={'magazine-article-art'+(isFenrir?' is-historical':'')}><img src={image} alt={isFenrir?'Týr places his hand in Fenrir’s mouth in John Bauer’s 1911 illustration':'Illustrative artwork accompanying '+a.title} style={{objectPosition:v?.heroPosition||'center'}}/><figcaption>{isFenrir?<><cite>Týr and Fenrir</cite>, John Bauer, 1911. Public domain. A modern illustration of the medieval story, not Viking-Age evidence. <a href="https://commons.wikimedia.org/wiki/File:Tyr_and_Fenrir-John_Bauer.jpg" target="_blank" rel="noopener noreferrer">Image source</a></>:'Illustrative artwork; historical objects below are credited separately.'}</figcaption></figure>
+<header className="magazine-article-heading"><a className="magazine-eyebrow" href={'/'+category}>{entry?a.tag:category}</a><h1>{a.title}</h1><p className="magazine-standfirst">{a.summary}</p></header>
+{image&&<figure className={'magazine-article-art'+(isFenrir?' is-historical':heroProduct?' is-full-art':'')}><img src={image} alt={heroProduct?a.shopFeature.alt:isFenrir?'Týr places his hand in Fenrir’s mouth in John Bauer’s 1911 illustration':'Illustrative artwork accompanying '+a.title} style={{objectPosition:v?.heroPosition||'center'}}/><figcaption>{heroProduct?'Cosmic Horror Lighthouse, Norse Nomad artwork shown as a print.':isFenrir?<><cite>Týr and Fenrir</cite>, John Bauer, 1911. Public domain. A modern illustration of the medieval story, not Viking-Age evidence. <a href="https://commons.wikimedia.org/wiki/File:Tyr_and_Fenrir-John_Bauer.jpg" target="_blank" rel="noopener noreferrer">Image source</a></>:'Illustrative artwork; historical objects below are credited separately.'}</figcaption></figure>}
 <div className="magazine-article-layout"><aside className="magazine-contents"><details><summary>In this article</summary><nav aria-label="Article sections">{a.sections.map(([h],i)=><a href={'#section-'+i} key={h}>{h}</a>)}</nav></details></aside>
-<article className="magazine-reading">{a.sections.map(([h,p],i)=><section id={'section-'+i} key={h}><h2>{h}</h2>{p.split(/\n\n+/).map((paragraph,j)=><p key={j}><ArticleParagraph text={paragraph} links={j===0?a.productLinks?.filter(link=>link.section===h):[]}/></p>)}</section>)}
+<article className="magazine-reading">
+{a.leadSource&&<p><a className="glossary-inline" href={a.sourceLinks[0][1]}>{a.sourceLinks[0][0]}</a></p>}
+{a.sections.map(([h,p],i)=><section id={'section-'+i} key={h}><h2>{h}</h2>{p.split(/\n\n+/).map((paragraph,j)=><p key={j}><ArticleParagraph text={paragraph} links={j===0?a.productLinks?.filter(link=>link.section===h):[]}/></p>)}{a.shopFeature?.section===h&&<ArticleShopFeature feature={a.shopFeature}/>}</section>)}
 {a.editorialNote&&<p className="magazine-editor-note">{a.editorialNote}</p>}
 <EvidenceGallery page={'/'+category+'/'+slug}/>
-<aside className="magazine-sources"><h2>Sources & further reading</h2><ul>{a.sources.map(s=><li key={s}>{s}</li>)}</ul>{a.sourceLinks&&<nav aria-label="Read the primary texts">{a.sourceLinks.map(([label,href])=><a href={href} key={href} target="_blank" rel="noopener noreferrer">{label}</a>)}</nav>}</aside>
+{a.sources?.length>0&&<aside className="magazine-sources"><h2>Sources & further reading</h2><ul>{a.sources.map(s=><li key={s}>{s}</li>)}</ul>{a.sourceLinks&&<nav aria-label="Source links">{a.sourceLinks.map(([label,href])=><a href={href} key={href} target="_blank" rel="noopener noreferrer">{label}</a>)}</nav>}</aside>}
+{a.shopFeature&&!a.shopFeature.section&&<ArticleShopFeature feature={a.shopFeature}/>}
 <ArticleProductLink category={category} slug={slug}/>
 {isFenrir&&<aside className="magazine-sources"><h2>The Raven’s Dispatch</h2><p>Get more illustrated Norse myths, Viking history, and the sources behind the stories.</p><nav aria-label="Newsletter links"><a href="https://ravensdispatch.substack.com/">Subscribe free</a><a href="https://ravensdispatch.substack.com/p/why-the-gods-bound-fenrir">Read the original newsletter edition</a></nav></aside>}</article></div>
-<RelatedArticles category={category} slug={slug}/><p className="magazine-back"><a href={'/'+category}>Back to {category}</a></p></main></Shell>}
+{!entry&&<RelatedArticles category={category} slug={slug}/>}<p className="magazine-back"><a href={'/'+category}>Back to {category}</a></p></main></Shell>}
 const storyHallStories=[
   {slug:'the-third-oar',tag:'SEA HORROR',title:'The Third Oar',dek:'A crew counts twelve men. At sunset, thirteen oars begin moving.',body:[['The first sign','No one notices the extra rhythm until the sea goes flat. Twelve men sit at the benches, but one more oar dips on the starboard side, perfectly timed, rising wet and black from the water.'],['The rule','The helmsman orders everyone to keep rowing and not look over the side. One man laughs. Another begins praying. The extra oar never misses a stroke.'],['What came aboard','Near midnight the thirteenth oar stops. Something climbs the hull where no ladder hangs. By dawn, the crew counts twelve men again — but nobody can remember the face of the one who is missing.']]},
   {slug:'the-mound-that-breathed',tag:'BURIAL HORROR',title:'The Mound That Breathed',dek:'Every winter the snow melts first over one grave.',body:[['The warm earth','The mound stands above the farm, older than the house and older than anyone living remembers. Frost hardens the fields, but the grass over the grave stays green.'],['The opening','A boy finds a seam in the earth and hears air moving through it, slow and deep, like sleep. He widens the gap with a spade.'],['The return','That night every dog in the valley hides under furniture. By morning, the mound has closed itself. There are bare footprints in the snow leading toward the farmhouse.']]},
@@ -577,7 +598,7 @@ const norseNames=[
 
 function NameExplorer(){const[filter,setFilter]=React.useState('ALL'),[pick,setPick]=React.useState(null);const pool=filter==='ALL'?norseNames:norseNames.filter(x=>x.sex===filter);const choose=()=>setPick(pool[Math.floor(Math.random()*pool.length)]);return <Shell><Hero image={I.runes} eyebrow="NAMES / LANGUAGE / HISTORY" title="NORSE NAME" accent="EXPLORER." dek="Browse real Old Norse names, see what their elements mean, and avoid the made-up fantasy-name trap."/><main className="name-page"><section className="myth-invite"><small>CURATED, NOT GENERATED FROM NONSENSE</small><h2>REAL NAMES. REAL ELEMENTS.</h2><p>This tool does not mash random syllables together and call the result “Viking.” It uses attested Old Norse names and gives a short explanation of their elements.</p></section><div className="name-controls"><button className={filter==='ALL'?'active':''} onClick={()=>{setFilter('ALL');setPick(null)}}>ALL</button><button className={filter==='MASCULINE'?'active':''} onClick={()=>{setFilter('MASCULINE');setPick(null)}}>MASCULINE</button><button className={filter==='FEMININE'?'active':''} onClick={()=>{setFilter('FEMININE');setPick(null)}}>FEMININE</button><button className="name-random" onClick={choose}>PICK ONE FOR ME →</button></div>{pick&&<section className="name-feature"><small>RANDOM PICK / {pick.sex}</small><h2>{pick.name}</h2><p className="name-meaning">{pick.parts}</p><p>{pick.note}</p></section>}<div className="name-grid">{pool.map(x=><article key={x.name}><small>{x.sex}</small><h2>{x.name}</h2><b>{x.parts}</b><p>{x.note}</p></article>)}</div><aside className="atlas-note"><b>ABOUT NAME “MEANINGS”</b><p>Old Norse compound names are built from historical name elements, but a name is not always a literal sentence describing its bearer. Meanings here explain the elements, not a magical personality reading.</p></aside></main></Shell>}
 
-const posts=[[odinJesusEssay.slug, 'OPINION', odinJesusEssay.title, odinJesusEssay.summary],['who-were-the-vikings','HISTORY','Who Were the Vikings, Really?','Raiders were real. So were farmers, merchants, poets, lawmakers, settlers, and craftspeople.'],['runes-are-writing','RUNES','Runes Were Writing Before They Were Mystical Symbols','The runic alphabets were practical writing systems used across centuries.'],['nine-worlds','MYTHOLOGY','Did the Norse Really Have Nine Worlds?','The number nine matters in Norse myth, but the familiar modern map is tidier than the sources.'],['vinland','HISTORY','Vinland: Saga, Archaeology, and the Atlantic','A case where medieval narrative and archaeology genuinely meet.']];
+const posts=[...shopEditorialFeatures.map(({slug,tag,title,summary})=>[slug,tag,title,summary]),[odinJesusEssay.slug, 'OPINION', odinJesusEssay.title, odinJesusEssay.summary],['who-were-the-vikings','HISTORY','Who Were the Vikings, Really?','Raiders were real. So were farmers, merchants, poets, lawmakers, settlers, and craftspeople.'],['runes-are-writing','RUNES','Runes Were Writing Before They Were Mystical Symbols','The runic alphabets were practical writing systems used across centuries.'],['nine-worlds','MYTHOLOGY','Did the Norse Really Have Nine Worlds?','The number nine matters in Norse myth, but the familiar modern map is tidier than the sources.'],['vinland','HISTORY','Vinland: Saga, Archaeology, and the Atlantic','A case where medieval narrative and archaeology genuinely meet.']];
 function LatestDiscovery(){return <section className="latest-discovery" aria-labelledby="latest-discovery-title"><div><p className="latest-discovery-kicker">NEW ON NORSE NOMAD · NOVEMBER 17, 2026</p><h2 id="latest-discovery-title">NEW VIKING TREASURE.<br/>ONE VERY RARE KING.</h2><p>Explore the Mørstad Hoard through real museum photographs—and discover the rare Olav coin found among thousands of pieces of silver.</p><a href="/discoveries/morstad-hoard">SEE THE DISCOVERY →</a></div><figure><a href="/discoveries/morstad-hoard" aria-label="Read about the Mørstad treasure"><img src="https://www.khm.uio.no/om/aktuelt/aktuelle-saker/bildekarusell-olav/3-both-sides-olavmynt-lacl.webp" width="1920" height="1081" loading="lazy" alt="Both sides of the rare silver Olav Haraldsson coin from the Mørstad Hoard."/></a><figcaption>Photo: Lill-Ann Chepstow-Lusty / Museum of Cultural History, UiO</figcaption></figure></section>}
 function HomeOffers(){const guide=nomadProducts.find(p=>p.id==='elder-futhark');return <section className="home-offers" aria-labelledby="home-offers-title"><header><small>MADE BY ERIN CARNEY</small><h2 id="home-offers-title">Guides &amp; custom design</h2></header><div className="home-offer-grid"><article className="home-offer-card"><img src={guide.cover} alt={guide.title+' cover'} loading="lazy" width="600" height="780"/><div><small>PRINTABLE GUIDE · ${guide.price.toFixed(2)} USD</small><h3>Practice the Elder Futhark</h3><p>A reference guide, rune charts, writing practice, and a self-test. Includes US Letter and A4 files.</p><a href={guide.href} target="_blank" rel="noopener noreferrer">View the pack on Payhip ↗</a></div></article><article className="home-offer-card"><img src="/images/portfolio/daybreak-cafe.webp" alt="Daybreak Café social graphic, an illustrative portfolio concept" loading="lazy" width="1448" height="1086"/><div><small>CUSTOM DESIGN · $25 USD</small><h3>One graphic for your next post</h3><p>A custom social graphic in one agreed size, with one revision and a PNG or JPG ready to post.</p><a href="/hire-me#social-graphic-offer">See the $25 design offer →</a></div></article></div></section>}
 function Home(){return <Shell><main className="magazine-home">
@@ -619,7 +640,7 @@ function OdinJesusEssay() {
    </main>
  </Shell>;
 }
-function Article({slug}){if(slug===odinJesusEssay.slug)return <OdinJesusEssay/>;const destinations={
+function Article({slug}){if(slug===odinJesusEssay.slug)return <OdinJesusEssay/>;const feature=shopEditorialFeatures.find(entry=>entry.slug===slug);if(feature)return <ReferenceArticle category="blog" slug={slug} entry={feature}/>;const destinations={
  'who-were-the-vikings':['history','who-was-a-viking'],
  'runes-are-writing':['runes','how-runic-inscriptions-work'],
  'nine-worlds':['mythology','yggdrasil-and-the-nine-worlds'],
