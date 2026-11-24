@@ -55,7 +55,49 @@ const termLinks=[['cosmology','cosmology'],['divination','divination'],['materia
 const termPattern=new RegExp('\\b('+termLinks.map(([word])=>word).join('|')+')(?![\\p{L}])','giu');
 export function GlossaryText({text}){if(typeof text!=='string')return text;return text.split(termPattern).map((part,i)=>{const term=termLinks.find(([word])=>word.toLowerCase()===part.toLowerCase());return term?<a className="glossary-inline" key={i} href={'/glossary#'+term[1]} title={'Definition: '+part}>{part}</a>:part;});}
 
-export function OathAndThorn(){return <main className="feature-page oath-feature"><PageHead kicker="AN ORIGINAL TABLETOP ROLEPLAYING GAME" title="Oath & Thorn">A Norse-inspired adventure at your own table. Created by Erin James Carney.</PageHead><section className="oath-intro"><div className="oath-title-art" aria-label="Oath and Thorn, free playtest"><span>NORSE NOMAD PRESENTS</span><strong>OATH<br/><i>&amp;</i> THORN</strong><span>THE FREE PLAYTEST</span></div><div className="feature-copy"><small>INDEPENDENT · NORSE-INSPIRED · TABLETOP</small><h2>Your table. Your characters. Your story.</h2><p>In Oath & Thorn, players make characters and take part in adventures together, using the game’s rules to find out what happens. This is an original game, drawing inspiration from history and mythology.</p><p>The free playtest is available through DriveThruRPG. Visit the listing for the current files and download options.</p><a className="feature-button" href={playtest} target="_blank" rel="noopener noreferrer">View the free playtest ↗</a><p className="feature-footnote">Opens DriveThruRPG in a new tab. Its download process may require an account.</p></div></section><section className="feature-note"><h2>New to tabletop roleplaying?</h2><p>Players describe what their characters attempt, and the group uses the game’s rules to find out what happens. Start with the playtest’s introduction and rules, then use its guidance to prepare your first session.</p><div className="feature-actions"><a href="/sagas">Find inspiration in the sagas →</a><a href="/mythology">Explore the mythology →</a><a href="/contact">Send playtest feedback →</a></div></section><section className="feature-note"><h2>Want a browser adventure too?</h2><p>Skeldvik is a separate interactive story you can explore on this website.</p><a href="/viking-world">Enter Skeldvik →</a></section></main>}
+export function OathAndThorn() {
+  return (
+    <main className="feature-page oath-feature">
+      <PageHead kicker="SAGAS OF THE TWO SHORES" title="Oath & Thorn">
+        A Norse- and Celtic-inspired fantasy RPG by Erin James Carney.
+      </PageHead>
+
+      <section className="oath-intro">
+        <figure className="oath-cover">
+          <img src="/images/oath-and-thorn/playtest-cover.webp" width="682" height="900" alt="Oath & Thorn Free Playtest cover, showing two travelers with shields and cloaks beside a carved standing stone." />
+        </figure>
+        <div className="feature-copy">
+          <small>FREE PLAYTEST STARTER · LEVELS 1–3</small>
+          <h2>Oaths carry weight on the Two Shores.</h2>
+          <p>Build a hero from the shores of Skeld or Caerwyn. Protect homes and crossings as a Hearthguard, get your crew through rough country as a Wayfinder, or take on one of five other callings.</p>
+          <p>The starter includes character options, equipment, spells, creatures, and guidance for the Keeper. It’s self-contained, so you can run it with this book alone.</p>
+          <a className="feature-button" href={playtest} target="_blank" rel="noopener noreferrer">Get the free playtest on DriveThruRPG ↗</a>
+        </div>
+      </section>
+
+      <section className="feature-note oath-art-section" aria-labelledby="oath-art-heading">
+        <h2 id="oath-art-heading">Meet two of the callings</h2>
+        <div className="oath-art-grid">
+          <figure>
+            <img src="/images/oath-and-thorn/playtest-art-1.webp" width="760" height="507" loading="lazy" alt="Two Hearthguard characters in fur-lined cloaks carry round shields and long spears." />
+            <figcaption><strong>Hearthguard</strong> · A protector of homes, crews, and crossings.</figcaption>
+          </figure>
+          <figure>
+            <img src="/images/oath-and-thorn/playtest-art-2.webp" width="760" height="507" loading="lazy" alt="Two Wayfinder characters carry bows and quivers and wear travel-worn cloaks." />
+            <figcaption><strong>Wayfinder</strong> · A guide who gets the crew there and home again.</figcaption>
+          </figure>
+        </div>
+        <div className="feature-actions"><a href="/contact">Send playtest feedback →</a></div>
+      </section>
+
+      <section className="feature-note">
+        <h2>Want a browser adventure too?</h2>
+        <p>Skeldvik is a separate interactive story you can explore on this website.</p>
+        <a href="/viking-world">Enter Skeldvik →</a>
+      </section>
+    </main>
+  );
+}
 
 export function SocialHub(){const links=[
   {href:'/discoveries/morstad-hoard',title:'The Mørstad treasure',text:'The silver hoard, rare Olav coin, and people behind the discovery.',tag:'ARCHAEOLOGY',image:coin},
