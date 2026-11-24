@@ -5,14 +5,13 @@ import './explore-features.css';
 export const featureRoutes = [
   {href:'/discoveries',title:'Latest Discoveries',summary:'Archaeological discoveries, real museum photographs, and the people behind the finds.',tag:'ARCHAEOLOGY'},
   {href:'/glossary',title:'Norse Glossary',summary:'Plain-language definitions of Norse terms, runic writing, and archaeological vocabulary.',tag:'REFERENCE'},
-  {href:'/oath-and-thorn',title:'Oath & Thorn',summary:'Erin Carney’s Norse-inspired tabletop roleplaying game. Find the free playtest on DriveThruRPG.',tag:'TABLETOP RPG'},
+  {href:'/oath-and-thorn',title:'Oath & Thorn',summary:'Erin Carney’s Norse-inspired tabletop roleplaying game. Explore the setting and free playtest starter.',tag:'TABLETOP RPG'},
   {href:'/social',title:'From Instagram & X',summary:'Find the Mørstad treasure story, Starlink review, certificates, and Norse Nomad shop.',tag:'SOCIAL LINKS'}
 ];
 const museumArticle='https://www.khm.uio.no/english/news/sensational-discovery-first-in-norway-since-1924.html';
 const museumPhotos='https://www.khm.uio.no/om/aktuelt/aktuelle-saker/sensasjon-forste-i-norge-siden-1924.html';
 const coin='https://www.khm.uio.no/om/aktuelt/aktuelle-saker/bildekarusell-olav/3-both-sides-olavmynt-lacl.webp';
 const anne='https://www.khm.uio.no/om/aktuelt/aktuelle-saker/bildekarusell-olav/5-AnneSkogsfjord.webp';
-const playtest='https://www.drivethrurpg.com/en/product/589062/Oath--Thorn-Free-Playtest';
 
 function PageHead({kicker,title,children}){return <header className="feature-head"><small>{kicker}</small><h1>{title}</h1><p>{children}</p></header>}
 
@@ -71,7 +70,7 @@ export function OathAndThorn() {
           <h2>Oaths carry weight on the Two Shores.</h2>
           <p>Build a hero from the shores of Skeld or Caerwyn. Protect homes and crossings as a Hearthguard, get your crew through rough country as a Wayfinder, or take on one of five other callings.</p>
           <p>The starter includes character options, equipment, spells, creatures, and guidance for the Keeper. It’s self-contained, so you can run it with this book alone.</p>
-          <a className="feature-button" href={playtest} target="_blank" rel="noopener noreferrer">Get the free playtest on DriveThruRPG ↗</a>
+          <p className="feature-footnote">The starter PDF is being prepared for direct download from this site.</p>
         </div>
       </section>
 
