@@ -32,6 +32,7 @@ const selections={
   '/sagas/eirik-the-red-saga':['vinland'],
   '/sagas/saga-of-the-greenlanders':['vinland'],
   '/sagas/erik-the-red-and-vinland':['vinland'],
+  '/blog/what-viking-kids-played-with':['sigtuna-toy-boat','birka-antler-bird'],
   '/blog/vinland':['vinland'],
   '/blog/runes-are-writing':['kylver']
 };

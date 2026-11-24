@@ -28,14 +28,16 @@ export const shopEditorialFeatures = [
     title: 'What Did Viking Kids Actually Play With?',
     summary: 'Small wooden boats, dolls, and spinning tops give us a glimpse of childhood in the Viking Age.',
     sections: [
-      ['A little boat you could hold', 'The kid on our “Can’t Pillage the Village” shirt is ready to raid. Picture an actual Viking-Age child pushing a little wooden ship across a puddle. Archaeologists have found miniature boats, wooden swords, dolls, and animal figures from the Viking Age. The National Museum of Denmark interprets many of these finds as toys. A little boat is one of the easiest to picture in use, even though the object can seldom tell us who played with it.'],
-      ['Play and practice', 'A wooden sword could be swung in a game. A spinning top could keep children busy while also helping them practice movements used in spinning thread. Some small objects may have served both purposes. An archaeologist can examine how a piece was made and worn, while the rules of an afternoon’s game usually disappear with the players.'],
+      ['A little boat you could hold', 'The kid on our “Can’t Pillage the Village” shirt is ready to raid. Picture an actual Viking-Age child pushing a little wooden ship across a puddle. Archaeologists have found miniature boats, wooden swords, dolls, and animal figures from the Viking Age. The National Museum of Denmark interprets many of these finds as toys. The boat pictured below was found in Sigtuna, Sweden. It’s about 16 centimeters long, small enough for a child to hold in one hand. We can see what someone carved even when we can’t tell who played with it.'],
+      ['Play and practice', 'A wooden sword could be swung in a game. A spinning top could keep children busy while also helping them practice movements used in spinning thread. Some small objects may have served both purposes. The carved antler bird from Birka, shown below, is another possible plaything. An archaeologist can examine how a piece was made and worn, while the rules of an afternoon’s game usually disappear with the players.'],
       ['Childhood around the farm', 'Children grew up around work adults did every day, including looking after animals and making things the household needed. They could start helping as they got older. The toys add something worth remembering about these households. A child could learn a skill and still have time to send a little wooden ship across the water.'],
       ['The kid on our shirt', 'The very offended child in the “Can’t Pillage the Village” design is a cartoon for modern families. The horned helmet is part of the joke. The toys in the museum’s collection offer a better picture of the everyday things a child might have held.']
     ],
-    sources: ['National Museum of Denmark, Children in the Viking period', 'National Museum of Denmark, Helmets'],
+    sources: ['National Museum of Denmark, Children in the Viking period', 'National Museum of Denmark, Helmets', 'Vrak – Museum of Wrecks, Viking-Age toy boats', 'Swedish History Museum, Birka bird figurine (107535_HST)'],
     sourceLinks: [
       ['Read about Viking-Age children and toys', 'https://en.natmus.dk/historical-knowledge/denmark/prehistoric-period-until-1050-ad/the-viking-age/the-people/children/'],
+      ['See the Sigtuna boat at Vrak – Museum of Wrecks', 'https://www.vrak.se/om-vrak/aktuellt/nyheter-2024/vikingatidens-leksaksskepp'],
+      ['View the Birka bird in the Swedish History Museum collection', 'https://samlingar.shm.se/object/E712F6B1-E708-4AD0-9760-D88E6F70394C'],
       ['See what survives of Viking-Age helmets', 'https://en.natmus.dk/historical-knowledge/denmark/prehistoric-period-until-1050-ad/the-viking-age/weapons/helmets/']
     ],
     shopFeature: {
