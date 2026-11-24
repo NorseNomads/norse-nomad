@@ -1,5 +1,5 @@
 import React, {useLayoutEffect, useRef, useState} from 'react';
-import {certificateDetails} from './certificate-model.js';
+import {certificateDetails, withCertificatePrintDensity} from './certificate-model.js';
 import './illustrated-certificate.css';
 
 function FittedText({children, width, ...props}) {
@@ -35,19 +35,27 @@ export default function IllustratedCertificate({player, rank}) {
     try {
       await document.fonts.ready;
       const canvas = document.createElement('canvas');
-      canvas.width = 1427; canvas.height = 1102;
+      canvas.width = 3300;
+      canvas.height = 2550;
       const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      // Center the illustration on US Letter with a quarter-inch top/bottom margin.
+      const artworkScale = 2400 / 1102;
+      ctx.translate((canvas.width - 1427 * artworkScale) / 2, 75);
+      ctx.scale(artworkScale, artworkScale);
+      ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(imageRef.current, 0, 0, 1427, 1102);
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillStyle = '#171811'; ctx.font = 'italic 72px Georgia, serif';
       ctx.fillText(details.name, 714, 411, 620);
       ctx.fillStyle = '#123d49'; ctx.font = `${details.titleSize}px Georgia, serif`;
-      ctx.fillText(details.title, 714, 578, 560);
+      ctx.fillText(details.title, details.titleX, 578, details.titleWidth);
       ctx.fillStyle = '#171811'; ctx.font = '31px Georgia, serif';
       ctx.fillText(details.virtue, 714, 780, 210);
       const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
       if (!blob) throw new Error('Image export failed');
-      const url = URL.createObjectURL(blob);
+      const url = URL.createObjectURL(await withCertificatePrintDensity(blob));
       const link = document.createElement('a');
       link.href = url; link.download = 'Norse-Nomad-Certificate.png';
       document.body.appendChild(link); link.click(); link.remove();
@@ -62,7 +70,7 @@ export default function IllustratedCertificate({player, rank}) {
         <image href={details.image} width="1427" height="1102" />
         <g textAnchor="middle" dominantBaseline="central" fontFamily="Georgia, serif">
           <FittedText x="714" y="411" fontSize="72" fontStyle="italic" fill="#171811" width={620}>{details.name}</FittedText>
-          <FittedText x="714" y="578" fontSize={details.titleSize} fill="#123d49" width={560}>{details.title}</FittedText>
+          <FittedText x={details.titleX} y="578" fontSize={details.titleSize} fill="#123d49" width={details.titleWidth}>{details.title}</FittedText>
           <FittedText x="714" y="780" fontSize="31" fill="#171811" width={210}>{details.virtue}</FittedText>
         </g>
       </svg>
