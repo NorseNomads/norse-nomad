@@ -746,8 +746,17 @@ const nomadShopCategories=[
 {name:'Journals',symbol:'ᚱ',note:'Record your own journey',image:nomadProducts[3].cover},
 {name:'Writing Kits',symbol:'ᛊ',note:'Build your next story',image:nomadProducts[4].cover}
 ];
+const printedProductCategories = [...new Set(printedProducts.map(product => product.category))].sort();
+
 function Shop(){
 const[category,setCategory]=useState('All products'),[query,setQuery]=useState(''),[sort,setSort]=useState('featured'),[preview,setPreview]=useState(null);
+const [printedCategory, setPrintedCategory] = useState('');
+const [printedQuery, setPrintedQuery] = useState('');
+const printedSearch = printedQuery.trim().toLowerCase();
+const filteredPrinted = printedProducts.filter(product =>
+  (!printedCategory || product.category === printedCategory) &&
+  `${product.title} ${product.category}`.toLowerCase().includes(printedSearch)
+);
 const dialog=useRef(null),results=useRef(null);
 useEffect(()=>{const d=dialog.current;if(preview&&!d.open)d.showModal();else if(!preview&&d.open)d.close();},[preview]);
 const filtered=useMemo(()=>{const list=nomadProducts.filter(p=>(category==='All products'||p.category===category)&&`${p.title} ${p.description} ${p.category}`.toLowerCase().includes(query.trim().toLowerCase()));if(sort==='price-low')list.sort((a,b)=>a.price-b.price);if(sort==='price-high')list.sort((a,b)=>b.price-a.price);if(sort==='name')list.sort((a,b)=>a.title.localeCompare(b.title));return list;},[category,query,sort]);
@@ -824,12 +833,33 @@ return <Shell><div className="nn-shop"><style>{`
 <nav className="shop-collection-links" aria-label="Shop collections"><a href="#digital-downloads">Digital Downloads ↓</a><a href="#printed-products">Printed Products ↓</a></nav><h2 id="digital-downloads">Digital Downloads</h2><div className="nn-store-top"><h2>Shop by category</h2><button className="nn-store-all" onClick={()=>chooseCategory('All products')}>Browse all products →</button></div>
 <nav className="nn-store-categories" aria-label="Shop categories">{nomadShopCategories.map(c=><button className="nn-store-category" key={c.name} aria-pressed={category===c.name} onClick={()=>chooseCategory(c.name)}><img src={c.image} alt="" loading="lazy"/><b>{c.name}</b><span>{c.note}</span><small>{nomadProducts.filter(p=>p.category===c.name).length} {c.name==='Rune Guides'?'PRODUCTS':'PRODUCT'} →</small></button>)}</nav>
 <section className="nn-shop-results" ref={results} aria-labelledby="nn-shop-heading">
-<div className="nn-shop-tools"><label className="nn-shop-search" htmlFor="nn-shop-search">SEARCH THE SHOP<input id="nn-shop-search" type="search" placeholder="Find a guide, journal, or writing kit…" value={query} onChange={e=>setQuery(e.target.value)}/></label><label className="nn-shop-sort" htmlFor="nn-shop-sort">SORT BY<select id="nn-shop-sort" value={sort} onChange={e=>setSort(e.target.value)}><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name: A–Z</option></select></label>{(category!=='All products'||query)&&<button className="nn-store-all" onClick={reset}>Clear filters</button>}</div>
+<div className="nn-shop-tools"><label className="nn-shop-search" htmlFor="nn-shop-search">SEARCH DIGITAL DOWNLOADS<input id="nn-shop-search" type="search" placeholder="Find a guide, journal, or writing kit…" value={query} onChange={e=>setQuery(e.target.value)}/></label><label className="nn-shop-sort" htmlFor="nn-shop-sort">SORT BY<select id="nn-shop-sort" value={sort} onChange={e=>setSort(e.target.value)}><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name: A–Z</option></select></label>{(category!=='All products'||query)&&<button className="nn-store-all" onClick={reset}>Clear filters</button>}</div>
 <div className="nn-shop-shelf-heading"><h2 id="nn-shop-heading">{category}</h2><p role="status" aria-live="polite">{filtered.length} {filtered.length===1?'product':'products'}{query&&' matching your search'}</p></div>
 {filtered.length?<div className="nn-shop-grid">{filtered.map(p=><article className="nn-shop-card" key={p.id}><button className="nn-shop-cover" aria-label={'Preview '+p.title} onClick={()=>setPreview(p)}><img src={p.cover} alt={p.title+' cover'} loading="lazy" width="600" height="780"/></button><div className="nn-shop-card-body"><small className="nn-shop-card-tag">{p.tag}</small><h3><button className="nn-shop-title" onClick={()=>setPreview(p)}>{p.title}</button></h3><p>{p.description}</p><div className="nn-shop-card-bottom"><div className="nn-shop-price"><b>${p.price.toFixed(2)}</b><span>USD</span></div><button className="nn-shop-details" onClick={()=>setPreview(p)}>VIEW DETAILS</button><span className="nn-shop-card-format">Digital download · Printable</span></div></div></article>)}</div>:<div className="nn-shop-empty"><h3>No products found</h3><p>Try a different search or browse the full collection.</p><button onClick={reset}>Show all products</button></div>}
 </section>
 <div className="nn-shop-service"><div><b>Ready to download</b><p>Digital downloads arrive through Payhip. Printed products below are purchased through Etsy.</p></div><div><b>Print what you need</b><p>Reference sheets, guided pages, and creative tools for your own desk.</p></div><div><b>Checkout on Payhip</b><p>Explore products here, then purchase and download through Payhip.</p></div></div>
-<section id="printed-products" className="printed-products" aria-labelledby="printed-products-heading"><small>MADE TO ORDER · SHIPPED TO YOU</small><h2 id="printed-products-heading">Printed Products</h2><p>Clothing, mugs, posters, and wrapping paper from Norse Nomad Design. Choose sizes and colors on Etsy, where you can check current prices, shipping, and delivery estimates.</p><div className="nn-shop-grid">{printedProducts.map(p=><article className="nn-shop-card" key={p.id}><a className="nn-shop-cover" href={p.href} target="_blank" rel="noopener noreferrer" aria-label={'View '+p.title+' on Etsy (opens in a new tab)'}><img src={p.cover} alt={p.title} loading="lazy" width="600" height="600"/></a><div className="nn-shop-card-body"><small className="nn-shop-card-tag">PRINTED PRODUCT · ETSY</small><h3>{p.title}</h3><a className="nn-shop-buy" href={p.href} target="_blank" rel="noopener noreferrer">View on Etsy ↗</a><p>See current price and available options on Etsy.</p></div></article>)}</div></section></main>
+<section id="printed-products" className="printed-products" aria-labelledby="printed-products-heading"><small>MADE TO ORDER · SHIPPED TO YOU</small><h2 id="printed-products-heading">Printed Products</h2><p>Shop Norse Nomad Design’s printed products on Etsy for current prices, available options, and delivery estimates.</p>
+<div className="nn-shop-tools">
+  <label className="nn-shop-search" htmlFor="nn-printed-search">
+    SEARCH PRINTED PRODUCTS
+    <input id="nn-printed-search" type="search" placeholder="Find a shirt, mug, or design…" value={printedQuery} onChange={event => setPrintedQuery(event.target.value)}/>
+  </label>
+  <label className="nn-shop-sort" htmlFor="nn-printed-category">
+    PRODUCT TYPE
+    <select id="nn-printed-category" value={printedCategory} onChange={event => setPrintedCategory(event.target.value)}>
+      <option value="">All types</option>
+      {printedProductCategories.map(category => <option key={category} value={category}>{category}</option>)}
+    </select>
+  </label>
+  {(printedCategory || printedQuery) && <button className="nn-store-all" type="button" onClick={() => {
+    setPrintedCategory('');
+    setPrintedQuery('');
+  }}>Clear filters</button>}
+</div>
+<p role="status">{filteredPrinted.length
+  ? `${filteredPrinted.length} ${filteredPrinted.length === 1 ? 'product' : 'products'}`
+  : 'No printed products match your filters.'}</p>
+<div className="nn-shop-grid">{filteredPrinted.map(p=><article className="nn-shop-card" key={p.id}><a className="nn-shop-cover" href={p.href} target="_blank" rel="noopener noreferrer" aria-label={'View '+p.title+' on Etsy (opens in a new tab)'}><img src={p.cover} alt={p.title} loading="lazy" width="600" height="600"/></a><div className="nn-shop-card-body"><small className="nn-shop-card-tag">PRINTED PRODUCT · ETSY</small><h3>{p.title}</h3><a className="nn-shop-buy" href={p.href} target="_blank" rel="noopener noreferrer">View on Etsy ↗</a><p>See current price and available options on Etsy.</p></div></article>)}</div></section></main>
 <dialog className="nn-shop-dialog" ref={dialog} aria-labelledby="nn-shop-preview-title" onClose={()=>setPreview(null)} onClick={e=>{if(e.target===dialog.current)setPreview(null)}}><button className="nn-shop-dialog-close" onClick={()=>setPreview(null)} autoFocus>Close ✕</button>{preview&&<div className="nn-shop-preview"><img className="nn-shop-preview-image" src={preview.cover} alt={preview.title+' cover'}/><div><small className="nn-shop-card-tag">{preview.category.toUpperCase()} · DIGITAL DOWNLOAD</small><h2 id="nn-shop-preview-title">{preview.title}</h2><div className="nn-shop-price"><b>${preview.price.toFixed(2)}</b><span>USD</span></div><p>{preview.description}</p><ul>{preview.details.map(x=><li key={x}>{x}</li>)}</ul><a className="nn-shop-buy" href={preview.href} target="_blank" rel="noopener noreferrer">Buy on Payhip — ${preview.price.toFixed(2)} ↗</a><p className="nn-shop-disclaimer">Opens Payhip in a new tab for full download contents and checkout. No physical item is shipped.</p></div></div>}</dialog>
 </div></Shell>;
 }
