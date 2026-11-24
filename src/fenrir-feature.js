@@ -2,8 +2,8 @@ export const fenrirFeature = {
   "category": "mythology",
   "slug": "fenrir-the-great-wolf",
   "tag": "FENRIR",
-  "title": "Fenrir: how the gods bound the great wolf",
-  "summary": "The gods fear that Fenrir will kill Odin. They trick the wolf into accepting a magical binding, but Týr loses his hand when their promise is broken.",
+  "title": "Why the Gods Bound Fenrir",
+  "summary": "Two iron fetters failed. A ribbon held. The Norse story turns on the promise Fenrir asked the gods to make, and the one god who put his hand on the line.",
   "sections": [
     [
       "Who is Fenrir?",
@@ -14,8 +14,8 @@ export const fenrirFeature = {
       "The gods know the prophecy before Fenrir kills Odin. They are trying to prevent something they expect to happen, rather than punishing him for a killing he has already carried out.\n\nThe wolf’s size adds to their fear. In Snorri’s account, he grows so quickly that they begin to doubt they will ever be able to hold him.\n\nThe other children of Loki and Angrboða also have important roles in the world of the myths. Jörmungandr grows so large that he circles the inhabited world and bites his own tail. Hel receives the people sent to her realm. The three siblings are separated, but they remain part of the stories about the gods’ future.\n\nA modern reader might wonder whether the gods’ treatment helps turn Fenrir against them. That is a reasonable question, but the text does not give a clear answer. It describes the warning, the gods’ fear, and their plan.\n\nIt is possible to feel sympathy for the wolf without forgetting that he becomes dangerous. Likewise, understanding the gods’ fear does not require us to approve of the trick they use. The story gives readers reasons to consider both sides."
     ],
     [
-      "The first fetter breaks",
-      "The gods make a strong fetter called Lædingr. A fetter is a restraint used to stop someone from moving freely. They ask Fenrir to test his strength against it.\n\nFenrir accepts. Once he is bound, he pulls against the fetter and breaks it. The gods have failed to hold him.\n\nThey make a second fetter called Drómi, which is much stronger. This time they tell the wolf that breaking it will make him famous for his strength.\n\nFenrir thinks about the danger. He can see that Drómi is strong, but he also knows that he has grown stronger since the first test. He agrees to try.\n\nHe shakes himself, throws the fetter against the ground, and struggles until it breaks. Pieces fly apart. Once again he is free.\n\nThese scenes show that Fenrir can think, speak, and make choices. He is not treated as an ordinary wolf that must be caught without its knowledge. The gods invite him into a contest, and he agrees because he wants to prove himself.\n\nAfter two failures, the gods need a different plan. Making a heavier restraint has not worked. They turn to makers who can produce something magical."
+      "Two iron fetters break",
+      "The gods make a strong fetter called Lædingr. A fetter is a restraint used to stop someone from moving freely. They ask Fenrir to test his strength against it.\n\nFenrir accepts. Once he is bound, he pulls against the fetter and breaks it. The gods have failed to hold him.\n\nThey make a second fetter called Drómi, which is much stronger. This time they tell the wolf that breaking it will make him famous for his strength.\n\nFenrir thinks about the danger. He can see that Drómi is strong, but he also knows that he has grown stronger since the first test. He agrees to try.\n\nHe shakes himself, throws the fetter against the ground, and struggles until it breaks. Pieces fly apart. Once again he is free.\n\nThese scenes show that Fenrir can think, speak, and make choices. He is not treated as an ordinary wolf that must be caught without its knowledge. The gods invite him into a contest, and he agrees because he wants to prove himself.\n\nWhen the gods bring out the ribbon later, they call the restraints he already broke “great iron fetters.” The Old Norse phrase is stóra járnfjǫtra. That is where the text tells us what the first two were made of.\n\nAfter two failures, the gods need a different plan. Making a heavier restraint has not worked. They turn to makers who can produce something magical."
     ],
     [
       "The making of Gleipnir",
@@ -60,8 +60,12 @@ export const fenrirFeature = {
   ],
   "sourceLinks": [
     [
-      "Read Gylfaginning",
-      "https://sacred-texts.com/neu/pre/pre04.htm"
+      "Read Gylfaginning in English",
+      "https://sacred-texts.com/book/the-prose-edda/gylfaginning"
+    ],
+    [
+      "Read chapter 34 in Old Norse and English",
+      "https://northerntales.se/en/eddas/prose-edda/gylfaginning/34/"
     ],
     [
       "Read Völuspá",
@@ -70,4 +74,3 @@ export const fenrirFeature = {
   ],
   "editorialNote": "Retold mainly from Gylfaginning. Where Völuspá gives different details, the article says so. No invented dialogue has been added."
 };
-
