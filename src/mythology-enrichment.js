@@ -35,11 +35,22 @@ sections:[
 sources:["Lokasenna","Prose Edda","John Lindow, Norse Mythology"]
 },
 "freya-seidr-love-and-war":{
+shopFeature:{
+  section:'What were Freyja’s cats called?',
+  productId:'6af73e8b53f1933aea0376a1',
+  alt:'White mug with a silver tabby, teal sparkles, and the words “Cat Hair Is My Glitter.”',
+  linkText:'See the Cat Hair Is My Glitter mug on Etsy'
+},
+sourceLinks:[
+  ['Freyja and her chariot in Gylfaginning 24','https://northerntales.se/en/eddas/prose-edda/gylfaginning/24/'],
+  ['Baldr’s funeral in Gylfaginning 49','https://northerntales.se/en/eddas/prose-edda/gylfaginning/49/']
+],
 sections:[
+["What were Freyja’s cats called?","In Gylfaginning (roughly GIL-va-GIN-ning), part of the medieval Prose Edda, Freyja travels in a chariot drawn by two cats. They appear again at the funeral of Baldr, one of the gods. In that scene the text gives names for Freyr’s boar and Heimdallr’s horse. Freyja’s cats go unnamed in both passages.\n\nThose chapters give us a striking image and leave most of the details open. Their coats, size, and names are up to an artist or storyteller. A name you find in a modern retelling belongs to that telling unless it can be traced to an older source.\n\nOur silver tabby mug takes the idea back to an everyday problem: cat hair gets everywhere."],
 ["A Vanir goddess in an Æsir world","Freyja belongs to the Vanir but lives among the Æsir after the settlement between the divine groups. That position places her at the intersection of fertility, wealth, sexuality, magic, and warfare. Her brother Freyr and father Njörðr share some associations with prosperity, but Freyja's connection to seiðr and the dead gives her a distinct profile."],
 ["Names, objects, and later interpretation","Brísingamen, her falcon garment, cats, the boar Hildisvíni, and her tears of gold all appear in different sources. Modern retellings often combine these details into one seamless character portrait, but they come from texts of different genres and dates. The result is best treated as a constellation of traditions rather than a single fixed biography."]
 ],
-sources:["Grímnismál","Skáldskaparmál","Rudolf Simek, Dictionary of Northern Mythology"]
+sources:["Grímnismál","Gylfaginning, chapters 24 and 49","Skáldskaparmál","Rudolf Simek, Dictionary of Northern Mythology"]
 },
 "tyr-law-courage-and-fenrir":{
 sections:[

@@ -82,5 +82,29 @@
     "href": "/history/oseberg-ship-burial",
     "width": 1920,
     "height": 1702
+  },
+  "sigtuna-toy-boat": {
+    "src": "https://www.vrak.se/contentassets/66bf8cf7914448a0887897258a2e8747/leksaksbat-foto-sigtuna-museum--art-cc-pdm.jpg",
+    "source": "https://www.vrak.se/om-vrak/aktuellt/nyheter-2024/vikingatidens-leksaksskepp",
+    "credit": "Sigtuna Museum & Art",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "alt": "A small wooden boat with a hollowed-out hull, photographed at an angle against a brown background.",
+    "caption": "This carved wooden boat from Sigtuna, Sweden, is about 16 cm (6 inches) long. The museum presents it as a toy.",
+    "href": "/blog/what-viking-kids-played-with",
+    "width": 1500,
+    "height": 750
+  },
+  "birka-antler-bird": {
+    "src": "https://historiska.se/wp-content/uploads/2025/05/84e84a7e-b362-4040-9d86-3af7a87799d4.webp",
+    "source": "https://samlingar.shm.se/object/E712F6B1-E708-4AD0-9760-D88E6F70394C",
+    "credit": "Jens Mohr, Swedish History Museum",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "alt": "Side view of a tan bird figurine with a pointed beak, carved from antler.",
+    "caption": "This Viking-Age bird from Birka was carved from elk antler. The Swedish History Museum suggests it may have been a toy.",
+    "href": "/blog/what-viking-kids-played-with",
+    "width": 1349,
+    "height": 1080
   }
 }

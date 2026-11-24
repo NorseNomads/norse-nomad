@@ -540,7 +540,7 @@ export const articles=baseArticles.map(a=>{
     a.category==='sagas'?sagasEnrichment[a.slug]:
     null;
   if(!extra)return a;
-  return {...a,sections:[...a.sections,...extra.sections],sources:[...new Set([...a.sources,...extra.sources])]};
+  return {...a,...extra,sections:[...a.sections,...extra.sections],sources:[...new Set([...a.sources,...extra.sources])]};
 }).map(withReadingHelp);
 
 export const byCategory=(category)=>articles.filter(a=>a.category===category);

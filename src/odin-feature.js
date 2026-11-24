@@ -1,5 +1,11 @@
 export const odinFeature = {
   productLinks: [{section: 'The ravens and the wolves', text: 'Huginn and Muninn', productId: '6af79a1a9629bbe85403c049'}],
+  shopFeature: {
+    section: 'The ravens and the wolves',
+    productId: '6af79a1a9629bbe85403c049',
+    alt: 'Black shirt with Huginn and Muninn named beneath two ravens, a silver moon, and knotwork.',
+    linkText: 'See the Huginn and Muninn raven shirt on Etsy'
+  },
   "category": "mythology",
   "slug": "odin-wanderer-king-seeker",
   "tag": "ODIN",
@@ -36,7 +42,7 @@ export const odinFeature = {
     ],
     [
       "The ravens and the wolves",
-      "Odin’s ravens are called Huginn and Muninn. Their names are often translated as “Thought” and “Memory.” They fly over the world and return to him.\n\nGrímnismál includes a detail that is easy to miss in a picture of Odin with his birds: he worries that they might not come back. He is especially worried about Muninn. The birds help him learn what is happening, but he cannot simply take their return for granted.\n\nYou can read this as a story about birds that gather news. You can also think about their names and what it would mean to lose thought or memory. That second approach is an interpretation, not an explanation the poem gives in full.\n\nThe same poem names Odin’s wolves, Geri and Freki. Ravens and wolves are animals that can feed on the dead after a battle. Their place beside Odin fits his connection with war and the people killed in it.\n\nThese animals are therefore more than decoration. The ravens help show his need for news and knowledge. The wolves help connect him with danger, battle, and death. Together they show why Odin can be both wise and frightening."
+      "Odin’s ravens are called Huginn and Muninn. Their names are often translated as “Thought” and “Memory.” They fly over the world and return to him.\n\nGrímnismál includes a detail that is easy to miss in a picture of Odin with his birds: he worries that they might not come back. He is especially worried about Muninn. The birds go out each day, so there is a moment when he has to wait for news. Even Odin cannot take their return for granted.\n\nWhy is he more worried about Muninn? The verse leaves his reason open. If you read Muninn as Memory, his fear can sound like a fear of losing what he has learned. That reading comes from the raven’s name. The poem gives us Odin’s worry and leaves the rest for us to think about.\n\nThe same poem names Odin’s wolves, Geri and Freki. Ravens and wolves are animals that can feed on the dead after a battle. Their place beside Odin fits his connection with war and the people killed in it.\n\nThese animals are therefore more than decoration. The ravens help show his need for news and knowledge. The wolves help connect him with danger, battle, and death. Together they show why Odin can be both wise and frightening."
     ],
     [
       "Odin and Valhalla",

@@ -43,8 +43,9 @@
 .magazine-standfirst{font:clamp(21px,2.2vw,28px)/1.5 Georgia,serif;color:var(--mag-muted)}
 .magazine-article-art{margin:0 auto 58px;max-width:1000px}
 .magazine-article-art img{display:block;width:100%;max-height:560px;object-fit:cover}
-.magazine-article-art.is-historical{max-width:730px}
-.magazine-article-art.is-historical img{max-height:680px;object-fit:contain;background:#e3e8eb}
+.magazine-article-art:is(.is-historical,.is-full-art){max-width:730px}
+.magazine-article-art:is(.is-historical,.is-full-art) img{max-height:680px;object-fit:contain;background:#e3e8eb}
+.magazine-shop-image{display:block;width:min(100%,320px);height:auto;margin:0 0 18px}
 .magazine-article-art figcaption{font:.85rem/1.65 Arial,sans-serif;margin-top:14px;color:var(--mag-muted)}
 .magazine-article-art figcaption a{text-decoration:underline}
 .magazine-article-layout{display:grid;grid-template-columns:210px minmax(0,740px);gap:54px;justify-content:center;align-items:start}
