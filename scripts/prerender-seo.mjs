@@ -47,7 +47,7 @@ const pages = {
   '/books/best-books-on-runes': ['Best Books on Runes', 'Evidence-based books on runes, inscriptions, runology, and historical rune magic.'],
   '/books/best-saga-translations': ['Best Saga Translations', 'Readable and respected Norse saga translations for beginners and returning readers.'],
   '/books/best-viking-age-history-books': ['Best Viking-Age History Books', 'Books on Viking-Age history, archaeology, society, trade, law, and migration.'],
-  '/blog': ['Norse Nomad Blog', 'Articles, explainers, source notes, and journeys into the Norse world.'],
+  '/blog': ['Journal', 'Illustrated features, essays, and source notes from Norse Nomad.'],
   '/shop': ['Norse Nomad Shop', 'Explore Norse Nomad digital downloads, rune practice packs, writing kits, and journals.'],
   '/about': ['About Norse Nomad', 'Learn why Norse Nomad exists and its approach to Norse history, mythology, and evidence.'],
   '/hire-me': ['Hire Erin Carney — Design & Creative Portfolio', 'Explore Erin Carney’s thumbnails, social graphics, books, tabletop RPG, and digital products. View the creative portfolio and get in touch about a design project.'],
