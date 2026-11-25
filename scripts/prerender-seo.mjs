@@ -1,3 +1,4 @@
+import { freyjaCats } from '../src/freyja-cats.js';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { odinJesusEssay } from '../src/odin-jesus-essay.js';
@@ -15,6 +16,7 @@ const homeHtml = await readFile(new URL('index.html', dist), 'utf8');
 const sitemap = await readFile(new URL('sitemap.xml', dist), 'utf8');
 
 const pages = {
+  ['/blog/' + freyjaCats.slug]: [freyjaCats.title, freyjaCats.summary],
   ['/blog/' + odinJesusEssay.slug]: [odinJesusEssay.title, odinJesusEssay.summary],
   '/discoveries': ['Latest Discoveries', 'Archaeological discoveries, real museum photographs, and the people behind the finds.'],
   '/glossary': ['Norse Glossary', 'Plain-language definitions of Norse terms, runic writing, and archaeological vocabulary.'],
@@ -65,6 +67,7 @@ const articleLookup = new Map(articles.map(a => ['/' + a.category + '/' + a.slug
 const ancestryLookup = new Map(ancestryArticles.map(a => ['/ancestry/' + a.slug, a]));
 const humanTitle = segment => segment.split('-').map(s => s ? s[0].toUpperCase() + s.slice(1) : '').join(' ');
 const isArticle = path => /^\/(mythology|history|runes|sagas|ancestry|blog|folklore|myth-vs-fact|story-hall|books)\//.test(path);
+const blogCovers = new Map([odinJesusEssay, freyjaCats].map(post => ['/blog/' + post.slug, post.cover]));
 const escapeHtml = value => String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function routeMetadata(path) {
@@ -80,6 +83,8 @@ function renderHtml(path) {
   const [title, description] = routeMetadata(path);
   const url = base + path;
   const article = isArticle(path);
+  const cover = blogCovers.get(path);
+  const coverUrl = cover ? new URL(cover.src, base).href : null;
   const meta = (attr, key, value) => '<meta ' + attr + '="' + key + '" content="' + escapeHtml(value) + '">';
   const schema = article
     ? { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, url, publisher: { '@type': 'Organization', name: 'Norse Nomad', url: base + '/' } }
@@ -93,11 +98,11 @@ function renderHtml(path) {
     meta('property', 'og:title', title + ' | Norse Nomad'),
     meta('property', 'og:description', description),
     meta('property', 'og:url', url),
-    ...(path === '/blog/' + odinJesusEssay.slug ? [
-      meta('property', 'og:image', base + odinJesusEssay.cover.src),
-      meta('property', 'og:image:alt', odinJesusEssay.cover.alt),
-      meta('name', 'twitter:image', base + odinJesusEssay.cover.src),
-      meta('name', 'twitter:image:alt', odinJesusEssay.cover.alt)
+    ...(cover ? [
+      meta('property', 'og:image', coverUrl),
+      meta('property', 'og:image:alt', cover.alt),
+      meta('name', 'twitter:image', coverUrl),
+      meta('name', 'twitter:image:alt', cover.alt)
     ] : []),
     meta('name', 'twitter:title', title + ' | Norse Nomad'),
     meta('name', 'twitter:description', description),
@@ -107,7 +112,7 @@ function renderHtml(path) {
     .replace(/<title>[\s\S]*?<\/title>\s*/i, '')
     .replace(/<link\b[^>]*\brel=["']canonical["'][^>]*>\s*/gi, '')
     .replace(/<meta\b[^>]*\b(?:name|property)=["'](?:description|robots|og:type|og:title|og:description|og:url|twitter:title|twitter:description)["'][^>]*>\s*/gi, '')
-    .replace(/<meta\b[^>]*\b(?:name|property)=["'](?:og:image|twitter:image)["'][^>]*>\s*/gi, match => path === '/blog/' + odinJesusEssay.slug ? '' : match)
+    .replace(/<meta\b[^>]*\b(?:name|property)=["'](?:og:image|twitter:image)["'][^>]*>\s*/gi, match => cover ? '' : match)
     .replace('</head>', tags + '\n</head>');
 }
 
