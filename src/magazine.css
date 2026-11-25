@@ -89,3 +89,18 @@
 .magazine-reading>section{margin-bottom:38px;scroll-margin-top:95px}
 .magazine-article .related-grid{grid-template-columns:1fr}
 }
+
+/* Article indexes share an open list layout with room to scan titles and summaries. */
+.reading-list { display: grid; gap: 0; }
+.reading-list > a { display: block; padding: 1.25rem 0; border-top: 1px solid currentColor; color: inherit; text-decoration: none; }
+.reading-list > a small { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.reading-list > a :is(h2,h3) { margin: .35rem 0; font: 600 clamp(1.55rem, 3vw, 2.25rem)/1.15 'Cormorant Garamond', Georgia, serif; }
+.reading-list > a p { margin: 0; max-width: 68ch; font: 1rem/1.6 Georgia, serif; }
+.reading-list > a:hover :is(h2,h3), .reading-list > a:focus-visible :is(h2,h3) { text-decoration: underline; text-underline-offset: .18em; }
+.myth-discovery .reading-topic { margin: 0; padding: 1.5rem 0; border-top: 1px solid currentColor; }
+.reading-topic h2 { margin: 0 0 .4rem; font: 600 clamp(1.7rem, 3.5vw, 2.5rem)/1.15 'Cormorant Garamond', Georgia, serif; }
+.reading-topic p { margin: 0 0 .75rem; max-width: 72ch; font: 1rem/1.6 Georgia, serif; }
+.reading-topic-links { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; }
+.reading-topic-links a { text-decoration: underline; text-underline-offset: .2em; padding-block: .2rem; }
+.journal-index .reading-list { margin-top: 2.5rem; }
+.journal-index .magazine-lead h2 { font-size: clamp(2rem, 4vw, 3.5rem); }
