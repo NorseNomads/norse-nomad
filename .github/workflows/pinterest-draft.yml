@@ -1,9 +1,6 @@
 name: Norse Nomad social drafts
 
 on:
-  pull_request:
-    types: [synchronize]
-    branches: [main]
   workflow_dispatch:
     inputs:
       platform:
@@ -54,7 +51,6 @@ concurrency:
 
 jobs:
   draft:
-    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'automation/pinterest-draft' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -63,7 +59,7 @@ jobs:
         with:
           node-version: '22'
       - name: Install video tools
-        if: inputs.test_image_generation == true || github.event_name == 'pull_request'
+        if: inputs.test_image_generation == true
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
@@ -86,9 +82,7 @@ jobs:
           TEST_BUFFER_DRAFTS: ${{ inputs.test_buffer_drafts }}
           PREVIEW: ${{ inputs.preview }}
         run: |
-          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
-            RENDER_TEST_SOURCE="https://res.cloudinary.com/caocn8zj/image/upload/v1795814050/norse-nomad-social/longship-test-f044361bd0dd5cb447fc3921.jpg" node scripts/create-pinterest-draft.mjs --generate-image-test --test-buffer-drafts
-          elif [ "$TEST_IMAGE_GENERATION" = "true" ]; then
+          if [ "$TEST_IMAGE_GENERATION" = "true" ]; then
             if [ "$TEST_BUFFER_DRAFTS" = "true" ]; then
               node scripts/create-pinterest-draft.mjs --generate-image-test --test-buffer-drafts
             else
