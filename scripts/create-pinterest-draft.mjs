@@ -331,7 +331,8 @@ const longshipPrompt = [
   "Leave uncluttered dark areas near the top and bottom for captions to be added later. Keep important objects out of those areas. No letters, text, captions, logos, watermarks, borders, horned helmets, fantasy armor, crowds blocking the faces, exaggeration that makes the faces grotesque, or modern objects."
 ].join('\n\n');
 
-async function generateJokeImage(prompt, name) {
+async function generateJokeImage(prompt, name, model = 'flux-2-klein-9b') {
+  if (!['flux-2-klein-9b', 'flux-2-dev'].includes(model)) throw new Error('Unknown image model.');
   const account = process.env.CLOUDFLARE_ACCOUNT_ID?.trim();
   const token = process.env.CLOUDFLARE_AI_TOKEN?.trim();
   if (!/^[a-f0-9]{32}$/i.test(account ?? '') || !token) {
@@ -341,8 +342,10 @@ async function generateJokeImage(prompt, name) {
   form.set('prompt', prompt);
   form.set('width', '768');
   form.set('height', '1152');
+  form.set('seed', '21847');
+  if (model === 'flux-2-dev') form.set('steps', '25');
   const response = await fetch(
-    'https://api.cloudflare.com/client/v4/accounts/' + account + '/ai/run/@cf/black-forest-labs/flux-2-klein-9b',
+    'https://api.cloudflare.com/client/v4/accounts/' + account + '/ai/run/@cf/black-forest-labs/' + model,
     { method: 'POST', headers: { Authorization: 'Bearer ' + token }, body: form,
       signal: AbortSignal.timeout(90_000) },
   );
@@ -383,8 +386,19 @@ if (process.argv.includes('--generate-image-test')) {
   process.exit(0);
 }
 
+const bouquetPrompt = "Photorealistic frame from a live-action historical comedy, portrait 2:3. One adult Norse villager stands in an open timber doorway at blue hour, holding a large flowering shrub he has just pulled out of the ground. Pink flowers at chest height, leafy branches in both arms, and one big dark root ball hanging below his hands with exposed roots and loose dirt. The root ball and dirt are the visual punchline. Soil has fallen on the clean boards just inside the door.\n\nCamera is inside the house, at the eye level of the person he is looking at. A medium full shot from head to shins makes his face, hands, flowers, and roots clear on a phone. His shoulders are slightly hunched from the weight. He holds a tiny, awkward smile with one brow raised, as if waiting for a reaction. The doorway frames him; his face is above the blossoms and his fingers grip the stems naturally.\n\nRestrained naturalism: individual strands of hair and beard, imperfect skin, rough dark-blue woven wool, weathered oak boards, wilting leaves, and damp earth. Soft amber doorway light reveals his expression and the roots; muted blue dusk outside. Low saturation, believable shadows, subtle film grain. Keep the top and lower edge clear for later captions. No text, logos, borders, cartoon outlines, painted finish, glossy CGI, helmets, weapons, flowerpot, or extra people.";
+
+if (process.argv.includes('--compare-bouquet-art')) {
+  for (const model of ['flux-2-klein-9b', 'flux-2-dev']) {
+    const url = await generateJokeImage(bouquetPrompt, 'bouquet-' + model, model);
+    console.log('Quality comparison ' + model + ': ' + url);
+  }
+  process.exit(0);
+}
+
 if (process.argv.includes('--bouquet-preview')) {
-  const source = await generateJokeImage("Portrait 2:3 cinematic realistic editorial illustration for a deadpan Viking comedy called The Bouquet. Single hero subject: one sheepish adult Norse man in a weathered dark-blue wool tunic at the threshold of a timber longhouse, carrying an enormous uprooted flowering shrub in both arms like a bouquet.\n\nThe giant shrub takes up almost half the middle of the image. It has recognizable pale pink blooms and green leaves at the top and a large exposed knotted root ball with loose clumps of soil and long roots hanging below it. Show a trail of spilled dirt across the clean floor. Absolutely no flowerpot or vase. The exposed roots are the visual punchline.\n\nFrame the man waist-up to knee in the doorway, head centered above or just to the side of the shrub. His eyes look straight toward the viewer, who is the person waiting inside. One raised eyebrow and an embarrassed smile, as if he knows this is too much. Keep face, flowers, and roots distinct and fully legible at phone size. One person only, with nobody behind him.\n\nPeriod-inspired timber, iron hinges, warm amber light from inside the house, cold midnight-blue dusk outside, silver-blue textiles, rich wood and plant textures. Leave dark quiet space across the top 12 percent and bottom 14 percent for two lines of type added later. Put all essential details inside the central 80 percent of the frame. No letters, logos, watermark, modern props, horns or weapons.", 'viking-bouquet');
+  const model = process.env.IMAGE_MODEL || 'flux-2-klein-9b';
+  const source = await generateJokeImage(bouquetPrompt, 'viking-bouquet-' + model, model);
   await renderJokeMedia(source, '“I SAID BRING FLOWERS.”', '“I PANICKED.”');
   process.exit(0);
 }
