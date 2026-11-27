@@ -85,6 +85,13 @@ if (!process.env.GROQ_API_KEY || (!preview && !process.env.BUFFER_API_KEY)) {
 }
 
 const used = preview ? new Set() : await sharedUrls();
+if (process.argv.includes('--check-existing')) {
+  if (!used.has(site + '/blog/' + freyjaCats.slug)) {
+    throw new Error('Buffer did not return the existing Freyja Pin');
+  }
+  console.log('Confirmed the existing Freyja Pin in Buffer.');
+  process.exit(0);
+}
 const candidate = articles.find(({ article }) => !used.has(site + '/blog/' + article.slug));
 
 if (!candidate) {
