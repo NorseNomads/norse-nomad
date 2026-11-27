@@ -1,6 +1,9 @@
 name: Norse Nomad social drafts
 
 on:
+  pull_request:
+    types: [synchronize]
+    branches: [main]
   workflow_dispatch:
     inputs:
       platform:
@@ -33,6 +36,10 @@ on:
         description: Make a longship illustration, still, and Reel for review
         type: boolean
         default: false
+      test_buffer_drafts:
+        description: Also make three clearly labeled test drafts when testing image generation
+        type: boolean
+        default: false
       preview:
         description: Generate copy and show it in the run log without creating a Buffer draft
         type: boolean
@@ -47,6 +54,7 @@ concurrency:
 
 jobs:
   draft:
+    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'automation/pinterest-draft' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -55,7 +63,7 @@ jobs:
         with:
           node-version: '22'
       - name: Install video tools
-        if: inputs.test_image_generation == true
+        if: inputs.test_image_generation == true || github.event_name == 'pull_request'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
@@ -75,10 +83,17 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: '2cbcec618dfda359608fb54de8d6d4d8'
           CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }}
           TEST_IMAGE_GENERATION: ${{ inputs.test_image_generation }}
+          TEST_BUFFER_DRAFTS: ${{ inputs.test_buffer_drafts }}
           PREVIEW: ${{ inputs.preview }}
         run: |
-          if [ "$TEST_IMAGE_GENERATION" = "true" ]; then
-            node scripts/create-pinterest-draft.mjs --generate-image-test
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            RENDER_TEST_SOURCE="https://res.cloudinary.com/caocn8zj/image/upload/v1795814050/norse-nomad-social/longship-test-f044361bd0dd5cb447fc3921.jpg" node scripts/create-pinterest-draft.mjs --generate-image-test --test-buffer-drafts
+          elif [ "$TEST_IMAGE_GENERATION" = "true" ]; then
+            if [ "$TEST_BUFFER_DRAFTS" = "true" ]; then
+              node scripts/create-pinterest-draft.mjs --generate-image-test --test-buffer-drafts
+            else
+              node scripts/create-pinterest-draft.mjs --generate-image-test
+            fi
           elif [ "$VERIFY_CLOUDINARY" = "true" ]; then
             node scripts/create-pinterest-draft.mjs --verify-cloudinary
           elif [ "$PREVIEW" = "true" ]; then
