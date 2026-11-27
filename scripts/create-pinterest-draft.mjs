@@ -1,3 +1,6 @@
+import { createHash } from 'node:crypto';
+import { readFile, realpath, stat } from 'node:fs/promises';
+import { basename, extname, sep } from 'node:path';
 import { freyjaCats } from '../src/freyja-cats.js';
 
 const site = 'https://norsenomad.com';
@@ -162,16 +165,90 @@ async function draftQuestion({ article, fallbackQuestion }) {
   return question;
 }
 
+async function uploadMedia(file, resource, publicId) {
+  const apiKey = process.env.CLOUDINARY_API_KEY;
+  const apiSecret = process.env.CLOUDINARY_API_SECRET;
+  if (!apiKey || !apiSecret) {
+    throw new Error('Add CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET to GitHub Actions secrets.');
+  }
+  const signed = {
+    overwrite: 'false',
+    public_id: publicId,
+    timestamp: String(Math.floor(Date.now() / 1000)),
+  };
+  const signature = createHash('sha256').update(
+    Object.entries(signed).sort(([a], [b]) => a.localeCompare(b))
+      .map(([key, value]) => key + '=' + value).join('&') + apiSecret,
+  ).digest('hex');
+
+  const form = new FormData();
+  if (typeof file === 'string') form.append('file', file);
+  else form.append('file', file.blob, file.name);
+  for (const [key, value] of Object.entries(signed)) form.append(key, value);
+  form.append('api_key', apiKey);
+  form.append('signature', signature);
+  const response = await fetch('https://api.cloudinary.com/v1_1/caocn8zj/' + resource + '/upload', {
+    method: 'POST',
+    body: form,
+    signal: AbortSignal.timeout(90_000),
+  });
+  if (!response.ok) throw new Error('Cloudinary ' + resource + ' upload returned HTTP ' + response.status);
+  const result = await response.json();
+  const url = new URL(result.secure_url);
+  if (url.protocol !== 'https:' || url.hostname !== 'res.cloudinary.com' ||
+      !url.pathname.startsWith('/caocn8zj/' + resource + '/upload/')) {
+    throw new Error('Cloudinary did not return a public delivery URL for the ' + resource);
+  }
+  return url.href;
+}
+
+async function uploadFinishedFile(path, resource) {
+  const root = await realpath('.');
+  const file = await realpath(path);
+  if (!file.startsWith(root + sep) || !(await stat(file)).isFile()) {
+    throw new Error('Select a finished media file inside the workflow workspace.');
+  }
+  const extension = extname(file).toLowerCase();
+  const mime = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
+    '.webp': 'image/webp', '.mp4': 'video/mp4' }[extension];
+  if (!mime?.startsWith(resource + '/')) throw new Error('The finished file does not match the required media type.');
+  const bytes = await readFile(file);
+  const digest = createHash('sha256').update(bytes).digest('hex').slice(0, 24);
+  return uploadMedia({ name: basename(file), blob: new Blob([bytes], { type: mime }) },
+    resource, 'norse-nomad-social/' + digest);
+}
+
+if (process.argv.includes('--verify-cloudinary')) {
+  const sampleImage = 'https://res.cloudinary.com/caocn8zj/image/upload/v1795751793/Viking-Village-Meeting-Still.png';
+  const sampleVideo = 'https://res.cloudinary.com/caocn8zj/video/upload/v1795751759/Viking-Village-Meeting-Reel.mp4';
+  for (const [source, resource] of [[sampleImage, 'image'], [sampleVideo, 'video']]) {
+    const url = await uploadMedia(source, resource, 'norse-nomad-social/verification-' + resource);
+    const response = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(20_000) });
+    if (!response.ok || !response.headers.get('content-type')?.startsWith(resource + '/')) {
+      throw new Error('The Cloudinary ' + resource + ' delivery URL failed verification.');
+    }
+    console.log('Verified signed ' + resource + ' upload and public delivery.');
+  }
+  process.exit(0);
+}
+
 const platform = process.env.PLATFORM || 'pinterest';
 const category = process.env.CONTENT_TYPE || 'any';
-const videoUrl = process.env.PUBLIC_VIDEO_URL?.trim();
+const publicVideo = process.env.PUBLIC_VIDEO_URL?.trim();
+const videoFile = process.env.VIDEO_FILE?.trim();
+const imageFile = process.env.IMAGE_FILE?.trim();
+const imageAlt = process.env.IMAGE_ALT?.trim();
+if ([publicVideo, videoFile, imageFile].filter(Boolean).length > 1) {
+  throw new Error('Choose only one media override.');
+}
+if (imageFile && !imageAlt) throw new Error('Provide alt text for the uploaded image.');
 const preview = process.argv.includes('--preview');
 const channelId = channels[platform];
 if (!channelId) throw new Error('Choose pinterest, x, or instagram.');
-if (platform === 'instagram' && !videoUrl && !preview) {
+if (platform === 'instagram' && !publicVideo && !videoFile && !preview) {
   throw new Error('Instagram Reel drafts require a direct public MP4 URL.');
 }
-if (videoUrl && new URL(videoUrl).protocol !== 'https:') {
+if (publicVideo && new URL(publicVideo).protocol !== 'https:') {
   throw new Error('The video URL must use HTTPS.');
 }
 if (!process.env.GROQ_API_KEY || (!preview && !process.env.BUFFER_API_KEY)) {
@@ -204,13 +281,16 @@ if (platform === 'x') {
   if (count(text) > 280) throw new Error('The X caption exceeds 280 characters.');
 }
 
+const videoUrl = !preview && videoFile ? await uploadFinishedFile(videoFile, 'video') : publicVideo;
+const finalImageUrl = !preview && imageFile ? await uploadFinishedFile(imageFile, 'image') : imageUrl;
 const assets = videoUrl
   ? [{ video: { url: videoUrl } }]
-  : [{ image: { url: imageUrl, metadata: { altText: article.cover.alt } } }];
+  : [{ image: { url: finalImageUrl, metadata: { altText: imageAlt || article.cover.alt } } }];
 if (preview) {
   console.log(JSON.stringify({
     platform, kind: candidate.kind ?? 'article', title: article.title, url, text,
-    assets: platform === 'instagram' && !videoUrl ? [] : assets,
+    assets: videoFile || imageFile || (platform === 'instagram' && !videoUrl) ? [] : assets,
+    pendingUpload: videoFile || imageFile || undefined,
   }, null, 2));
   process.exit(0);
 }
