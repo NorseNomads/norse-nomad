@@ -1,6 +1,9 @@
 name: Norse Nomad social drafts
 
 on:
+  pull_request:
+    types: [synchronize]
+    branches: [main]
   workflow_dispatch:
     inputs:
       platform:
@@ -30,7 +33,7 @@ on:
         type: boolean
         default: false
       test_image_generation:
-        description: Make one longship illustration and upload it for review
+        description: Make a longship illustration, still, and Reel for review
         type: boolean
         default: false
       preview:
@@ -47,6 +50,7 @@ concurrency:
 
 jobs:
   draft:
+    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'automation/pinterest-draft' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -72,7 +76,9 @@ jobs:
           TEST_IMAGE_GENERATION: ${{ inputs.test_image_generation }}
           PREVIEW: ${{ inputs.preview }}
         run: |
-          if [ "$TEST_IMAGE_GENERATION" = "true" ]; then
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            RENDER_TEST_SOURCE="https://res.cloudinary.com/caocn8zj/image/upload/v1795814050/norse-nomad-social/longship-test-f044361bd0dd5cb447fc3921.jpg" node scripts/create-pinterest-draft.mjs --generate-image-test
+          elif [ "$TEST_IMAGE_GENERATION" = "true" ]; then
             node scripts/create-pinterest-draft.mjs --generate-image-test
           elif [ "$VERIFY_CLOUDINARY" = "true" ]; then
             node scripts/create-pinterest-draft.mjs --verify-cloudinary
