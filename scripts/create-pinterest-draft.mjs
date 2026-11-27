@@ -6,10 +6,25 @@ const organizationId = '6b0141d6f118206aa70c32a0';
 const boardServiceId = '228346712295966980';
 const articles = [
   {
+    path: '/blog/' + freyjaCats.slug,
     article: freyjaCats,
     credit: 'Illustration by Ludwig Pietsch, reproduced in 1874.',
     fallbackQuestion: 'What would you name the two cats?',
     topicHashtags: ['#NorseMythology', '#Freyja'],
+  },
+  {
+    path: '/runes/how-runic-inscriptions-work',
+    article: {
+      title: 'How Runic Inscriptions Work',
+      summary: 'One weathered stroke can change how a rune is read. See how researchers work from a carving to a translation.',
+      cover: {
+        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/R%C3%B6kstenen%2C_%C3%96sterg%C3%B6tland_%28Montelius_1877_s358_fig415%29.jpg/960px-R%C3%B6kstenen%2C_%C3%96sterg%C3%B6tland_%28Montelius_1877_s358_fig415%29.jpg',
+        alt: 'A black-and-white woodcut of the Rök runestone covered in rows of carved runes.',
+      },
+    },
+    credit: 'Rök runestone woodcut from Oscar Montelius, 1877. Public domain via Wikimedia Commons.',
+    fallbackQuestion: 'If you could carve one message for someone to find centuries from now, what would it say?',
+    topicHashtags: ['#Runes', '#Runestones'],
   },
 ];
 
@@ -86,13 +101,13 @@ if (process.argv.includes('--check-existing')) {
   console.log('Confirmed the existing Freyja Pin in Buffer.');
   process.exit(0);
 }
-const candidate = articles.find(({ article }) => !used.has(site + '/blog/' + article.slug));
+const candidate = articles.find(({ path }) => !used.has(site + path));
 
 if (!candidate) {
   console.log('No approved article is missing a Buffer Pin.');
 } else {
-  const { article } = candidate;
-  const url = site + '/blog/' + article.slug;
+  const { article, path } = candidate;
+  const url = site + path;
   const imageUrl = new URL(article.cover.src, site).href;
   const text = await describePin(candidate);
   if (preview) {
