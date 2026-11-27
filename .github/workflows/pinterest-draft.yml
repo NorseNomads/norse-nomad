@@ -1,6 +1,9 @@
 name: Norse Nomad social drafts
 
 on:
+  pull_request:
+    types: [synchronize]
+    paths: ['.github/workflows/pinterest-draft.yml']
   workflow_dispatch:
     inputs:
       platform:
@@ -67,6 +70,7 @@ concurrency:
 
 jobs:
   draft:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -119,3 +123,21 @@ jobs:
           else
             node scripts/create-pinterest-draft.mjs
           fi
+
+  original-interview-reference:
+    if: github.event_name == 'pull_request' && github.event.pull_request.number == 48 && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate preview from the original artwork
+        env:
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+          CLOUDFLARE_ACCOUNT_ID: '2cbcec618dfda359608fb54de8d6d4d8'
+          CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }}
+          REFERENCE_IMAGE_URL: https://res.cloudinary.com/caocn8zj/image/upload/v1795817315/file_00000000f7bc81f580d5575812ae3145.png
+        run: node scripts/create-pinterest-draft.mjs --job-interview-preview
