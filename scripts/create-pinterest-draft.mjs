@@ -54,15 +54,27 @@ async function describePin(article, credit) {
     model: 'openai/gpt-oss-20b',
     reasoning_effort: 'low',
     messages: [
-      { role: 'system', content: 'Write one Pinterest description in plain language, at most 300 characters. Use only the supplied title and summary. Give a specific reason to read the article. No hashtags, URLs, Markdown or generic hype. Return only the description.' },
+      { role: 'system', content: 'Write a Pinterest caption in plain language using only the supplied title and summary. Return exactly three lines: a brief teaser that gives a specific reason to read the article, one open-ended question readers can answer without reading the article, and exactly three relevant hashtags separated by spaces. Use at most 300 characters total. No labels, URLs, Markdown or generic hype.' },
       { role: 'user', content: JSON.stringify({ title: article.title, summary: article.summary }) },
     ],
   });
   const copy = completion.choices?.[0]?.message?.content?.trim();
-  if (!copy || copy.length > 400 || /https?:\/\//i.test(copy)) {
-    throw new Error('Groq did not return a usable Pin description');
+  const lines = copy?.split(/\r?\n/).map(line => line.trim()).filter(Boolean) ?? [];
+  const [teaser, question, hashtags] = lines;
+  const hashtagPattern = /^(?:#[\p{L}\p{N}_]+ ){2}#[\p{L}\p{N}_]+$/u;
+  if (
+    lines.length !== 3 ||
+    copy.length > 300 ||
+    /https?:\/\//i.test(copy) ||
+    /[?#]/.test(teaser) ||
+    question.indexOf('?') !== question.length - 1 ||
+    question.length < 2 ||
+    !hashtagPattern.test(hashtags) ||
+    new Set(hashtags.toLowerCase().split(' ')).size !== 3
+  ) {
+    throw new Error('Groq did not return a teaser, one question, and three unique hashtags');
   }
-  return copy + '\n\n' + credit;
+  return [teaser, question, credit, hashtags].join('\n\n');
 }
 
 const preview = process.argv.includes('--preview');
