@@ -1,8 +1,11 @@
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 import { createHash } from 'node:crypto';
-import { readFile, realpath, stat } from 'node:fs/promises';
-import { basename, extname, sep } from 'node:path';
+import { mkdtemp, readFile, realpath, rm, stat, writeFile } from 'node:fs/promises';
+import { basename, extname, join, sep } from 'node:path';
 import { freyjaCats } from '../src/freyja-cats.js';
 
+const execFileAsync = promisify(execFile);
 const site = 'https://norsenomad.com';
 const channels = {
   pinterest: '6b01437bece6dfde5f40e028',
@@ -232,6 +235,51 @@ if (process.argv.includes('--verify-cloudinary')) {
   process.exit(0);
 }
 
+async function renderLongshipMedia(source) {
+  const response = await fetch(source, { signal: AbortSignal.timeout(30_000) });
+  if (!response.ok || !response.headers.get('content-type')?.startsWith('image/')) {
+    throw new Error('The test picture could not be downloaded.');
+  }
+  const directory = await mkdtemp(join(process.cwd(), '.norse-media-'));
+  try {
+    const input = join(directory, 'artwork');
+    const still = join(directory, 'longship-still.png');
+    const reel = join(directory, 'longship-reel.mp4');
+    await writeFile(input, new Uint8Array(await response.arrayBuffer()));
+    await writeFile(join(directory, 'setup.txt'), '“ONE THING FROM THE MARKET.”');
+    await writeFile(join(directory, 'punch.txt'), '“IT IS ONE THING.”');
+
+    const ffmpeg = (args) => execFileAsync('ffmpeg', ['-nostdin', '-v', 'error', ...args], { cwd: directory });
+    const card = (name, fontSize, top, timing = '') => (
+      'drawtext=font=DejaVu Sans Bold:textfile=' + name + '.txt:fontsize=' + fontSize +
+      ':fontcolor=white:x=(w-tw)/2:y=' + top + ':box=1:boxcolor=0x0b1323@0.85:boxborderw=20' + timing
+    );
+    await ffmpeg(['-i', input, '-vf',
+      'scale=1080:1620:force_original_aspect_ratio=increase,crop=1080:1620,setsar=1,' +
+      card('setup', 47, 98) + ',' + card('punch', 58, 1418),
+      '-frames:v', '1', '-update', '1', still]);
+    const reelFilter =
+      'scale=1080:1620:force_original_aspect_ratio=increase,crop=1080:1620,' +
+      'pad=1080:1920:0:150:0x0b1323,setsar=1,' +
+      "drawbox=x=0:y=0:w=iw:h=ih:color=0x0b1323:t=fill:enable='lt(t,2.2)'," +
+      card('setup', 47, 293) + ',' + card('punch', 58, 1470, ":enable='gte(t,2.6)'");
+    await ffmpeg(['-loop', '1', '-framerate', '30', '-i', input, '-vf', reelFilter,
+      '-t', '8', '-an', '-c:v', 'libx264', '-preset', 'fast', '-crf', '21',
+      '-pix_fmt', 'yuv420p', '-movflags', '+faststart', reel]);
+
+    for (const [file, resource] of [[still, 'image'], [reel, 'video']]) {
+      const url = await uploadFinishedFile(file, resource);
+      const delivery = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(20_000) });
+      if (!delivery.ok || !delivery.headers.get('content-type')?.startsWith(resource + '/')) {
+        throw new Error('The finished ' + resource + ' could not be fetched from Cloudinary.');
+      }
+      console.log('Finished ' + resource + ' for review: ' + url);
+    }
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+}
+
 async function generateTestImage() {
   const account = process.env.CLOUDFLARE_ACCOUNT_ID?.trim();
   const token = process.env.CLOUDFLARE_AI_TOKEN?.trim();
@@ -278,10 +326,12 @@ async function generateTestImage() {
     throw new Error('The generated picture could not be fetched from Cloudinary.');
   }
   console.log('Generated picture for review: ' + url);
+  return url;
 }
 
 if (process.argv.includes('--generate-image-test')) {
-  await generateTestImage();
+  const source = process.env.RENDER_TEST_SOURCE || await generateTestImage();
+  await renderLongshipMedia(source);
   process.exit(0);
 }
 
