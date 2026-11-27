@@ -232,6 +232,59 @@ if (process.argv.includes('--verify-cloudinary')) {
   process.exit(0);
 }
 
+async function generateTestImage() {
+  const account = process.env.CLOUDFLARE_ACCOUNT_ID?.trim();
+  const token = process.env.CLOUDFLARE_AI_TOKEN?.trim();
+  if (!/^[a-f0-9]{32}$/i.test(account ?? '') || !token) {
+    throw new Error('Set CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_AI_TOKEN before running the image test.');
+  }
+  const prompt = [
+  "Create a portrait 2:3 cinematic editorial illustration for an original deadpan Viking comedy. The joke must read in one glance without text: an adult villager was allowed to buy one thing at the market and has hauled home a full-size longship.",
+  "Place the tiny timber house and its doorway on the left. At the doorway an adult woman folds her arms, looking straight at the shopper with a dry, unimpressed stare. The sheepish shopper holds an almost empty coin purse and gestures toward his purchase. Show both faces clearly and make their eye lines meet.",
+  "The enormous clinker-built timber longship occupies the middle and right of the scene, beached on wooden rollers across the dry village lane, towering over the house. A carved animal prow, one striped wool sail and a continuous row of round shields make its size and identity obvious. Show land beneath the ship so it cannot read as a normal harbor scene. Keep the ship, both faces, and coin purse within the central 75 percent of the frame for vertical cropping.",
+  "Use a low, wide three-quarter view from the lane so the ship feels plainly too big. Render realistic wood grain, woven wool, weathered leather and damp ground. Give faces enough warm doorway light to read at phone size. Use midnight blue and silver daylight with a small amber contrast. Keep the mood dry and playful.",
+  "Leave uncluttered dark areas near the top and bottom for captions to be added later. Keep important objects out of those areas. No letters, text, captions, logos, watermarks, borders, horned helmets, fantasy armor, crowds blocking the faces, exaggeration that makes the faces grotesque, or modern objects."
+].join('\n\n');
+  const form = new FormData();
+  form.set('prompt', prompt);
+  form.set('width', '768');
+  form.set('height', '1152');
+  const response = await fetch(
+    'https://api.cloudflare.com/client/v4/accounts/' + account + '/ai/run/@cf/black-forest-labs/flux-2-klein-9b',
+    { method: 'POST', headers: { Authorization: 'Bearer ' + token }, body: form,
+      signal: AbortSignal.timeout(90_000) },
+  );
+  if (!response.ok) throw new Error('Cloudflare image generation returned HTTP ' + response.status);
+  let bytes;
+  if (response.headers.get('content-type')?.startsWith('image/')) {
+    bytes = Buffer.from(await response.arrayBuffer());
+  } else {
+    const data = await response.json();
+    if (!data.result?.image) throw new Error('Cloudflare did not return an image.');
+    bytes = Buffer.from(data.result.image, 'base64');
+  }
+  const isJpeg = bytes.length > 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+  const isPng = bytes.subarray(0, 8).toString('hex') === '89504e470d0a1a0a';
+  if (!isJpeg && !isPng) throw new Error('Cloudflare did not return a JPEG or PNG picture.');
+  const extension = isPng ? 'png' : 'jpg';
+  const type = isPng ? 'image/png' : 'image/jpeg';
+  const digest = createHash('sha256').update(bytes).digest('hex').slice(0, 24);
+  const url = await uploadMedia(
+    { name: 'longship-test.' + extension, blob: new Blob([bytes], { type }) },
+    'image', 'norse-nomad-social/longship-test-' + digest,
+  );
+  const delivery = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(20_000) });
+  if (!delivery.ok || !delivery.headers.get('content-type')?.startsWith('image/')) {
+    throw new Error('The generated picture could not be fetched from Cloudinary.');
+  }
+  console.log('Generated picture for review: ' + url);
+}
+
+if (process.argv.includes('--generate-image-test')) {
+  await generateTestImage();
+  process.exit(0);
+}
+
 const platform = process.env.PLATFORM || 'pinterest';
 const category = process.env.CONTENT_TYPE || 'any';
 const publicVideo = process.env.PUBLIC_VIDEO_URL?.trim();
