@@ -1,6 +1,9 @@
 name: Norse Nomad social drafts
 
 on:
+  pull_request:
+    types: [synchronize]
+    branches: [main]
   workflow_dispatch:
     inputs:
       platform:
@@ -37,6 +40,11 @@ on:
         description: Also make three clearly labeled test drafts when testing image generation
         type: boolean
         default: false
+      image_model:
+        description: Picture model for the bouquet preview
+        type: choice
+        options: [flux-2-klein-9b, flux-2-dev]
+        default: flux-2-klein-9b
       bouquet_preview:
         description: Make the Viking bouquet still and Reel for review
         type: boolean
@@ -55,6 +63,7 @@ concurrency:
 
 jobs:
   draft:
+    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'automation/pinterest-draft' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -84,10 +93,13 @@ jobs:
           CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }}
           TEST_IMAGE_GENERATION: ${{ inputs.test_image_generation }}
           TEST_BUFFER_DRAFTS: ${{ inputs.test_buffer_drafts }}
+          IMAGE_MODEL: ${{ inputs.image_model }}
           BOUQUET_PREVIEW: ${{ inputs.bouquet_preview }}
           PREVIEW: ${{ inputs.preview }}
         run: |
-          if [ "$BOUQUET_PREVIEW" = "true" ]; then
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            node scripts/create-pinterest-draft.mjs --compare-bouquet-art
+          elif [ "$BOUQUET_PREVIEW" = "true" ]; then
             node scripts/create-pinterest-draft.mjs --bouquet-preview
           elif [ "$TEST_IMAGE_GENERATION" = "true" ]; then
             if [ "$TEST_BUFFER_DRAFTS" = "true" ]; then
