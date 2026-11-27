@@ -8,6 +8,7 @@ const articles = [
   {
     article: freyjaCats,
     credit: 'Illustration by Ludwig Pietsch, reproduced in 1874.',
+    fallbackQuestion: 'What would you name the two cats?',
     topicHashtags: ['#NorseMythology', '#Freyja'],
   },
 ];
@@ -53,32 +54,23 @@ async function sharedUrls() {
   return urls;
 }
 
-async function describePin({ article, credit, topicHashtags }) {
+async function describePin({ article, credit, fallbackQuestion, topicHashtags }) {
   const completion = await api('https://api.groq.com/openai/v1/chat/completions', process.env.GROQ_API_KEY, {
     model: 'openai/gpt-oss-20b',
     reasoning_effort: 'low',
     messages: [
       {
         role: 'system',
-        content: 'Open with one concrete detail that gives readers a reason to stop. Use plain language and only facts in the supplied title and summary. Ask one specific, open-ended question that people can answer without clicking or knowing the story. Add a single next step only when it fits. Avoid hype, speculation presented as fact, generic engagement bait, and rhetorical questions. Return exactly two lines: the caption body and the question. Use at most 300 characters total. Omit labels, URLs, Markdown, hashtags, and credits.',
+        content: 'Write one specific, open-ended Pinterest question someone can answer without reading the article. Use only the supplied summary and sample question as context. Invite a personal answer or imaginative choice. Keep it under 100 characters. Do not introduce names, facts, dates, claims or assumptions that are missing from the sample or summary. Return only the question on a single line, with no labels, links, hashtags or Markdown.',
       },
-      { role: 'user', content: JSON.stringify({ title: article.title, summary: article.summary }) },
+      { role: 'user', content: JSON.stringify({ summary: article.summary, sampleQuestion: fallbackQuestion }) },
     ],
   });
   const copy = completion.choices?.[0]?.message?.content?.trim();
-  const lines = copy?.split(/\r?\n/).map(line => line.trim()).filter(Boolean) ?? [];
-  const [body, question] = lines;
-  if (
-    lines.length !== 2 ||
-    copy.length > 300 ||
-    /https?:\/\/|#|\*\*/i.test(copy) ||
-    body.includes('?') ||
-    question.indexOf('?') !== question.length - 1 ||
-    question.length < 2
-  ) {
-    throw new Error('Groq did not return a caption body and one question');
-  }
-  return [body, question, credit, ['#VIKING', ...topicHashtags].join(' ')].join('\n\n');
+  const question = copy && /^[^?\r\n#*]{1,99}\?$/.test(copy) && !/https?:/i.test(copy)
+    ? copy
+    : fallbackQuestion;
+  return [article.summary, question, credit, ['#VIKING', ...topicHashtags].join(' ')].join('\n\n');
 }
 
 const preview = process.argv.includes('--preview');
