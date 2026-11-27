@@ -1,8 +1,24 @@
-name: Pinterest draft
+name: Norse Nomad social drafts
 
 on:
+  pull_request:
+    types: [synchronize]
+    branches: [main]
   workflow_dispatch:
     inputs:
+      platform:
+        description: Buffer channel to prepare
+        type: choice
+        options: [pinterest, x, instagram]
+        default: pinterest
+      content_type:
+        description: Type of content to prepare
+        type: choice
+        options: [any, article, joke, reel, skeldvik, product]
+        default: any
+      public_video_url:
+        description: Direct HTTPS MP4 for Instagram Reels or a video draft on another channel
+        type: string
       preview:
         description: Generate copy and show it in the run log without creating a Buffer draft
         type: boolean
@@ -17,6 +33,7 @@ concurrency:
 
 jobs:
   draft:
+    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'automation/pinterest-draft' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -24,13 +41,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Generate Pinterest copy
+      - name: Prepare Buffer draft
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          PLATFORM: ${{ inputs.platform }}
+          CONTENT_TYPE: ${{ inputs.content_type }}
+          PUBLIC_VIDEO_URL: ${{ inputs.public_video_url }}
           PREVIEW: ${{ inputs.preview }}
         run: |
-          if [ "$PREVIEW" = "true" ]; then
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            PLATFORM=x CONTENT_TYPE=skeldvik node scripts/create-pinterest-draft.mjs
+          elif [ "$PREVIEW" = "true" ]; then
             node scripts/create-pinterest-draft.mjs --preview
           else
             node scripts/create-pinterest-draft.mjs
