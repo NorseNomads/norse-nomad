@@ -331,7 +331,7 @@ const longshipPrompt = [
   "Leave uncluttered dark areas near the top and bottom for captions to be added later. Keep important objects out of those areas. No letters, text, captions, logos, watermarks, borders, horned helmets, fantasy armor, crowds blocking the faces, exaggeration that makes the faces grotesque, or modern objects."
 ].join('\n\n');
 
-async function generateJokeImage(prompt, name, model = 'flux-2-klein-9b') {
+async function generateJokeImage(prompt, name, model = 'flux-2-klein-9b', reference) {
   if (!['flux-2-klein-9b', 'flux-2-dev'].includes(model)) throw new Error('Unknown image model.');
   const account = process.env.CLOUDFLARE_ACCOUNT_ID?.trim();
   const token = process.env.CLOUDFLARE_AI_TOKEN?.trim();
@@ -340,6 +340,7 @@ async function generateJokeImage(prompt, name, model = 'flux-2-klein-9b') {
   }
   const form = new FormData();
   form.set('prompt', prompt);
+  if (reference) form.set('input_image_0', reference, 'reference.png');
   form.set('width', '768');
   form.set('height', '1152');
   form.set('seed', '21847');
@@ -387,14 +388,33 @@ if (process.argv.includes('--generate-image-test')) {
 }
 
 const jobInterviewReactionPrompt = [
-  "Portrait 2:3 panel from a hand-painted historical graphic novel. Painterly digital illustration in layered gouache and oil brushwork, with defined shapes, softened contours, visible strokes in the wood and fabric, and deliberately painted light and shadow on the faces. Give the panel warm ochre highlights, deep brown shadows, olive green wool and embroidered midnight indigo. The setting is a richly detailed Viking longhall. The mood is dry workplace comedy. No photo finish, flat cartoon colors, heavy black outlines, or fantasy cosplay.",
-  "Two adults across a worn oak interview table, seen over the woman's shoulder. The interviewer is at the left foreground in soft three-quarter back view, with a silver-blond braid and an indigo wool dress with narrow pale geometric embroidery at the cuffs. A quill and parchment sit beside her. The candidate is midground center-right. He has short brown hair and a thick copper beard. Dress him in a textured dark olive twill cloak with a substantial dark brown sheepskin collar, a bronze disc brooch, and a darker wool tunic visible beneath. The costume has clear layers, thick woven fibers, and weight. The fabrics should look worn and well made.",
-  "A vertical strip of amber daylight marks the open doorway on the far right. His torso stays at the table but he turns his nose a little toward that doorway and glances sharply right. Both pupils sit close to the right edge of their eyes, toward the bright exit. The more composed interviewer is watching him from the opposite side. His raised brows and slightly open mouth should read as embarrassed hesitation. Keep expressions subtle and believable. Natural warm light grazes the embroidery, fur and beard. No text, bubbles, lettering, logos or borders."
+  "Edit image 0, the supplied panel from a historical graphic novel. Preserve the exact characters, costume layers and materials, painterly rendering, composition, set, lighting, and color palette. Keep the same man, including his face, beard, hair, brooch, and all the visible layers of his Viking clothing. Keep the interviewer and the rest of the frame as they are.",
+  "Change one thing: the candidate glances toward the right edge of the panel as though checking the exit. His body stays seated and in the same pose. Turn his eyes and nose a little toward the right side of the picture while preserving his expression and facial structure. No new text, graphic elements, clothing, or props."
 ].join('\n\n');
+
+async function loadInterviewReference(value) {
+  const prefix = '/caocn8zj/image/upload/';
+  if (!value) throw new Error('Paste the original picture’s Cloudinary URL into Reference image URL.');
+  const url = new URL(value);
+  if (url.origin !== 'https://res.cloudinary.com' || url.username || url.password ||
+      !url.pathname.startsWith(prefix) || !/\.(?:jpe?g|png|webp)$/i.test(url.pathname)) {
+    throw new Error('Use the direct PNG, JPEG, or WebP link from the Norse Nomad Cloudinary account.');
+  }
+  url.pathname = prefix + 'c_limit,w_480,h_480,f_png/' +
+    url.pathname.slice(prefix.length).replace(/\.[^.\/]+$/, '.png');
+  url.search = '';
+  url.hash = '';
+  const response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(20_000) });
+  if (!response.ok || response.headers.get('content-type')?.split(';')[0] !== 'image/png') {
+    throw new Error('Cloudinary could not load the reference picture. Check the original delivery link.');
+  }
+  return response.blob();
+}
 
 if (process.argv.includes('--job-interview-preview')) {
   const model = process.env.IMAGE_MODEL || 'flux-2-klein-9b';
-  await generateJokeImage(jobInterviewReactionPrompt, 'job-interview-reaction-' + model, model);
+  const reference = await loadInterviewReference(process.env.REFERENCE_IMAGE_URL?.trim());
+  await generateJokeImage(jobInterviewReactionPrompt, 'job-interview-reference-' + model, model, reference);
   process.exit(0);
 }
 
