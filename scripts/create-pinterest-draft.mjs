@@ -275,7 +275,7 @@ async function testBufferDrafts(media) {
   }
 }
 
-async function renderLongshipMedia(source) {
+async function renderJokeMedia(source, setup = '“ONE THING FROM THE MARKET.”', punch = '“IT IS ONE THING.”') {
   const response = await fetch(source, { signal: AbortSignal.timeout(30_000) });
   if (!response.ok || !response.headers.get('content-type')?.startsWith('image/')) {
     throw new Error('The test picture could not be downloaded.');
@@ -283,11 +283,11 @@ async function renderLongshipMedia(source) {
   const directory = await mkdtemp(join(process.cwd(), '.norse-media-'));
   try {
     const input = join(directory, 'artwork');
-    const still = join(directory, 'longship-still.png');
-    const reel = join(directory, 'longship-reel.mp4');
+    const still = join(directory, 'joke-still.png');
+    const reel = join(directory, 'joke-reel.mp4');
     await writeFile(input, new Uint8Array(await response.arrayBuffer()));
-    await writeFile(join(directory, 'setup.txt'), '“ONE THING FROM THE MARKET.”');
-    await writeFile(join(directory, 'punch.txt'), '“IT IS ONE THING.”');
+    await writeFile(join(directory, 'setup.txt'), setup);
+    await writeFile(join(directory, 'punch.txt'), punch);
 
     const ffmpeg = (args) => execFileAsync('ffmpeg', ['-nostdin', '-v', 'error', ...args], { cwd: directory });
     const card = (name, fontSize, top, timing = '') => (
@@ -323,19 +323,20 @@ async function renderLongshipMedia(source) {
   }
 }
 
-async function generateTestImage() {
-  const account = process.env.CLOUDFLARE_ACCOUNT_ID?.trim();
-  const token = process.env.CLOUDFLARE_AI_TOKEN?.trim();
-  if (!/^[a-f0-9]{32}$/i.test(account ?? '') || !token) {
-    throw new Error('Set CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_AI_TOKEN before running the image test.');
-  }
-  const prompt = [
+const longshipPrompt = [
   "Create a portrait 2:3 cinematic editorial illustration for an original deadpan Viking comedy. The joke must read in one glance without text: an adult villager was allowed to buy one thing at the market and has hauled home a full-size longship.",
   "Place the tiny timber house and its doorway on the left. At the doorway an adult woman folds her arms, looking straight at the shopper with a dry, unimpressed stare. The sheepish shopper holds an almost empty coin purse and gestures toward his purchase. Show both faces clearly and make their eye lines meet.",
   "The enormous clinker-built timber longship occupies the middle and right of the scene, beached on wooden rollers across the dry village lane, towering over the house. A carved animal prow, one striped wool sail and a continuous row of round shields make its size and identity obvious. Show land beneath the ship so it cannot read as a normal harbor scene. Keep the ship, both faces, and coin purse within the central 75 percent of the frame for vertical cropping.",
   "Use a low, wide three-quarter view from the lane so the ship feels plainly too big. Render realistic wood grain, woven wool, weathered leather and damp ground. Give faces enough warm doorway light to read at phone size. Use midnight blue and silver daylight with a small amber contrast. Keep the mood dry and playful.",
   "Leave uncluttered dark areas near the top and bottom for captions to be added later. Keep important objects out of those areas. No letters, text, captions, logos, watermarks, borders, horned helmets, fantasy armor, crowds blocking the faces, exaggeration that makes the faces grotesque, or modern objects."
 ].join('\n\n');
+
+async function generateJokeImage(prompt, name) {
+  const account = process.env.CLOUDFLARE_ACCOUNT_ID?.trim();
+  const token = process.env.CLOUDFLARE_AI_TOKEN?.trim();
+  if (!/^[a-f0-9]{32}$/i.test(account ?? '') || !token) {
+    throw new Error('Set CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_AI_TOKEN before generating an image.');
+  }
   const form = new FormData();
   form.set('prompt', prompt);
   form.set('width', '768');
@@ -361,8 +362,8 @@ async function generateTestImage() {
   const type = isPng ? 'image/png' : 'image/jpeg';
   const digest = createHash('sha256').update(bytes).digest('hex').slice(0, 24);
   const url = await uploadMedia(
-    { name: 'longship-test.' + extension, blob: new Blob([bytes], { type }) },
-    'image', 'norse-nomad-social/longship-test-' + digest,
+    { name: name + '.' + extension, blob: new Blob([bytes], { type }) },
+    'image', 'norse-nomad-social/' + name + '-' + digest,
   );
   const delivery = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(20_000) });
   if (!delivery.ok || !delivery.headers.get('content-type')?.startsWith('image/')) {
@@ -376,9 +377,15 @@ if (process.argv.includes('--generate-image-test')) {
   if (process.argv.includes('--test-buffer-drafts') && !process.env.BUFFER_API_KEY) {
     throw new Error('Add BUFFER_API_KEY to run the Buffer draft test.');
   }
-  const source = process.env.RENDER_TEST_SOURCE || await generateTestImage();
-  const media = await renderLongshipMedia(source);
+  const source = process.env.RENDER_TEST_SOURCE || await generateJokeImage(longshipPrompt, 'longship-test');
+  const media = await renderJokeMedia(source);
   if (process.argv.includes('--test-buffer-drafts')) await testBufferDrafts(media);
+  process.exit(0);
+}
+
+if (process.argv.includes('--bouquet-preview')) {
+  const source = await generateJokeImage("Portrait 2:3 cinematic realistic editorial illustration for a deadpan Viking comedy called The Bouquet. Single hero subject: one sheepish adult Norse man in a weathered dark-blue wool tunic at the threshold of a timber longhouse, carrying an enormous uprooted flowering shrub in both arms like a bouquet.\n\nThe giant shrub takes up almost half the middle of the image. It has recognizable pale pink blooms and green leaves at the top and a large exposed knotted root ball with loose clumps of soil and long roots hanging below it. Show a trail of spilled dirt across the clean floor. Absolutely no flowerpot or vase. The exposed roots are the visual punchline.\n\nFrame the man waist-up to knee in the doorway, head centered above or just to the side of the shrub. His eyes look straight toward the viewer, who is the person waiting inside. One raised eyebrow and an embarrassed smile, as if he knows this is too much. Keep face, flowers, and roots distinct and fully legible at phone size. One person only, with nobody behind him.\n\nPeriod-inspired timber, iron hinges, warm amber light from inside the house, cold midnight-blue dusk outside, silver-blue textiles, rich wood and plant textures. Leave dark quiet space across the top 12 percent and bottom 14 percent for two lines of type added later. Put all essential details inside the central 80 percent of the frame. No letters, logos, watermark, modern props, horns or weapons.", 'viking-bouquet');
+  await renderJokeMedia(source, '“I SAID BRING FLOWERS.”', '“I PANICKED.”');
   process.exit(0);
 }
 
