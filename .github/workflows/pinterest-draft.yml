@@ -1,0 +1,37 @@
+name: Pinterest draft
+
+on:
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: Generate copy and show it in the run log without creating a Buffer draft
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: norse-nomad-pinterest-draft
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate Pinterest copy
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          PREVIEW: ${{ inputs.preview }}
+        run: |
+          if [ "$PREVIEW" = "true" ]; then
+            node scripts/create-pinterest-draft.mjs --preview
+          else
+            node scripts/create-pinterest-draft.mjs
+          fi
