@@ -1,9 +1,6 @@
 name: Norse Nomad social drafts
 
 on:
-  pull_request:
-    types: [synchronize]
-    branches: [main]
   workflow_dispatch:
     inputs:
       platform:
@@ -50,7 +47,6 @@ concurrency:
 
 jobs:
   draft:
-    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'automation/pinterest-draft' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -76,7 +72,7 @@ jobs:
           TEST_IMAGE_GENERATION: ${{ inputs.test_image_generation }}
           PREVIEW: ${{ inputs.preview }}
         run: |
-          if [ "$GITHUB_EVENT_NAME" = "pull_request" ] || [ "$TEST_IMAGE_GENERATION" = "true" ]; then
+          if [ "$TEST_IMAGE_GENERATION" = "true" ]; then
             node scripts/create-pinterest-draft.mjs --generate-image-test
           elif [ "$VERIFY_CLOUDINARY" = "true" ]; then
             node scripts/create-pinterest-draft.mjs --verify-cloudinary
