@@ -386,6 +386,18 @@ if (process.argv.includes('--generate-image-test')) {
   process.exit(0);
 }
 
+const jobInterviewReactionPrompt = [
+  "Vertical 2:3 live-action still from a dry comedy sketch. In a Viking-age timber hall set up for a job interview, the adult candidate has just heard an awkward question. His body stays turned toward the interviewer, but his eyes dart sideways toward the exit at the right edge. Raised inner eyebrows, lips just parted, shoulders slightly tensed. Capture the half-second before he answers, with an understated, involuntary reaction.",
+  "Over-the-shoulder medium close-up from behind the interviewer at table height. She occupies the soft-focus left foreground, seen from the back in partial profile, with a silver-blonde braid and dark blue wool. Her hand pauses near her chin. The candidate is in crisp focus at center-right, chest-up, a broad-faced man with short brown hair, a full ginger beard, a dark olive wool cloak and a round bronze clasp. His eyeline is clearly screen-right, away from her. A narrow vertical strip of daylight in the far-right timber doorway establishes where he is looking. Only two people. A worn oak tabletop anchors the lower edge.",
+  "Warm natural window light from frame left. Brown weathered timber, muted olive and indigo wool, believable skin pores and individual beard hairs. Modest shallow depth of field and subtle grain. Keep the faces and the exit readable at phone size. Candid, grounded live-action photography. No captions, letters, graphics, logos, costumes with horned helmets, fantasy armor, cartoon styling, or excessive expressions."
+].join('\n\n');
+
+if (process.argv.includes('--job-interview-preview')) {
+  const model = process.env.IMAGE_MODEL || 'flux-2-klein-9b';
+  await generateJokeImage(jobInterviewReactionPrompt, 'job-interview-reaction-' + model, model);
+  process.exit(0);
+}
+
 const bouquetPrompt = "Photorealistic frame from a live-action historical comedy, portrait 2:3. One adult Norse villager stands in an open timber doorway at blue hour, holding a large flowering shrub he has just pulled out of the ground. Pink flowers at chest height, leafy branches in both arms, and one big dark root ball hanging below his hands with exposed roots and loose dirt. The root ball and dirt are the visual punchline. Soil has fallen on the clean boards just inside the door.\n\nCamera is inside the house, at the eye level of the person he is looking at. A medium full shot from head to shins makes his face, hands, flowers, and roots clear on a phone. His shoulders are slightly hunched from the weight. He holds a tiny, awkward smile with one brow raised, as if waiting for a reaction. The doorway frames him; his face is above the blossoms and his fingers grip the stems naturally.\n\nRestrained naturalism: individual strands of hair and beard, imperfect skin, rough dark-blue woven wool, weathered oak boards, wilting leaves, and damp earth. Soft amber doorway light reveals his expression and the roots; muted blue dusk outside. Low saturation, believable shadows, subtle film grain. Keep the top and lower edge clear for later captions. No text, logos, borders, cartoon outlines, painted finish, glossy CGI, helmets, weapons, flowerpot, or extra people.";
 
 if (process.argv.includes('--compare-bouquet-art')) {
