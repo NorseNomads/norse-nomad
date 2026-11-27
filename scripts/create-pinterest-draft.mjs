@@ -235,6 +235,46 @@ if (process.argv.includes('--verify-cloudinary')) {
   process.exit(0);
 }
 
+async function createSocialDraft({ platform, channelId, title, url, text, assets }) {
+  const metadata = {
+    pinterest: { pinterest: { title, url, boardServiceId } },
+    instagram: { instagram: { type: 'reel', shouldShareToFeed: true } },
+  }[platform];
+  const { createPost } = await buffer(
+    'mutation SocialDraft($input: CreatePostInput!) {' +
+    ' createPost(input: $input) { ... on PostActionSuccess { post { id status } } ... on MutationError { message } } }',
+    { input: {
+      channelId, text, aiAssisted: true, needsApproval: false, mode: 'addToQueue',
+      schedulingType: 'automatic', saveToDraft: true, assets, metadata,
+    } },
+  );
+  if (createPost.post?.status !== 'draft') {
+    throw new Error(createPost.message ?? 'Buffer did not confirm draft status');
+  }
+  return createPost.post.id;
+}
+
+async function testBufferDrafts(media) {
+  const opening = 'TEST ONLY: Longship media check. Do not publish.';
+  const text = opening + '\n\nWhat would you say if someone brought a longship home from the market?\n\n#VIKING #VikingHumor';
+  const title = 'TEST ONLY: Longship media check';
+  const url = site;
+  const altText = 'Illustrated longship on wooden rollers beside a village house. The joke reads “One thing from the market” and “It is one thing.”';
+  for (const platform of ['x', 'pinterest', 'instagram']) {
+    const channelId = channels[platform];
+    const history = await postHistory(channelId);
+    if (history.openings.has(opening)) {
+      console.log('Existing TEST ONLY draft for ' + platform + ' was skipped.');
+      continue;
+    }
+    const assets = platform === 'instagram'
+      ? [{ video: { url: media.video } }]
+      : [{ image: { url: media.image, metadata: { altText } } }];
+    const id = await createSocialDraft({ platform, channelId, title, url, text, assets });
+    console.log('Created TEST ONLY ' + platform + ' draft: ' + id);
+  }
+}
+
 async function renderLongshipMedia(source) {
   const response = await fetch(source, { signal: AbortSignal.timeout(30_000) });
   if (!response.ok || !response.headers.get('content-type')?.startsWith('image/')) {
@@ -267,14 +307,17 @@ async function renderLongshipMedia(source) {
       '-t', '8', '-an', '-c:v', 'libx264', '-preset', 'fast', '-crf', '21',
       '-pix_fmt', 'yuv420p', '-movflags', '+faststart', reel]);
 
+    const media = {};
     for (const [file, resource] of [[still, 'image'], [reel, 'video']]) {
       const url = await uploadFinishedFile(file, resource);
       const delivery = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(20_000) });
       if (!delivery.ok || !delivery.headers.get('content-type')?.startsWith(resource + '/')) {
         throw new Error('The finished ' + resource + ' could not be fetched from Cloudinary.');
       }
+      media[resource] = url;
       console.log('Finished ' + resource + ' for review: ' + url);
     }
+    return media;
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
@@ -330,8 +373,12 @@ async function generateTestImage() {
 }
 
 if (process.argv.includes('--generate-image-test')) {
+  if (process.argv.includes('--test-buffer-drafts') && !process.env.BUFFER_API_KEY) {
+    throw new Error('Add BUFFER_API_KEY to run the Buffer draft test.');
+  }
   const source = process.env.RENDER_TEST_SOURCE || await generateTestImage();
-  await renderLongshipMedia(source);
+  const media = await renderLongshipMedia(source);
+  if (process.argv.includes('--test-buffer-drafts')) await testBufferDrafts(media);
   process.exit(0);
 }
 
@@ -398,19 +445,5 @@ if (preview) {
   process.exit(0);
 }
 
-const metadata = {
-  pinterest: { pinterest: { title: article.title, url, boardServiceId } },
-  instagram: { instagram: { type: 'reel', shouldShareToFeed: true } },
-}[platform];
-const { createPost } = await buffer(
-  'mutation SocialDraft($input: CreatePostInput!) {' +
-  ' createPost(input: $input) { ... on PostActionSuccess { post { id status } } ... on MutationError { message } } }',
-  { input: {
-    channelId, text, aiAssisted: true, needsApproval: false, mode: 'addToQueue',
-    schedulingType: 'automatic', saveToDraft: true, assets, metadata,
-  } },
-);
-if (createPost.post?.status !== 'draft') {
-  throw new Error(createPost.message ?? 'Buffer did not confirm draft status');
-}
-console.log('Created ' + platform + ' Buffer draft ' + createPost.post.id + ' for ' + url);
+const draftId = await createSocialDraft({ platform, channelId, title: article.title, url, text, assets });
+console.log('Created ' + platform + ' Buffer draft ' + draftId + ' for ' + url);
