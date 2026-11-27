@@ -1,6 +1,9 @@
 name: Norse Nomad social drafts
 
 on:
+  pull_request:
+    types: [synchronize]
+    branches: [main]
   workflow_dispatch:
     inputs:
       platform:
@@ -16,6 +19,19 @@ on:
       public_video_url:
         description: Direct HTTPS MP4 for Instagram Reels or a video draft on another channel
         type: string
+      image_file:
+        description: Optional finished image path inside the workspace for X or Pinterest
+        type: string
+      image_alt:
+        description: Alt text for a finished image upload
+        type: string
+      video_file:
+        description: Optional finished MP4 path inside the workspace
+        type: string
+      verify_cloudinary:
+        description: Test Cloudinary credentials using existing sample media without editing Buffer
+        type: boolean
+        default: false
       preview:
         description: Generate copy and show it in the run log without creating a Buffer draft
         type: boolean
@@ -30,6 +46,7 @@ concurrency:
 
 jobs:
   draft:
+    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'automation/pinterest-draft' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -44,9 +61,17 @@ jobs:
           PLATFORM: ${{ inputs.platform }}
           CONTENT_TYPE: ${{ inputs.content_type }}
           PUBLIC_VIDEO_URL: ${{ inputs.public_video_url }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+          IMAGE_FILE: ${{ inputs.image_file }}
+          IMAGE_ALT: ${{ inputs.image_alt }}
+          VIDEO_FILE: ${{ inputs.video_file }}
+          VERIFY_CLOUDINARY: ${{ inputs.verify_cloudinary }}
           PREVIEW: ${{ inputs.preview }}
         run: |
-          if [ "$PREVIEW" = "true" ]; then
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ] || [ "$VERIFY_CLOUDINARY" = "true" ]; then
+            node scripts/create-pinterest-draft.mjs --verify-cloudinary
+          elif [ "$PREVIEW" = "true" ]; then
             node scripts/create-pinterest-draft.mjs --preview
           else
             node scripts/create-pinterest-draft.mjs
