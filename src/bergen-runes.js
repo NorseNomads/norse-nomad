@@ -1,6 +1,6 @@
 export const bergenRunes = {
   "slug": "botolf-bergen-runes",
-  "title": "Botolf Owns It: Everyday Runes from Medieval Bergen",
+  "title": "Who Was Botolf? A Name in the Runes",
   "summary": "In medieval Bergen, people carved runes into wood to mark their belongings, ask for a kiss, and tell someone to go home.",
   "cover": {
     "src": "https://upload.wikimedia.org/wikipedia/commons/7/76/Kat_nr_012_M%C3%A4rklapp_av_tr%C3%A4%2C_fr%C3%A5n_Norge_-_KMB_-_16000300015470.jpg",
@@ -13,7 +13,8 @@ export const bergenRunes = {
     [
       null,
       [
-        "If you’ve ever written your name on something so it wouldn’t walk off, you’ve got something in common with Botolf. A wooden tag found in Bryggen, Bergen, bears a runic inscription that translates to “Botolf owns it.”"
+        "If you’ve ever written your name on something so it wouldn’t walk off, you’ve got something in common with Botolf. A wooden tag found in Bryggen, Bergen, bears a runic inscription that translates to “Botolf owns it.”",
+        "So who was Botolf? The tag gives us his name and says he owned something. It doesn’t tell us what he did for a living or what the tag was attached to."
       ]
     ],
     [
@@ -40,7 +41,11 @@ export const bergenRunes = {
       "https://www.runesdb.de/en/find/3128"
     ],
     [
-      "Gyða’s message (N B149), RuneS",
+      "Archive image links for the kiss inscription (N B17)",
+      "https://www.runinskrifter.net/signum/N/B17"
+    ],
+    [
+      "Gyða’s message and artifact photo (N B149), RuneS",
       "https://www.runesdb.de/en/find/3218"
     ]
   ]
