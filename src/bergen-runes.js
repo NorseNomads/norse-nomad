@@ -21,7 +21,8 @@ export const bergenRunes = {
       "A kiss and a message from Gyða",
       [
         "One stick, catalogued as N B17, has the runic alphabet carved on one face. On another, it says, “My beloved, kiss me.” That’s the translation in the RuneS database.",
-        "Another stick, N B149, carries a message the same database translates as “Gyða says that you should go home.” We know who sent the message. We don’t know who got it or why she wanted them home."
+        "Another stick, N B149, has a message carved in Younger Futhark. In normalized Old Norse it reads “Gyða segir at þú gakk heim.” The RuneS database translates it as “Gyða says that you should go home.” The other side has marks that RuneS transcribes in part without offering a translation.",
+        "The stick is held by the University Museum of Bergen. It’s one of roughly 670 runic inscriptions found at Bryggen after a fire in 1955 led to excavations. One popular explanation is that Gyða was calling her husband home from a tavern. The inscription gives us no name for the recipient and no reason for the message."
       ]
     ],
     [
@@ -47,6 +48,10 @@ export const bergenRunes = {
     [
       "Gyða’s message and artifact photo (N B149), RuneS",
       "https://www.runesdb.de/en/find/3218"
+    ],
+    [
+      "History of the Bryggen finds",
+      "https://norserunes.com/inscriptions/bryggen-inscriptions/"
     ]
   ]
 };

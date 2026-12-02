@@ -651,16 +651,17 @@ function IllustratedJournalArticle({post}) {
     <article className="magazine-reading" style={{maxWidth:740, margin:'0 auto'}}>
         {sections.map(([heading, paragraphs])=><section key={heading || 'intro'}>
           {heading&&<h2>{heading}</h2>}
-          {paragraphs.map((p,index)=><React.Fragment key={p}><p>{p}</p>
-            {isBergen && heading === 'A kiss and a message from Gyða' && index === 0 && <figure className="magazine-article-art is-historical">
-              <img src="/images/bergen-rune-stick-detail.jpg" alt="Two views of a wooden rune stick with carved marks and a scale below it." width={1536} height={799} loading="lazy"/>
-              <figcaption>Wooden rune stick, shown from two sides.</figcaption>
-            </figure>}
-          </React.Fragment>)}
-          {isBergen && heading === 'A kiss and a message from Gyða' && <figure className="magazine-article-art is-historical">
-            <img src="https://image.klikk.no/7664305.jpg?croph=100&amp;cropw=100&amp;height=683&amp;imageId=7664305&amp;panoh=100&amp;panow=100&amp;width=1200&amp;x=0&amp;y=0" alt="Two views of the wooden rune stick bearing Gyða’s message." width={1200} height={683} loading="lazy"/>
-            <figcaption>Gyða’s message (N B149). Photo by Svein Skare, University Museum of Bergen. <a href="https://www.runesdb.de/en/find/3218">Artifact record and photo license</a>.</figcaption>
-          </figure>}
+          {paragraphs.map(p=><p key={p}>{p}</p>)}
+          {isBergen && heading === 'A kiss and a message from Gyða' && <>
+            <figure className="magazine-article-art is-historical">
+              <img src="/images/bergen-rune-stick-detail.jpg" alt="Two sides of the wooden stick with Gyða’s message, shown with a scale." width={1536} height={799} loading="lazy"/>
+              <figcaption>Gyða’s message (N B149), shown from two sides. <a href="https://www.runesdb.de/en/find/3218">Artifact record</a>.</figcaption>
+            </figure>
+            <figure className="magazine-article-art">
+              <img src="/images/b149-transliteration-guide.webp" alt="B149 transliteration guide showing the rune stick, its runes, the normalized Old Norse, and the English translation." width={1600} height={1600} loading="lazy"/>
+              <figcaption>Transliteration guide for Gyða’s message (N B149).</figcaption>
+            </figure>
+          </>}
         </section>)}
         {!isBergen && <p><b>What would you name the two cats that pull Freyja’s chariot?</b></p>}
         <aside className="magazine-sources"><h2>Sources &amp; further reading</h2>
