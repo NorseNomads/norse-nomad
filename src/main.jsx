@@ -653,8 +653,8 @@ function IllustratedJournalArticle({post}) {
           {heading&&<h2>{heading}</h2>}
           {paragraphs.map((p,index)=><React.Fragment key={p}><p>{p}</p>
             {isBergen && heading === 'A kiss and a message from Gyða' && index === 0 && <figure className="magazine-article-art is-historical">
-              <img src="https://www.nb.no/baser/runer/runebilder/b017b.jpg" alt="Archive image for the kiss inscription on the medieval Bergen rune stick N B17." loading="lazy"/>
-              <figcaption>The kiss inscription (N B17). <a href="https://www.runinskrifter.net/signum/N/B17">Archive record and image links</a>.</figcaption>
+              <img src="/images/bergen-rune-stick-detail.jpg" alt="Two views of a wooden rune stick with carved marks and a scale below it." width={1536} height={799} loading="lazy"/>
+              <figcaption>Wooden rune stick, shown from two sides.</figcaption>
             </figure>}
           </React.Fragment>)}
           {isBergen && heading === 'A kiss and a message from Gyða' && <figure className="magazine-article-art is-historical">
