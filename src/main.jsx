@@ -652,6 +652,10 @@ function IllustratedJournalArticle({post}) {
         {sections.map(([heading, paragraphs])=><section key={heading || 'intro'}>
           {heading&&<h2>{heading}</h2>}
           {paragraphs.map(p=><p key={p}>{p}</p>)}
+          {isBergen && heading === 'A kiss and a message from Gyða' && <figure className="magazine-article-art is-historical">
+            <img src="https://image.klikk.no/7664305.jpg?croph=100&amp;cropw=100&amp;height=683&amp;imageId=7664305&amp;panoh=100&amp;panow=100&amp;width=1200&amp;x=0&amp;y=0" alt="Two views of the wooden rune stick bearing Gyða’s message." width={1200} height={683} loading="lazy"/>
+            <figcaption>Gyða’s message (N B149). Photo by Svein Skare, University Museum of Bergen. <a href="https://www.runesdb.de/en/find/3218">Artifact record and photo license</a>.</figcaption>
+          </figure>}
         </section>)}
         {!isBergen && <p><b>What would you name the two cats that pull Freyja’s chariot?</b></p>}
         <aside className="magazine-sources"><h2>Sources &amp; further reading</h2>
