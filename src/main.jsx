@@ -491,6 +491,41 @@ function ArticleParagraph({text,links=[]}){
  return <><GlossaryText text={text.slice(0,offset)}/><a className="glossary-inline" href={product.href} title={product.title+' on Etsy'} aria-label={link.text+' — view our raven T-shirt on Etsy'}>{link.text}</a><GlossaryText text={text.slice(offset+link.text.length)}/></>;
 }
 
+const articleReadingLinks = {
+  "dublin-viking-city": [
+    [
+      "Annals of Ulster — the naval camp at Dublin (U841.4)",
+      "https://celt.ucc.ie/published/T100001A/text411.html"
+    ],
+    [
+      "Fishamble Street excavation report",
+      "https://excavations.ie/report/1976/Dublin/0032165/"
+    ],
+    [
+      "Temple Bar West excavations and finds (Dublin City Council, PDF)",
+      "https://www.dublincity.ie/sites/default/files/media/file-uploads/2018-06/DCAA.01.27_Temple_Bar_West.pdf"
+    ],
+    [
+      "Viking collection — National Museum of Ireland",
+      "https://source.museum.ie/en-ie/collections-research/irish-antiquities-division-collections/collections-list-%281%29/viking"
+    ]
+  ],
+  "viking-age-childhood": [
+    [
+      "Children in Viking-age Worlds — burials, childhood mobility, and play",
+      "https://www.tandfonline.com/doi/full/10.1080/17585716.2025.2585707"
+    ],
+    [
+      "The Archaeology of Childhood in Scandinavian Scotland (PDF)",
+      "https://onlineacademiccommunity.uvic.ca/emcguire/wp-content/uploads/sites/1940/2019/01/McGuire.pdf"
+    ],
+    [
+      "Children in Viking Studies — skeletal evidence and material culture",
+      "https://theposthole.org/issues/47/2"
+    ]
+  ]
+};
+
 function ReferenceArticle({category,slug}){
 const a=findArticle(category,slug);if(!a)return <NotFound/>;
 const v=getArticleVisual(category,slug);
@@ -503,7 +538,7 @@ return <Shell><main className="magazine-article">
 <article className="magazine-reading">{a.sections.map(([h,p],i)=><section id={'section-'+i} key={h}><h2>{h}</h2>{p.split(/\n\n+/).map((paragraph,j)=><p key={j}><ArticleParagraph text={paragraph} links={j===0?a.productLinks?.filter(link=>link.section===h):[]}/></p>)}</section>)}
 {a.editorialNote&&<p className="magazine-editor-note">{a.editorialNote}</p>}
 <EvidenceGallery page={'/'+category+'/'+slug}/>
-<aside className="magazine-sources"><h2>Sources & further reading</h2><ul>{a.sources.map(s=><li key={s}>{s}</li>)}</ul>{a.sourceLinks&&<nav aria-label="Read the primary texts">{a.sourceLinks.map(([label,href])=><a href={href} key={href} target="_blank" rel="noopener noreferrer">{label}</a>)}</nav>}</aside>
+<aside className="magazine-sources"><h2>Sources & further reading</h2><ul>{(articleReadingLinks[slug] ?? a.sourceLinks ?? []).map(([label,href]) => <li key={href}><a href={href} style={{textDecoration:"underline"}}>{label}</a></li>)}{!articleReadingLinks[slug] && a.sources.filter(label => !a.sourceLinks?.some(([linkedLabel]) => linkedLabel === label)).map(label => <li key={label}>{label}</li>)}</ul></aside>
 <ArticleProductLink category={category} slug={slug}/>
 {isFenrir&&<aside className="magazine-sources"><h2>The Raven’s Dispatch</h2><p>Get more illustrated Norse myths, Viking history, and the sources behind the stories.</p><nav aria-label="Newsletter links"><a href={ravenDispatchSignupUrl}>Subscribe free</a><a href="https://ravensdispatch.substack.com/p/why-the-gods-bound-fenrir">Read the original newsletter edition</a></nav></aside>}</article></div>
 <RelatedArticles category={category} slug={slug}/><p className="magazine-back"><a href={'/'+category}>Back to {category}</a></p></main></Shell>}
