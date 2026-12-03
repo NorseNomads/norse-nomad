@@ -491,6 +491,23 @@ function ArticleParagraph({text,links=[]}){
  return <><GlossaryText text={text.slice(0,offset)}/><a className="glossary-inline" href={product.href} title={product.title+' on Etsy'} aria-label={link.text+' — view our raven T-shirt on Etsy'}>{link.text}</a><GlossaryText text={text.slice(offset+link.text.length)}/></>;
 }
 
+const readingLinksByTitle = {
+  "Hávamál": "https://vsnr.org/wp-content/uploads/2023/02/Havamal-complete.pdf",
+  "Poetic Edda": "https://openedda.is/",
+  "Prose Edda": "https://openedda.is/",
+  "Snorri Sturluson, Prose Edda": "https://openedda.is/",
+  "Irish annals": "https://celt.ucc.ie/published/T100001A/text411.html",
+  "Dublin excavations": "https://excavations.ie/report/1976/Dublin/0032165/",
+  "Njáls saga": "https://sagadb.org/brennu-njals_saga.en",
+  "Brennu-Njáls saga": "https://sagadb.org/brennu-njals_saga.en",
+  "Egils saga": "https://sagadb.org/egils_saga.en",
+  "Laxdæla saga": "https://sagadb.org/laxdaela_saga.en",
+  "Grettis saga": "https://sagadb.org/grettis_saga.en",
+  "Eyrbyggja saga": "https://sagadb.org/eyrbyggja_saga.en",
+  "Eiríks saga rauða": "https://sagadb.org/eiriks_saga_rauda.en",
+  "Saga of Erik the Red": "https://sagadb.org/eiriks_saga_rauda.en"
+};
+
 const articleReadingLinks = {
   "dublin-viking-city": [
     [
@@ -538,7 +555,10 @@ return <Shell><main className="magazine-article">
 <article className="magazine-reading">{a.sections.map(([h,p],i)=><section id={'section-'+i} key={h}><h2>{h}</h2>{p.split(/\n\n+/).map((paragraph,j)=><p key={j}><ArticleParagraph text={paragraph} links={j===0?a.productLinks?.filter(link=>link.section===h):[]}/></p>)}</section>)}
 {a.editorialNote&&<p className="magazine-editor-note">{a.editorialNote}</p>}
 <EvidenceGallery page={'/'+category+'/'+slug}/>
-<aside className="magazine-sources"><h2>Sources & further reading</h2><ul>{(articleReadingLinks[slug] ?? a.sourceLinks ?? []).map(([label,href]) => <li key={href}><a href={href} style={{textDecoration:"underline"}}>{label}</a></li>)}{!articleReadingLinks[slug] && a.sources.filter(label => !a.sourceLinks?.some(([linkedLabel]) => linkedLabel === label)).map(label => <li key={label}>{label}</li>)}</ul></aside>
+<aside className="magazine-sources"><h2>Sources & further reading</h2><ul>{(articleReadingLinks[slug] ?? a.sourceLinks ?? []).map(([label,href]) => <li key={href}><a href={href} style={{textDecoration:"underline"}}>{label}</a></li>)}{!articleReadingLinks[slug] && a.sources.filter(label => !a.sourceLinks?.some(([linkedLabel]) => linkedLabel === label)).map(label => {
+  const href = readingLinksByTitle[label];
+  return <li key={label}>{href ? <a href={href} style={{textDecoration:"underline"}}>{label}</a> : label}</li>;
+})}</ul></aside>
 <ArticleProductLink category={category} slug={slug}/>
 {isFenrir&&<aside className="magazine-sources"><h2>The Raven’s Dispatch</h2><p>Get more illustrated Norse myths, Viking history, and the sources behind the stories.</p><nav aria-label="Newsletter links"><a href={ravenDispatchSignupUrl}>Subscribe free</a><a href="https://ravensdispatch.substack.com/p/why-the-gods-bound-fenrir">Read the original newsletter edition</a></nav></aside>}</article></div>
 <RelatedArticles category={category} slug={slug}/><p className="magazine-back"><a href={'/'+category}>Back to {category}</a></p></main></Shell>}
