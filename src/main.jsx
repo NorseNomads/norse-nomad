@@ -496,8 +496,6 @@ const readingLinksByTitle = {
   "Poetic Edda": "https://openedda.is/",
   "Prose Edda": "https://openedda.is/",
   "Snorri Sturluson, Prose Edda": "https://openedda.is/",
-  "Irish annals": "https://celt.ucc.ie/published/T100001A/text411.html",
-  "Dublin excavations": "https://excavations.ie/report/1976/Dublin/0032165/",
   "Njáls saga": "https://sagadb.org/brennu-njals_saga.en",
   "Brennu-Njáls saga": "https://sagadb.org/brennu-njals_saga.en",
   "Egils saga": "https://sagadb.org/egils_saga.en",
@@ -545,6 +543,13 @@ const articleReadingLinks = {
 
 function ReferenceArticle({category,slug}){
 const a=findArticle(category,slug);if(!a)return <NotFound/>;
+const explicitReadingLinks = articleReadingLinks[slug] ?? a.sourceLinks ?? [];
+const readingLinks = [
+  ...explicitReadingLinks,
+  ...(articleReadingLinks[slug] ? [] : a.sources
+    .filter(label => Object.hasOwn(readingLinksByTitle, label) && !explicitReadingLinks.some(([linkedLabel]) => linkedLabel === label))
+    .map(label => [label, readingLinksByTitle[label]]))
+].filter(([label, href]) => label && href?.trim());
 const v=getArticleVisual(category,slug);
 const isFenrir=category==='mythology'&&slug==='fenrir-the-great-wolf';
 const image=isFenrir?'https://upload.wikimedia.org/wikipedia/commons/1/18/Tyr_and_Fenrir-John_Bauer.jpg':(v?.hero||data[category]?.[0]);
@@ -555,10 +560,9 @@ return <Shell><main className="magazine-article">
 <article className="magazine-reading">{a.sections.map(([h,p],i)=><section id={'section-'+i} key={h}><h2>{h}</h2>{p.split(/\n\n+/).map((paragraph,j)=><p key={j}><ArticleParagraph text={paragraph} links={j===0?a.productLinks?.filter(link=>link.section===h):[]}/></p>)}</section>)}
 {a.editorialNote&&<p className="magazine-editor-note">{a.editorialNote}</p>}
 <EvidenceGallery page={'/'+category+'/'+slug}/>
-<aside className="magazine-sources"><h2>Sources & further reading</h2><ul>{(articleReadingLinks[slug] ?? a.sourceLinks ?? []).map(([label,href]) => <li key={href}><a href={href} style={{textDecoration:"underline"}}>{label}</a></li>)}{!articleReadingLinks[slug] && a.sources.filter(label => !a.sourceLinks?.some(([linkedLabel]) => linkedLabel === label)).map(label => {
-  const href = readingLinksByTitle[label];
-  return <li key={label}>{href ? <a href={href} style={{textDecoration:"underline"}}>{label}</a> : label}</li>;
-})}</ul></aside>
+{readingLinks.length > 0 && <aside className="magazine-sources"><h2>Sources & further reading</h2><ul>
+{readingLinks.map(([label,href]) => <li key={label}><a href={href} style={{textDecoration:"underline"}}>{label}</a></li>)}
+</ul></aside>}
 <ArticleProductLink category={category} slug={slug}/>
 {isFenrir&&<aside className="magazine-sources"><h2>The Raven’s Dispatch</h2><p>Get more illustrated Norse myths, Viking history, and the sources behind the stories.</p><nav aria-label="Newsletter links"><a href={ravenDispatchSignupUrl}>Subscribe free</a><a href="https://ravensdispatch.substack.com/p/why-the-gods-bound-fenrir">Read the original newsletter edition</a></nav></aside>}</article></div>
 <RelatedArticles category={category} slug={slug}/><p className="magazine-back"><a href={'/'+category}>Back to {category}</a></p></main></Shell>}
@@ -756,7 +760,7 @@ function Explore(){const groups=[
 ['STORIES & COMMUNITY',[['/quiz','Which Norse Figure Are You?','A quick personality quiz built for fun, with links back to the real mythology.'],['/choose-your-fate','Choose Your Fate','A branching Norse-inspired horror story where your decisions change the ending.'],['/folklore','Dark Folklore','Ghosts, hidden beings, nightmare creatures, and later Nordic legends.'],['/myth-vs-fact','Myth vs Fact','Fast answers to famous Viking and Norse misconceptions.'],['/blog','Journal','Illustrated features, essays, and source notes.'],['/story-hall','The Story Hall','Original historical fiction, fantasy, horror, retellings, and serialized stories.'],['/submissions','Community Submissions','Send fiction, poetry, artwork, essays, corrections, and source suggestions for review.'],['/translator','Language & Tools','Old Norse reference tools and rune transliteration.'],['/names','Norse Name Explorer','Browse attested Old Norse names and learn what their historical elements mean.']]]
 ];return <Shell><Hero image={I.home} eyebrow="THE NORSE NOMAD DIRECTORY" title="EXPLORE THE" accent="NORSE WORLD." dek="One doorway into the entire archive — history, myth, language, stories, ancestry, folklore, and more."/><main className="directory">{groups.map(([head,items])=><section className="directory-group" key={head}><div className="directory-head"><small>{head}</small></div><div className="reading-list">{items.map(([h,t,d])=><a href={h} key={t}><h2>{t}</h2><p>{d}</p></a>)}</div></section>)}<RabbitHole/></main></Shell>}
 function Ancestry(){const[q,setQ]=useState('');const items=ancestryArticles.filter(a=>(a.title+' '+a.summary+' '+a.tag).toLowerCase().includes(q.toLowerCase()));return <Shell><Hero image={I.history} eyebrow="ANCESTRY / DNA / MIGRATION" title="ANCESTRY &" accent="DNA." dek="Explore what genealogy, genetics, settlement history, surnames, and ancient DNA can — and cannot — tell us about possible Norse ancestry."/><main className="archive"><div className="archive-tools"><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search ancestry & DNA..." aria-label="Search ancestry and DNA"/><span>{items.length} ARTICLES</span></div><div className="reading-list">{items.map(a=><a href={'/ancestry/'+a.slug} key={a.slug}><small>{a.tag}</small><h3>{a.title}</h3><p>{a.summary}</p></a>)}</div><ContinueExploring category="ancestry"/></main></Shell>}
-function AncestryArticle({slug}){const a=findAncestryArticle(slug);if(!a)return <NotFound/>;return <Shell><main className="article ref-article"><small>{a.tag} / ANCESTRY & DNA</small><h1>{a.title}</h1><p className="lead">{a.summary}</p>{a.sections.map(([h,p])=><section key={h}><h2>{h}</h2><p>{p}</p></section>)}<aside className="sourcebox"><b>SOURCES & STARTING POINTS</b><ul>{a.sources.map(src=><li key={src}>{src}</li>)}</ul><p>This section distinguishes documented genealogy, population genetics, ancient DNA, place history, and speculation. Possibility is not presented as proof.</p></aside><div className="backlink"><a href="/ancestry">← BACK TO ANCESTRY & DNA</a></div></main></Shell>}
+function AncestryArticle({slug}){const a=findAncestryArticle(slug);if(!a)return <NotFound/>;return <Shell><main className="article ref-article"><small>{a.tag} / ANCESTRY & DNA</small><h1>{a.title}</h1><p className="lead">{a.summary}</p>{a.sections.map(([h,p])=><section key={h}><h2>{h}</h2><p>{p}</p></section>)}<p>This section distinguishes documented genealogy, population genetics, ancient DNA, place history, and speculation. Possibility is not presented as proof.</p><div className="backlink"><a href="/ancestry">← BACK TO ANCESTRY & DNA</a></div></main></Shell>}
 
 const beginnerBooks=[
   {title:'The Penguin Book of Norse Myths',author:'Kevin Crossley-Holland',best:'Best first mythology book',level:'BEGINNER',why:'A readable doorway into the major myths without turning them into a textbook. It is especially good if you want the stories first and the scholarship second.',note:'A retelling, not a primary source.',amazon:'https://www.amazon.com/s?k=The+Penguin+Book+of+Norse+Myths+Kevin+Crossley-Holland'},
