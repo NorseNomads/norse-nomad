@@ -849,9 +849,7 @@ const nomadShopCategories=[
 {name:'Writing Kits',symbol:'ᛊ',note:'Build your next story',image:nomadProducts[4].cover}
 ];
 const printedProductCategories = [...new Set(printedProducts.map(product => product.category))].sort();
-const printedCheckout = product => product.printifyHref
-  ? { href: product.printifyHref, provider: 'Printify' }
-  : { href: product.href, provider: 'Etsy' };
+const printedCheckout = product => ({ href: product.href, provider: 'Printify' });
 
 function Shop(){
 const[category,setCategory]=useState('All products'),[query,setQuery]=useState(''),[sort,setSort]=useState('featured'),[preview,setPreview]=useState(null);
@@ -944,6 +942,7 @@ return <Shell><div className="nn-shop"><style>{`
 </section>
 <div className="nn-shop-service"><div><b>Ready to download</b><p>Digital downloads arrive through Payhip. Printed products are purchased through the storefront linked on each product.</p></div><div><b>Print what you need</b><p>Reference sheets, guided pages, and creative tools for your own desk.</p></div><div><b>Checkout on Payhip</b><p>Explore products here, then purchase and download through Payhip.</p></div></div>
 <section id="printed-products" className="printed-products" aria-labelledby="printed-products-heading"><small>MADE TO ORDER · SHIPPED TO YOU</small><h2 id="printed-products-heading">Printed Products</h2><p>Choose a product to see current prices, available options, and delivery estimates at checkout.</p>
+ <nav className="shop-collection-links" aria-label="Printed product collections"><a href="https://norse-nomad.printify.me/collection/viking" target="_blank" rel="noopener noreferrer">Viking ↗</a><a href="https://norse-nomad.printify.me/collection/animals" target="_blank" rel="noopener noreferrer">Animals ↗</a><a href="https://norse-nomad.printify.me/collection/horror" target="_blank" rel="noopener noreferrer">Horror ↗</a></nav>
 <div className="nn-shop-tools">
   <label className="nn-shop-search" htmlFor="nn-printed-search">
     SEARCH PRINTED PRODUCTS
