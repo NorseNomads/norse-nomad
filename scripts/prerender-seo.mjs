@@ -1,3 +1,4 @@
+import { bergenRunes } from '../src/bergen-runes.js';
 import { freyjaCats } from '../src/freyja-cats.js';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
@@ -16,6 +17,7 @@ const homeHtml = await readFile(new URL('index.html', dist), 'utf8');
 const sitemap = await readFile(new URL('sitemap.xml', dist), 'utf8');
 
 const pages = {
+  ['/blog/' + bergenRunes.slug]: [bergenRunes.title, bergenRunes.summary],
   ['/blog/' + freyjaCats.slug]: [freyjaCats.title, freyjaCats.summary],
   ['/blog/' + odinJesusEssay.slug]: [odinJesusEssay.title, odinJesusEssay.summary],
   '/discoveries': ['Latest Discoveries', 'Archaeological discoveries, real museum photographs, and the people behind the finds.'],
@@ -67,7 +69,7 @@ const articleLookup = new Map(articles.map(a => ['/' + a.category + '/' + a.slug
 const ancestryLookup = new Map(ancestryArticles.map(a => ['/ancestry/' + a.slug, a]));
 const humanTitle = segment => segment.split('-').map(s => s ? s[0].toUpperCase() + s.slice(1) : '').join(' ');
 const isArticle = path => /^\/(mythology|history|runes|sagas|ancestry|blog|folklore|myth-vs-fact|story-hall|books)\//.test(path);
-const blogCovers = new Map([odinJesusEssay, freyjaCats].map(post => ['/blog/' + post.slug, post.cover]));
+const blogCovers = new Map([odinJesusEssay, freyjaCats, bergenRunes].map(post => ['/blog/' + post.slug, post.cover]));
 const escapeHtml = value => String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function routeMetadata(path) {
