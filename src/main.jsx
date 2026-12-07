@@ -1,5 +1,6 @@
 import { freyjaCats } from './freyja-cats.js';
 import { odinJesusEssay } from './odin-jesus-essay.js';
+import { allfatherEssay } from './allfather-essay.js';
 import { withReadingHelp } from './reading-help.js';
 import './magazine.css';
 import './sales-offers.css';
@@ -638,7 +639,7 @@ const norseNames=[
 
 function NameExplorer(){const[filter,setFilter]=React.useState('ALL'),[pick,setPick]=React.useState(null);const pool=filter==='ALL'?norseNames:norseNames.filter(x=>x.sex===filter);const choose=()=>setPick(pool[Math.floor(Math.random()*pool.length)]);return <Shell><Hero image={I.runes} eyebrow="NAMES / LANGUAGE / HISTORY" title="NORSE NAME" accent="EXPLORER." dek="Browse real Old Norse names, see what their elements mean, and avoid the made-up fantasy-name trap."/><main className="name-page"><section className="myth-invite"><small>CURATED, NOT GENERATED FROM NONSENSE</small><h2>REAL NAMES. REAL ELEMENTS.</h2><p>This tool does not mash random syllables together and call the result “Viking.” It uses attested Old Norse names and gives a short explanation of their elements.</p></section><div className="name-controls"><button className={filter==='ALL'?'active':''} onClick={()=>{setFilter('ALL');setPick(null)}}>ALL</button><button className={filter==='MASCULINE'?'active':''} onClick={()=>{setFilter('MASCULINE');setPick(null)}}>MASCULINE</button><button className={filter==='FEMININE'?'active':''} onClick={()=>{setFilter('FEMININE');setPick(null)}}>FEMININE</button><button className="name-random" onClick={choose}>PICK ONE FOR ME →</button></div>{pick&&<section className="name-feature"><small>RANDOM PICK / {pick.sex}</small><h2>{pick.name}</h2><p className="name-meaning">{pick.parts}</p><p>{pick.note}</p></section>}<div className="name-grid">{pool.map(x=><article key={x.name}><small>{x.sex}</small><h2>{x.name}</h2><b>{x.parts}</b><p>{x.note}</p></article>)}</div><aside className="atlas-note"><b>ABOUT NAME “MEANINGS”</b><p>Old Norse compound names are built from historical name elements, but a name is not always a literal sentence describing its bearer. Meanings here explain the elements, not a magical personality reading.</p></aside></main></Shell>}
 
-const posts=[[freyjaCats.slug, 'MYTHOLOGY', freyjaCats.title, freyjaCats.summary],[odinJesusEssay.slug, 'OPINION', odinJesusEssay.title, odinJesusEssay.summary],['who-were-the-vikings','HISTORY','Who Were the Vikings, Really?','Raiders were real. So were farmers, merchants, poets, lawmakers, settlers, and craftspeople.'],['runes-are-writing','RUNES','Runes Were Writing Before They Were Mystical Symbols','The runic alphabets were practical writing systems used across centuries.'],['nine-worlds','MYTHOLOGY','Did the Norse Really Have Nine Worlds?','The number nine matters in Norse myth, but the familiar modern map is tidier than the sources.'],['vinland','HISTORY','Vinland: Saga, Archaeology, and the Atlantic','A case where medieval narrative and archaeology genuinely meet.']];
+const posts=[[allfatherEssay.slug, 'OPINION', allfatherEssay.title, allfatherEssay.summary],[freyjaCats.slug, 'MYTHOLOGY', freyjaCats.title, freyjaCats.summary],[odinJesusEssay.slug, 'OPINION', odinJesusEssay.title, odinJesusEssay.summary],['who-were-the-vikings','HISTORY','Who Were the Vikings, Really?','Raiders were real. So were farmers, merchants, poets, lawmakers, settlers, and craftspeople.'],['runes-are-writing','RUNES','Runes Were Writing Before They Were Mystical Symbols','The runic alphabets were practical writing systems used across centuries.'],['nine-worlds','MYTHOLOGY','Did the Norse Really Have Nine Worlds?','The number nine matters in Norse myth, but the familiar modern map is tidier than the sources.'],['vinland','HISTORY','Vinland: Saga, Archaeology, and the Atlantic','A case where medieval narrative and archaeology genuinely meet.']];
 function LatestDiscovery(){return <section className="latest-discovery" aria-labelledby="latest-discovery-title"><div><p className="latest-discovery-kicker">NEW ON NORSE NOMAD · NOVEMBER 17, 2026</p><h2 id="latest-discovery-title">NEW VIKING TREASURE.<br/>ONE VERY RARE KING.</h2><p>Explore the Mørstad Hoard through real museum photographs—and discover the rare Olav coin found among thousands of pieces of silver.</p><a href="/discoveries/morstad-hoard">SEE THE DISCOVERY →</a></div><figure><a href="/discoveries/morstad-hoard" aria-label="Read about the Mørstad treasure"><img src="https://www.khm.uio.no/om/aktuelt/aktuelle-saker/bildekarusell-olav/3-both-sides-olavmynt-lacl.webp" width="1920" height="1081" loading="lazy" alt="Both sides of the rare silver Olav Haraldsson coin from the Mørstad Hoard."/></a><figcaption>Photo: Lill-Ann Chepstow-Lusty / Museum of Cultural History, UiO</figcaption></figure></section>}
 function HomeOffers(){const guide=nomadProducts.find(p=>p.id==='elder-futhark');return <section className="home-offers" aria-labelledby="home-offers-title"><header><small>MADE BY ERIN CARNEY</small><h2 id="home-offers-title">Guides &amp; custom design</h2></header><div className="home-offer-grid"><article className="home-offer-card"><img src={guide.cover} alt={guide.title+' cover'} loading="lazy" width="600" height="780"/><div><small>PRINTABLE GUIDE · ${guide.price.toFixed(2)} USD</small><h3>Practice the Elder Futhark</h3><p>A reference guide, rune charts, writing practice, and a self-test. Includes US Letter and A4 files.</p><a href={guide.href} target="_blank" rel="noopener noreferrer">View the pack on Payhip ↗</a></div></article><article className="home-offer-card"><img src="/images/portfolio/daybreak-cafe.webp" alt="Daybreak Café social graphic, an illustrative portfolio concept" loading="lazy" width="1448" height="1086"/><div><small>CUSTOM DESIGN · $25 USD</small><h3>One graphic for your next post</h3><p>A custom social graphic in one agreed size, with one revision and a PNG or JPG ready to post.</p><a href="/hire-me#social-graphic-offer">See the $25 design offer →</a></div></article></div></section>}
 function Home(){return <Shell><main className="magazine-home">
@@ -720,7 +721,42 @@ function FreyjaCatsArticle() {
     </article>
   </main></Shell>;
 }
-function Article({slug}){if(slug===freyjaCats.slug)return <FreyjaCatsArticle/>;if(slug===odinJesusEssay.slug)return <OdinJesusEssay/>;const destinations={
+function AllfatherInline({parts}) {
+  return parts.map((part, index) => {
+    if (typeof part === 'string') return part;
+    if (part.href) return <a key={index} href={part.href}><AllfatherInline parts={part.label}/></a>;
+    if (part.strong) return <strong key={index}>{part.strong}</strong>;
+    return <em key={index}>{part.em}</em>;
+  });
+}
+function AllfatherFigure({figure}) {
+  return <figure style={{margin:'1.75rem auto'}}>
+    <img src={figure.src} alt={figure.alt} width={figure.width} height={figure.height} loading="lazy" style={{display:'block', width:'100%', maxWidth:'30rem', height:'auto', margin:'0 auto'}}/>
+    <figcaption style={{marginTop:'.65rem'}}><AllfatherInline parts={figure.caption}/></figcaption>
+  </figure>;
+}
+function AllfatherArticle() {
+  const {title, author, sections, cover} = allfatherEssay;
+  return <Shell><main className="magazine-article">
+    <header className="magazine-article-heading">
+      <a className="magazine-eyebrow" href="/blog">Journal</a>
+      <h1>{title}</h1>
+      <p className="magazine-standfirst">By {author}</p>
+    </header>
+    <article className="magazine-reading" style={{maxWidth:740, margin:'0 auto'}}>
+      {sections.map(({heading, blocks, figure}) => <section key={heading || 'intro'}>
+        {heading && <h2>{heading}</h2>}
+        {blocks.map((block, i) => block.list ?
+          <ul key={i}>{block.list.map((item, j) => <li key={j}><AllfatherInline parts={item}/></li>)}</ul> :
+          <p key={i}><AllfatherInline parts={block.text}/></p>)}
+        {figure && <AllfatherFigure figure={figure}/>}
+      </section>)}
+      <AllfatherFigure figure={cover}/>
+      <p><a href="/blog">← Back to the Journal</a></p>
+    </article>
+  </main></Shell>;
+}
+function Article({slug}){if(slug===allfatherEssay.slug)return <AllfatherArticle/>;if(slug===freyjaCats.slug)return <FreyjaCatsArticle/>;if(slug===odinJesusEssay.slug)return <OdinJesusEssay/>;const destinations={
  'who-were-the-vikings':['history','who-was-a-viking'],
  'runes-are-writing':['runes','how-runic-inscriptions-work'],
  'nine-worlds':['mythology','yggdrasil-and-the-nine-worlds'],
