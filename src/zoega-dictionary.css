@@ -1,0 +1,16 @@
+.dictionary-search{padding:clamp(.9rem,3vw,2rem);display:grid;gap:.8rem}
+.tool .dictionary-search p{margin:0;padding:0;font-size:1rem;line-height:1.55}
+.dictionary-search label{font-weight:700}
+.dictionary-search input{box-sizing:border-box;width:100%;min-width:0;border:1px solid currentColor;background:transparent;color:inherit;border-radius:0;font:inherit;font-size:1.2rem;padding:.75rem}
+.dictionary-examples{display:flex;flex-wrap:wrap;gap:.5rem}
+.dictionary-search button{padding:.55rem .8rem;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.dictionary-search a{text-decoration:underline;text-underline-offset:.15em}
+.dictionary-search :is(a,button,input):focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.dictionary-results{display:grid;gap:.7rem;min-width:0}
+.dictionary-results button{justify-self:start}
+.dictionary-results h2{font-size:1.15rem}
+.dictionary-entries{margin:0}
+.dictionary-entries div{padding:.8rem 0;border-top:1px solid currentColor}
+.dictionary-entries dt{font-size:1.35rem;font-weight:700;overflow-wrap:anywhere}
+.dictionary-entries dd{margin:.25rem 0 0;line-height:1.45;overflow-wrap:anywhere}
+.tool .dictionary-source{font-size:.9rem}
