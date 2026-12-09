@@ -651,8 +651,81 @@ function Home(){return <Shell><main className="magazine-home">
 </main></Shell>}
 const elder={a:'ᚨ',b:'ᛒ',c:'ᚲ',d:'ᛞ',e:'ᛖ',f:'ᚠ',g:'ᚷ',h:'ᚺ',i:'ᛁ',j:'ᛃ',k:'ᚲ',l:'ᛚ',m:'ᛗ',n:'ᚾ',o:'ᛟ',p:'ᛈ',q:'ᚲ',r:'ᚱ',s:'ᛊ',t:'ᛏ',u:'ᚢ',v:'ᚹ',w:'ᚹ',x:'ᚲᛊ',y:'ᛃ',z:'ᛉ',' ':' '},younger={a:'ᛅ',b:'ᛒ',c:'ᚴ',d:'ᛏ',e:'ᛁ',f:'ᚠ',g:'ᚴ',h:'ᚼ',i:'ᛁ',j:'ᛁ',k:'ᚴ',l:'ᛚ',m:'ᛘ',n:'ᚾ',o:'ᚢ',p:'ᛒ',q:'ᚴ',r:'ᚱ',s:'ᛋ',t:'ᛏ',u:'ᚢ',v:'ᚠ',w:'ᚢ',x:'ᚴᛋ',y:'ᛁ',z:'ᛋ',' ':' '};
 const dict={'hello':'heill','good day':'góðan dag','thank you':'þakka þér','yes':'já','no':'nei','friend':'vinr','my friend':'vinr minn','king':'konungr','queen':'dróttning','warrior':'hermaðr','sword':'sverð','shield':'skjǫldr','ship':'skip','sea':'sær','fire':'eldr','water':'vatn','wolf':'úlfr','raven':'hrafn','horse':'hestr','god':'goð','gods':'goð','thor':'Þórr','odin':'Óðinn','freya':'Freyja','fate':'ørlǫg','honor':'heiðr','death':'dauði','life':'líf','love':'ást','home':'heimr','north':'norðr','old norse':'norrœnt mál','i am':'ek em','where are you':'hvar ertu','what is your name':'hvat heitir þú','until we meet again':'unz vér finnumsk aptr'};
-const norm=s=>s.trim().toLowerCase().replace(/[.!?]+$/,'').replace(/\s+/g,' '),rev={};Object.entries(dict).forEach(([e,n])=>rev[norm(n)]=e);
-function Translator(){const[m,setM]=useState('en'),[t,setT]=useState('');const out=useMemo(()=>{if(!t.trim())return'';if(m==='en')return dict[norm(t)]||'';if(m==='on')return rev[norm(t)]||'';const map=m==='elder'?elder:younger;return t.toLowerCase().split('').map(c=>map[c]??c).join('')},[m,t]);return <Shell><Hero image={I.translator} eyebrow="LANGUAGE / TRANSLATOR" title="ENGLISH ↔" accent="OLD NORSE." dek="Translate common words and phrases, or switch to runic transliteration."/><section className="tool"><div className="tabs">{[['en','ENGLISH → OLD NORSE'],['on','OLD NORSE → ENGLISH'],['younger','YOUNGER FUTHARK'],['elder','ELDER FUTHARK']].map(x=><button key={x[0]} className={m===x[0]?'active':''} onClick={()=>{setM(x[0]);setT('')}}>{x[1]}</button>)}</div><div className="cols"><textarea aria-label="Text to translate or transliterate" value={t} onChange={e=>setT(e.target.value)} placeholder="Type a word or short phrase..."/><div>→</div><section role="status" aria-live="polite">{out||<i>{t.trim()?"No matching phrase in the dictionary. Try a common word or switch to rune transliteration.":"Your result appears here."}</i>}</section></div><p>Language translation uses a curated built-in phrase set. Rune output is transliteration, not scholarly Old Norse translation.</p></section></Shell>}
+const wordTokens = (text) => text.normalize('NFC').toLowerCase().match(/[\p{L}\p{M}\p{N}]+(?:['’][\p{L}\p{M}\p{N}]+)*/gu) || [];
+const lookupKey = (text) => wordTokens(text).join(' ');
+const englishToNorse = new Map(Object.entries(dict).map(([en, on]) => [lookupKey(en), on]));
+const norseToEnglish = new Map();
+for (const [en, on] of Object.entries(dict)) {
+  const key = lookupKey(on);
+  const translations = norseToEnglish.get(key) || [];
+  norseToEnglish.set(key, [...translations, en]);
+}
+const norseGlossary = new Map([...norseToEnglish].map(([word, meanings]) => [word, meanings.join(' / ')]));
+const longPhrase = Math.max(...[...englishToNorse.keys(), ...norseGlossary.keys()].map(key => key.split(' ').length));
+
+function lookupNorse(mode, text) {
+  const words = wordTokens(text);
+  const dictionary = mode === 'on' ? norseGlossary : englishToNorse;
+  const exact = dictionary.get(words.join(' '));
+  if (exact) return {exact, matches: [], missing: []};
+  const matches = new Map();
+  const missing = new Set();
+  for (let i = 0; i < words.length;) {
+    let length = Math.min(longPhrase, words.length - i);
+    let matched = false;
+    for (; length > 0; length--) {
+      const key = words.slice(i, i + length).join(' ');
+      const meaning = dictionary.get(key);
+      if (meaning) {
+        matches.set(key, meaning);
+        i += length;
+        matched = true;
+        break;
+      }
+    }
+    if (!matched) missing.add(words[i++]);
+  }
+  return {exact: '', matches: [...matches], missing: [...missing]};
+}
+
+function Translator() {
+  const [mode, setMode] = useState('en');
+  const [input, setInput] = useState('');
+  const isLanguage = mode === 'en' || mode === 'on';
+  const examples = mode === 'en' ? ['hello', 'my friend', 'where are you?'] : ['heill', 'vinr minn', 'hvar ertu?'];
+  const result = useMemo(() => isLanguage ? lookupNorse(mode, input) : null, [isLanguage, mode, input]);
+  const runic = isLanguage ? '' : Array.from(input.toLowerCase(), c => (mode === 'elder' ? elder : younger)[c] ?? c).join('');
+  return <Shell>
+    <Hero image={I.translator} eyebrow="LANGUAGE / TRANSLATOR" title="ENGLISH ↔" accent="OLD NORSE."
+      dek="Look up words and short phrases in either language, or switch to runic transliteration."/>
+    <section className="tool" aria-label="Old Norse lookup and rune converter">
+      <div className="tabs">
+        {[['en','ENGLISH → OLD NORSE'],['on','OLD NORSE → ENGLISH'],['younger','YOUNGER FUTHARK'],['elder','ELDER FUTHARK']].map(([key, label]) =>
+          <button type="button" key={key} aria-pressed={mode === key} className={mode === key ? 'active' : ''}
+            onClick={() => { if (mode !== key) { setMode(key); setInput(''); } }}>{label}</button>)}
+      </div>
+      <p id="translator-help">{isLanguage ? 'Results appear as you type. This is a small dictionary for words and set phrases, not a sentence translator.' : 'Type text to convert supported letters into runes. This does not translate the words.'}</p>
+      {isLanguage && <div className="tabs" aria-label="Try an example">
+        {examples.map(example => <button type="button" key={example} onClick={() => setInput(example)}>{example}</button>)}
+      </div>}
+      <div className="cols">
+        <textarea aria-label="Text to translate or transliterate" aria-describedby="translator-help" value={input}
+          onChange={event => setInput(event.target.value)} placeholder={isLanguage ? 'Type a word or short phrase…' : 'Type letters to turn into runes…'}/>
+        <div aria-hidden="true">→</div>
+        <section role="status" aria-live="polite">
+          {!input.trim() ? <i>Your result appears here.</i> : !isLanguage ? runic : result.exact ? result.exact :
+            result.matches.length ? <div>
+              <b>Dictionary matches</b>
+              <p>These are separate entries, not a translation of the whole text.</p>
+              <ul>{result.matches.map(([word, meaning]) => <li key={word}><span>{word}: </span><b>{meaning}</b></li>)}</ul>
+              {!!result.missing.length && <p>Not in this dictionary: {result.missing.join(', ')}.</p>}
+            </div> : <i>No dictionary match. Try one of the examples or use the dictionary link below.</i>}
+        </section>
+      </div>
+      {isLanguage && <p>For more entries, see the University of Copenhagen’s <a href="https://onp.ku.dk/onp/onp.php?">Dictionary of Old Norse Prose</a>.</p>}
+    </section>
+  </Shell>;
+}
 function Blog(){
   const articles = [
     ['/mythology/fenrir-the-great-wolf', 'MYTHOLOGY', 'Why the Gods Bound Fenrir', 'Two iron fetters failed. A ribbon held. Read why Fenrir let the gods bind him and what their promise cost Týr.'],
