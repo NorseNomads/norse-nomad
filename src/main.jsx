@@ -1,3 +1,4 @@
+import AtlasMap from './AtlasMap.jsx';
 import './zoega-dictionary.css';
 import { freyjaCats } from './freyja-cats.js';
 import { odinJesusEssay } from './odin-jesus-essay.js';
@@ -606,7 +607,7 @@ const atlasPlaces=[
   {name:'Kaupang',region:'NORWAY',type:'TRADE TOWN',text:'An early urban and trading center showing how commerce connected Scandinavia to wider exchange networks.',link:'/history/trade-from-baghdad-to-dublin'}
 ];
 
-function Atlas(){return <Shell><Hero image={I.history} eyebrow="PLACES / PORTS / ROUTES / SETTLEMENTS" title="THE NORSE" accent="WORLD MAP." dek="Not a fantasy map — a guide to the real ports, settlements, islands, and crossroads that connected the Viking Age."/><main className="atlas-page"><div className="atlas-grid">{atlasPlaces.map((x,i)=><a href={x.link} key={x.name}><span>{String(i+1).padStart(2,'0')}</span><small>{x.region} / {x.type}</small><h2>{x.name}</h2><p>{x.text}</p><b>EXPLORE PLACE →</b></a>)}</div><section className="atlas-note"><b>WHY THERE'S NO FAKE “VIKING MAP” HERE</b><p>Political borders, identities, and routes changed throughout the period. We show places as parts of changing historical networks, rather than inventing a single, fixed Viking empire.</p></section></main></Shell>}
+function Atlas(){return <Shell><Hero image={I.history} eyebrow="PLACES / PORTS / ROUTES / SETTLEMENTS" title="THE NORSE" accent="WORLD MAP." dek="Find Viking-Age ports, settlements, and trading towns on the map, then explore each place below."/><main className="atlas-page"><AtlasMap places={atlasPlaces}/><div className="atlas-grid">{atlasPlaces.map((x,i)=><a href={x.link} key={x.name}><span>{String(i+1).padStart(2,'0')}</span><small>{x.region} / {x.type}</small><h2>{x.name}</h2><p>{x.text}</p><b>EXPLORE PLACE →</b></a>)}</div><section className="atlas-note"><b>WHY THERE'S NO FAKE “VIKING MAP” HERE</b><p>Political borders, identities, and routes changed throughout the period. We show places as parts of changing historical networks, rather than inventing a single, fixed Viking empire.</p></section></main></Shell>}
 
 const rabbitHoles=[
   ['/mythology/fenrir-the-great-wolf','Fenrir'],
