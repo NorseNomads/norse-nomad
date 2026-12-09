@@ -9,7 +9,7 @@ function glosses(lines) {
 export function makeDictionary(rows) {
   return rows.filter(row => typeof row.word === 'string' && row.definitions?.length)
     .map(({word, definitions}) => ({
-      word, definitions, key: tidyWord(word), folded: foldWord(word),
+      word, definitions, key: searchText(word), folded: foldWord(searchText(word)),
       glosses: glosses(definitions),
       full: ' ' + searchText(definitions.join(' ')) + ' ',
     }));
