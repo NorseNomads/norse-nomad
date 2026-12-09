@@ -1,3 +1,4 @@
+import './zoega-dictionary.css';
 import { freyjaCats } from './freyja-cats.js';
 import { odinJesusEssay } from './odin-jesus-essay.js';
 import { allfatherEssay } from './allfather-essay.js';
@@ -688,41 +689,90 @@ function lookupNorse(mode, text) {
   return {exact: '', matches: [...matches], missing: [...missing]};
 }
 
+let dictionaryPromise;
+function loadZoega() {
+  dictionaryPromise ||= Promise.all([
+    import('./zoega-search.js'),
+    import('old-icelandic-zoega/json/zoega-no-markup.json?url'),
+  ]).then(async ([search, asset]) => {
+    const response = await fetch(asset.default);
+    if (!response.ok) throw new Error('Dictionary download failed');
+    return {entries: search.makeDictionary(await response.json()), search: search.searchDictionary};
+  }).catch(error => { dictionaryPromise = undefined; throw error; });
+  return dictionaryPromise;
+}
+
 function Translator() {
   const [mode, setMode] = useState('en');
   const [input, setInput] = useState('');
+  const [dictionary, setDictionary] = useState(null);
+  const [error, setError] = useState(false);
+  const [retry, setRetry] = useState(0);
+  const [limit, setLimit] = useState(12);
   const isLanguage = mode === 'en' || mode === 'on';
-  const examples = mode === 'en' ? ['hello', 'my friend', 'where are you?'] : ['heill', 'vinr minn', 'hvar ertu?'];
-  const result = useMemo(() => isLanguage ? lookupNorse(mode, input) : null, [isLanguage, mode, input]);
+  useEffect(() => {
+    if (!isLanguage) return;
+    let active = true;
+    setError(false);
+    loadZoega().then(data => { if (active) setDictionary(data); }, () => { if (active) setError(true); });
+    return () => { active = false; };
+  }, [isLanguage, retry]);
+  const q = input.trim();
+  const phrase = useMemo(() => isLanguage ? lookupNorse(mode, input) : null, [isLanguage, mode, input]);
+  const entries = useMemo(() => isLanguage && dictionary && q ? dictionary.search(dictionary.entries, mode, q) : [], [isLanguage, dictionary, mode, q]);
   const runic = isLanguage ? '' : Array.from(input.toLowerCase(), c => (mode === 'elder' ? elder : younger)[c] ?? c).join('');
+  const examples = mode === 'en' ? ['mother', 'sword', 'where are you?'] : ['móðir', 'sverð', 'hvar ertu?'];
+  const setQuery = value => { setInput(value); setLimit(12); };
   return <Shell>
-    <Hero image={I.translator} eyebrow="LANGUAGE / TRANSLATOR" title="ENGLISH ↔" accent="OLD NORSE."
-      dek="Look up words and short phrases in either language, or switch to runic transliteration."/>
-    <section className="tool" aria-label="Old Norse lookup and rune converter">
+    <Hero image={I.translator} eyebrow="LANGUAGE / DICTIONARY" title="ENGLISH ↔" accent="OLD NORSE."
+      dek="Search a historical dictionary in either direction, or switch to the rune converter."/>
+    <section className="tool" aria-label="Old Norse dictionary and rune converter">
       <div className="tabs">
         {[['en','ENGLISH → OLD NORSE'],['on','OLD NORSE → ENGLISH'],['younger','YOUNGER FUTHARK'],['elder','ELDER FUTHARK']].map(([key, label]) =>
           <button type="button" key={key} aria-pressed={mode === key} className={mode === key ? 'active' : ''}
-            onClick={() => { if (mode !== key) { setMode(key); setInput(''); } }}>{label}</button>)}
+            onClick={() => { if (mode !== key) { setMode(key); setQuery(''); } }}>{label}</button>)}
       </div>
-      <p id="translator-help">{isLanguage ? 'Results appear as you type. This is a small dictionary for words and set phrases, not a sentence translator.' : 'Type text to convert supported letters into runes. This does not translate the words.'}</p>
-      {isLanguage && <div className="tabs" aria-label="Try an example">
-        {examples.map(example => <button type="button" key={example} onClick={() => setInput(example)}>{example}</button>)}
-      </div>}
-      <div className="cols">
-        <textarea aria-label="Text to translate or transliterate" aria-describedby="translator-help" value={input}
-          onChange={event => setInput(event.target.value)} placeholder={isLanguage ? 'Type a word or short phrase…' : 'Type letters to turn into runes…'}/>
-        <div aria-hidden="true">→</div>
-        <section role="status" aria-live="polite">
-          {!input.trim() ? <i>Your result appears here.</i> : !isLanguage ? runic : result.exact ? result.exact :
-            result.matches.length ? <div>
-              <b>Dictionary matches</b>
-              <p>These are separate entries, not a translation of the whole text.</p>
-              <ul>{result.matches.map(([word, meaning]) => <li key={word}><span>{word}: </span><b>{meaning}</b></li>)}</ul>
-              {!!result.missing.length && <p>Not in this dictionary: {result.missing.join(', ')}.</p>}
-            </div> : <i>No dictionary match. Try one of the examples or use the dictionary link below.</i>}
-        </section>
-      </div>
-      {isLanguage && <p>For more entries, see the University of Copenhagen’s <a href="https://onp.ku.dk/onp/onp.php?">Dictionary of Old Norse Prose</a>.</p>}
+      {isLanguage ? <div className="dictionary-search">
+        <p id="translator-help">Look up a word or short phrase. This is a dictionary, not a sentence translator.</p>
+        <label htmlFor="old-norse-query">{mode === 'en' ? 'English word or phrase' : 'Old Norse word or phrase'}</label>
+        <input id="old-norse-query" type="search" aria-describedby="translator-help"
+          value={input} autoComplete="off" autoCapitalize="none" spellCheck={false} maxLength={120}
+          onChange={event => setQuery(event.target.value)} placeholder={mode === 'en' ? 'Try mother' : 'Try móðir or modir'} />
+        <div className="dictionary-examples" aria-label="Try an example">
+          {examples.map(example => <button type="button" key={example} onClick={() => setQuery(example)}>{example}</button>)}
+        </div>
+        <div className="dictionary-results" aria-label="Dictionary results">
+          {q && phrase.exact && <p><strong>{phrase.exact}</strong> <small>· Quick lookup</small></p>}
+          <p role="status" aria-live="polite">
+            {error ? 'The full dictionary didn’t load.' : !dictionary ? 'Loading the dictionary…' :
+              !q ? dictionary.entries.length.toLocaleString('en-US') + ' entries available' :
+              entries.length ? entries.length.toLocaleString('en-US') + ' dictionary ' + (entries.length === 1 ? 'match' : 'matches') :
+              phrase.exact || phrase.matches.length ? 'No additional historical dictionary entries for the full search.' :
+              'No match. Try a single word or a different spelling.'}
+          </p>
+          {error && <button type="button" onClick={() => setRetry(i => i + 1)}>Retry dictionary download</button>}
+          {q && !phrase.exact && !entries.length && phrase.matches.length > 0 && <div>
+            <h2>Quick matches</h2><p>These are separate entries, not a translation of the whole text.</p>
+            <ul>{phrase.matches.map(([word, meaning]) => <li key={word}>{word}: <b>{meaning}</b></li>)}</ul>
+          </div>}
+          {entries.length > 0 && <dl className="dictionary-entries">
+            {entries.slice(0, limit).map((entry, i) => <div key={entry.word + ':' + i}>
+              <dt lang="non">{entry.word}</dt>
+              {entry.definitions.map((definition, j) => <dd key={j}>{definition}</dd>)}
+            </div>)}
+          </dl>}
+          {entries.length > limit && <button type="button" onClick={() => setLimit(n => n + 12)}>Show more entries</button>}
+        </div>
+        <p className="dictionary-source">From <a href="https://github.com/stscoundrel/old-icelandic-zoega">Geir T. Zoëga’s <i>A Concise Dictionary of Old Icelandic</i> (1910)</a>. English searches find words in the definitions. For modern scholarship and citations, see the University of Copenhagen’s <a href="https://onp.ku.dk/onp/onp.php?">Dictionary of Old Norse Prose</a>. <a href="/zoega-license.txt">Data license</a>.</p>
+      </div> : <>
+        <p id="translator-help">Type text to convert supported letters into runes. This does not translate words.</p>
+        <div className="cols">
+          <textarea aria-label="Text to transliterate" aria-describedby="translator-help" value={input}
+            onChange={event => setQuery(event.target.value)} placeholder="Type letters to turn into runes…"/>
+          <div aria-hidden="true">→</div>
+          <section role="status" aria-live="polite">{runic || <i>Your result appears here.</i>}</section>
+        </div>
+      </>}
     </section>
   </Shell>;
 }
