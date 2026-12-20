@@ -1,5 +1,6 @@
 import { yuleEssay, yulePath, youtubeUrl } from './yule-essay.js';
 import { yuleLadsEssay, yuleLadsPath } from './yule-lads-essay.js';
+import { yuleLadProfiles, yuleLadPath } from './yule-lad-profiles.js';
 import { readingTerms } from './reading-help.js';
 import React, {useState} from 'react';
 import './explore-features.css';
@@ -104,6 +105,7 @@ export function OathAndThorn() {
 }
 
 export function SocialHub(){const links=[
+  {href:yuleLadPath(yuleLadProfiles[8]),title:yuleLadProfiles[8].title,text:yuleLadProfiles[8].summary,tag:'FOLKLORE'},
   {href:yuleLadsPath,title:yuleLadsEssay.title,text:yuleLadsEssay.summary,tag:'FOLKLORE'},
   {href:yulePath,title:yuleEssay.title,text:yuleEssay.summary,tag:'HISTORY'},
   {href:'/discoveries/morstad-hoard',title:'The Mørstad treasure',text:'The silver hoard, rare Olav coin, and people behind the discovery.',tag:'ARCHAEOLOGY',image:coin},

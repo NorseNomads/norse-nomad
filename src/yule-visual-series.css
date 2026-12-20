@@ -1,0 +1,22 @@
+.yule-visual-gallery{margin:2.8rem auto;max-width:1200px;padding:0 .2rem;scroll-margin-top:5rem}
+.yule-visual-gallery h2{margin:0 0 .6rem}
+.yule-visual-gallery>p{margin:.35rem 0 1.25rem}
+.yule-lad-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1.4rem;margin:1.5rem 0}
+.yule-lad-card{display:block;min-width:0;color:inherit;text-decoration:none;overflow:hidden;background:rgba(120,150,185,.07);border-bottom:1px solid rgba(145,170,200,.35)}
+.yule-lad-card>img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:filter .2s}
+.yule-lad-card:hover>img{filter:brightness(1.13)}
+.yule-lad-card:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.yule-lad-card>div{padding:1rem 1.05rem .95rem}
+.yule-lad-card small{display:block;opacity:.82;font-size:.78rem;line-height:1.5;letter-spacing:.04em}
+.yule-lad-card h3{margin:.28rem 0 .48rem;font-size:1.35rem;line-height:1.2}
+.yule-lad-card span{font-size:.85rem;opacity:.85}
+.yule-lad-hero{margin:1.1rem auto 2rem;max-width:1200px}
+.yule-lad-hero img{width:100%;height:auto;display:block}
+.yule-lad-hero figcaption{font-size:.8rem;opacity:.8;padding:.55rem 0}
+.yule-lad-calendar{max-width:850px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:1.7rem auto 2.6rem;border-top:1px solid rgba(140,170,205,.45);border-bottom:1px solid rgba(140,170,205,.45)}
+.yule-lad-calendar>div{padding:1rem .75rem;background:rgba(100,140,180,.07)}
+.yule-lad-calendar small{display:block;font-size:.7rem;letter-spacing:.06em;margin-bottom:.4rem;opacity:.8}
+.yule-lad-calendar strong{display:block;font-size:1rem;overflow-wrap:anywhere}
+.yule-lad-reading{max-width:740px;margin:0 auto}
+.yule-lad-story>.yule-visual-gallery{max-width:900px}
+@media(max-width:570px){.yule-lad-calendar{grid-template-columns:1fr 1fr}.yule-lad-calendar>div:first-child{grid-column:1/-1}.yule-lad-grid{gap:1rem}.yule-visual-gallery{margin:2rem auto}}

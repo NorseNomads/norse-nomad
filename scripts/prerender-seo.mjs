@@ -5,6 +5,7 @@ import { odinJesusEssay } from '../src/odin-jesus-essay.js';
 import { allfatherEssay } from '../src/allfather-essay.js';
 import { yuleEssay, yulePath } from '../src/yule-essay.js';
 import { yuleLadsEssay, yuleLadsPath } from '../src/yule-lads-essay.js';
+import { yuleLadProfiles, yuleLadPath } from '../src/yule-lad-profiles.js';
 import { articles } from '../src/content.js';
 import { ancestryArticles } from '../src/ancestry.js';
 
@@ -20,6 +21,7 @@ const sitemap = await readFile(new URL('sitemap.xml', dist), 'utf8');
 
 const pages = {
   [yuleLadsPath]: [yuleLadsEssay.title, yuleLadsEssay.summary],
+  ...Object.fromEntries(yuleLadProfiles.map(p=>[yuleLadPath(p),[p.title,p.summary]])),
   [yulePath]: [yuleEssay.title, yuleEssay.summary],
   ['/blog/' + allfatherEssay.slug]: [allfatherEssay.title, allfatherEssay.summary],
   ['/blog/' + freyjaCats.slug]: [freyjaCats.title, freyjaCats.summary],
@@ -73,7 +75,7 @@ const articleLookup = new Map(articles.map(a => ['/' + a.category + '/' + a.slug
 const ancestryLookup = new Map(ancestryArticles.map(a => ['/ancestry/' + a.slug, a]));
 const humanTitle = segment => segment.split('-').map(s => s ? s[0].toUpperCase() + s.slice(1) : '').join(' ');
 const isArticle = path => /^\/(mythology|history|runes|sagas|ancestry|blog|folklore|myth-vs-fact|story-hall|books)\//.test(path);
-const blogCovers = new Map([yuleLadsEssay, yuleEssay, allfatherEssay, odinJesusEssay, freyjaCats].map(post => ['/blog/' + post.slug, post.cover]));
+const blogCovers = new Map([...yuleLadProfiles, yuleLadsEssay, yuleEssay, allfatherEssay, odinJesusEssay, freyjaCats].map(post => ['/blog/' + post.slug, post.cover]));
 const escapeHtml = value => String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function routeMetadata(path) {
@@ -95,7 +97,7 @@ function renderHtml(path) {
   const schema = article
     ? { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, url, publisher: { '@type': 'Organization', name: 'Norse Nomad', url: base + '/' } }
     : { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, url, isPartOf: { '@type': 'WebSite', name: 'Norse Nomad', url: base + '/' } };
-  const seasonalPost=path===yulePath?yuleEssay:path===yuleLadsPath?yuleLadsEssay:null;
+  const seasonalPost=path===yulePath?yuleEssay:path===yuleLadsPath?yuleLadsEssay:yuleLadProfiles.find(p=>yuleLadPath(p)===path);
   if (seasonalPost) Object.assign(schema,{datePublished:seasonalPost.date,author:{'@type':'Person',name:seasonalPost.author},image:coverUrl});
   const tags = [
     '<title>' + escapeHtml(title) + ' | Norse Nomad</title>',
