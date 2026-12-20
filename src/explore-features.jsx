@@ -1,3 +1,4 @@
+import { yuleEssay, yulePath, youtubeUrl } from './yule-essay.js';
 import { readingTerms } from './reading-help.js';
 import React, {useState} from 'react';
 import './explore-features.css';
@@ -6,7 +7,7 @@ export const featureRoutes = [
   {href:'/discoveries',title:'Latest Discoveries',summary:'Archaeological discoveries, real museum photographs, and the people behind the finds.',tag:'ARCHAEOLOGY'},
   {href:'/glossary',title:'Norse Glossary',summary:'Plain-language definitions of Norse terms, runic writing, and archaeological vocabulary.',tag:'REFERENCE'},
   {href:'/oath-and-thorn',title:'Oath & Thorn',summary:'Erin Carney’s Norse-inspired tabletop roleplaying game. Explore the setting and free playtest starter.',tag:'TABLETOP RPG'},
-  {href:'/social',title:'From Instagram & X',summary:'Find the Mørstad treasure story, Starlink review, certificates, and Norse Nomad shop.',tag:'SOCIAL LINKS'}
+  {href:'/social',title:'Social & YouTube',summary:'Find the Mørstad treasure story, Starlink review, certificates, and Norse Nomad shop.',tag:'SOCIAL LINKS'}
 ];
 const museumArticle='https://www.khm.uio.no/english/news/sensational-discovery-first-in-norway-since-1924.html';
 const museumPhotos='https://www.khm.uio.no/om/aktuelt/aktuelle-saker/sensasjon-forste-i-norge-siden-1924.html';
@@ -102,11 +103,12 @@ export function OathAndThorn() {
 }
 
 export function SocialHub(){const links=[
+  {href:yulePath,title:yuleEssay.title,text:yuleEssay.summary,tag:'HISTORY'},
   {href:'/discoveries/morstad-hoard',title:'The Mørstad treasure',text:'The silver hoard, rare Olav coin, and people behind the discovery.',tag:'ARCHAEOLOGY',image:coin},
   {href:'/starlink-review.html',title:'My Starlink Mini review',text:'My experience, speed-test context, and referral details. Terms apply.',tag:'NOMAD LIFE'},
   {href:'/choose-your-fate',title:'Earn your Norse Nomad certificate',text:'Follow the interactive story to earn your title and personalized certificate.',tag:'INTERACTIVE STORY'},
   {href:'/shop',title:'The Norse Nomad shop',text:'Browse digital guides and printed products, with checkout links on each collection.',tag:'SHOP'},
   {href:'/oath-and-thorn',title:'Try Oath & Thorn',text:'Explore the free Norse-inspired tabletop RPG playtest.',tag:'FREE PLAYTEST'},
   {href:'/discoveries',title:'More discoveries',text:'Real photographs and source-led archaeology stories.',tag:'EXPLORE'}
-];return <main className="feature-page social-feature"><PageHead kicker="FROM INSTAGRAM & X" title="You saw it. Find it here.">Stories, adventures, and products featured by Norse Nomad—all in one place.</PageHead><div className="social-hub-grid">{links.map(l=><a className={'social-hub-card'+(l.image?' social-hub-featured':'')} href={l.href} key={l.href}>{l.image&&<img src={l.image} width="1920" height="1081" alt="The Olav coin from the Mørstad Hoard."/>}<div><small>{l.tag}</small><h2>{l.title}</h2><p>{l.text}</p><b>TAKE A LOOK →</b></div></a>)}</div><p className="feature-footnote">Coin photo: Lill-Ann Chepstow-Lusty / Museum of Cultural History, University of Oslo.</p><div className="feature-actions"><a href="https://www.instagram.com/norsenomadviking/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://x.com/TheNorseNomad" target="_blank" rel="noopener noreferrer">X ↗</a></div></main>}
+];return <main className="feature-page social-feature"><PageHead kicker="FROM SOCIAL MEDIA & YOUTUBE" title="You saw it. Find it here.">Stories, adventures, and products featured by Norse Nomad—all in one place.</PageHead><div className="social-hub-grid">{links.map(l=><a className={'social-hub-card'+(l.image?' social-hub-featured':'')} href={l.href} key={l.href}>{l.image&&<img src={l.image} width="1920" height="1081" alt="The Olav coin from the Mørstad Hoard."/>}<div><small>{l.tag}</small><h2>{l.title}</h2><p>{l.text}</p><b>TAKE A LOOK →</b></div></a>)}</div><p className="feature-footnote">Coin photo: Lill-Ann Chepstow-Lusty / Museum of Cultural History, University of Oslo.</p><div className="feature-actions"><a href="https://www.instagram.com/norsenomadviking/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://x.com/TheNorseNomad" target="_blank" rel="noopener noreferrer">X ↗</a><a href={youtubeUrl} target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></main>}
 
