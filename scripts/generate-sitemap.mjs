@@ -1,7 +1,7 @@
 import { freyjaCats } from '../src/freyja-cats.js';
 import { odinJesusEssay } from '../src/odin-jesus-essay.js';
 import { allfatherEssay } from '../src/allfather-essay.js';
-import { yulePath, yuleEssay } from '../src/yule-essay.js';
+import { yulePath } from '../src/yule-essay.js';
 import { articles } from '../src/content.js';
 import { ancestryArticles } from '../src/ancestry.js';
 import { writeFile, mkdir } from 'node:fs/promises';
@@ -14,7 +14,7 @@ const staticPaths=['/discoveries','/glossary','/oath-and-thorn','/social','/disc
 const articlePaths=articles.map(a=>`/${a.category}/${a.slug}`);
 const ancestryPaths=ancestryArticles.map(a=>`/ancestry/${a.slug}`);
 const paths=[...staticPaths,...blogPaths,...folklorePaths,...mythFactPaths,...articlePaths,...ancestryPaths];
-const xml=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(p=>`  <url><loc>${base}${p}</loc>${p===yulePath?'<lastmod>'+yuleEssay.date+'</lastmod>':''}</url>`).join('\n')}\n</urlset>\n`;
+const xml=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(p=>`  <url><loc>${base}${p}</loc></url>`).join('\n')}\n</urlset>\n`;
 await mkdir(new URL('../public/',import.meta.url),{recursive:true});
 await writeFile(new URL('../public/sitemap.xml',import.meta.url),xml,'utf8');
 console.log(`Generated sitemap with ${paths.length} URLs.`);
