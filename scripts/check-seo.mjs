@@ -1,6 +1,7 @@
 import { readFile, access } from 'node:fs/promises';
 import { join } from 'node:path';
 import { yuleEssay, yulePath } from '../src/yule-essay.js';
+import { yuleLadsEssay, yuleLadsPath } from '../src/yule-lads-essay.js';
 
 const dist = new URL('../dist/', import.meta.url);
 const root = new URL('../', import.meta.url);
@@ -14,6 +15,7 @@ function check(condition, message) {
 }
 check(routes.includes('/') && routes.includes('/rune-reference'), 'sitemap missing homepage or rune reference');
 check(routes.includes(yulePath), 'Yule article missing from sitemap');
+check(routes.includes(yuleLadsPath), 'Yule Lads article missing from sitemap');
 check(new Set(routes).size === routes.length, 'duplicate sitemap URLs');
 
 for (const route of [...routes, '/search', '/thanks']) {
@@ -22,6 +24,7 @@ for (const route of [...routes, '/search', '/thanks']) {
   try { html = await readFile(new URL(file, dist), 'utf8'); }
   catch { throw Error('Missing prerendered page for ' + route + ': ' + file); }
 
+  if (route === yuleLadsPath) check(html.includes('"datePublished":"'+yuleLadsEssay.date+'"') && html.includes(yuleLadsEssay.cover.src), 'Yule Lads date or share image missing');
   if (route === yulePath) check(html.includes('"datePublished":"'+yuleEssay.date+'"') && html.includes('og:image'), 'Yule date or share image missing');
   const url = base + route;
   const canonicals = [...html.matchAll(/<link\b[^>]*\brel="canonical"[^>]*>/gi)];
