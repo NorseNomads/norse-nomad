@@ -3,6 +3,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { odinJesusEssay } from '../src/odin-jesus-essay.js';
 import { allfatherEssay } from '../src/allfather-essay.js';
+import { yuleEssay, yulePath } from '../src/yule-essay.js';
 import { articles } from '../src/content.js';
 import { ancestryArticles } from '../src/ancestry.js';
 
@@ -17,13 +18,14 @@ const homeHtml = await readFile(new URL('index.html', dist), 'utf8');
 const sitemap = await readFile(new URL('sitemap.xml', dist), 'utf8');
 
 const pages = {
+  [yulePath]: [yuleEssay.title, yuleEssay.summary],
   ['/blog/' + allfatherEssay.slug]: [allfatherEssay.title, allfatherEssay.summary],
   ['/blog/' + freyjaCats.slug]: [freyjaCats.title, freyjaCats.summary],
   ['/blog/' + odinJesusEssay.slug]: [odinJesusEssay.title, odinJesusEssay.summary],
   '/discoveries': ['Latest Discoveries', 'Archaeological discoveries, real museum photographs, and the people behind the finds.'],
   '/glossary': ['Norse Glossary', 'Plain-language definitions of Norse terms, runic writing, and archaeological vocabulary.'],
   '/oath-and-thorn': ['Oath & Thorn', 'Explore Erin Carney’s Norse-inspired tabletop roleplaying game and find the free playtest.'],
-  '/social': ['From Instagram & X', 'Find Norse Nomad stories, certificates, products, and the links featured on Instagram and X.'],
+  '/social': ['Social & YouTube', 'Find Norse Nomad stories, certificates, products, and links featured on Instagram, X, and YouTube.'],
   '/': ['Norse Nomad — Myth • History • Runes • Sagas', 'Explore Norse mythology, Viking-Age history, runes, sagas, language, archaeology, and the evidence behind the stories.'],
   '/viking-world': ['The Living Viking World — Skeldvik', 'Build and grow a Viking-inspired settlement, make meaningful choices, explore the fjord, and uncover a hidden mystery.'],
   '/mythology': ['Norse Mythology — Gods, Monsters, Magic & Ragnarök', 'Explore Norse gods, giants, dwarfs, monsters, magic, the afterlife, Yggdrasil, and Ragnarök.'],
@@ -69,7 +71,7 @@ const articleLookup = new Map(articles.map(a => ['/' + a.category + '/' + a.slug
 const ancestryLookup = new Map(ancestryArticles.map(a => ['/ancestry/' + a.slug, a]));
 const humanTitle = segment => segment.split('-').map(s => s ? s[0].toUpperCase() + s.slice(1) : '').join(' ');
 const isArticle = path => /^\/(mythology|history|runes|sagas|ancestry|blog|folklore|myth-vs-fact|story-hall|books)\//.test(path);
-const blogCovers = new Map([allfatherEssay, odinJesusEssay, freyjaCats].map(post => ['/blog/' + post.slug, post.cover]));
+const blogCovers = new Map([yuleEssay, allfatherEssay, odinJesusEssay, freyjaCats].map(post => ['/blog/' + post.slug, post.cover]));
 const escapeHtml = value => String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function routeMetadata(path) {
@@ -91,6 +93,7 @@ function renderHtml(path) {
   const schema = article
     ? { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, url, publisher: { '@type': 'Organization', name: 'Norse Nomad', url: base + '/' } }
     : { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, url, isPartOf: { '@type': 'WebSite', name: 'Norse Nomad', url: base + '/' } };
+  if (path === yulePath) Object.assign(schema,{datePublished:yuleEssay.date,author:{'@type':'Person',name:yuleEssay.author},image:coverUrl});
   const tags = [
     '<title>' + escapeHtml(title) + ' | Norse Nomad</title>',
     '<link rel="canonical" href="' + escapeHtml(url) + '">',

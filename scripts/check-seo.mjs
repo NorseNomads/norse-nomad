@@ -1,5 +1,6 @@
 import { readFile, access } from 'node:fs/promises';
 import { join } from 'node:path';
+import { yuleEssay, yulePath } from '../src/yule-essay.js';
 
 const dist = new URL('../dist/', import.meta.url);
 const root = new URL('../', import.meta.url);
@@ -12,6 +13,7 @@ function check(condition, message) {
   if (!condition) throw Error('SEO check failed: ' + message);
 }
 check(routes.includes('/') && routes.includes('/rune-reference'), 'sitemap missing homepage or rune reference');
+check(routes.includes(yulePath), 'Yule article missing from sitemap');
 check(new Set(routes).size === routes.length, 'duplicate sitemap URLs');
 
 for (const route of [...routes, '/search', '/thanks']) {
@@ -20,6 +22,7 @@ for (const route of [...routes, '/search', '/thanks']) {
   try { html = await readFile(new URL(file, dist), 'utf8'); }
   catch { throw Error('Missing prerendered page for ' + route + ': ' + file); }
 
+  if (route === yulePath) check(html.includes('"datePublished":"'+yuleEssay.date+'"') && html.includes('og:image'), 'Yule date or share image missing');
   const url = base + route;
   const canonicals = [...html.matchAll(/<link\b[^>]*\brel="canonical"[^>]*>/gi)];
   check(canonicals.length === 1, route + ' needs exactly one canonical');
@@ -40,4 +43,5 @@ check(!redirects, 'catch-all _redirects overrides route-specific HTML on Cloudfl
 const app = await readFile(join(root.pathname, 'src/main.jsx'), 'utf8');
 check((app.match(/https:\/\/www\.instagram\.com\/norsenomadviking\//g) || []).length >= 2, 'Instagram must appear in mobile menu and footer');
 check(app.includes('<a href="/rune-reference">Free Rune Chart</a>'), 'rune chart link must be extensionless');
+check(app.includes('href={youtubeUrl}') && app.includes('<LatestJournal/>'), 'YouTube or latest journal missing');
 console.log('SEO checks passed: ' + routes.length + ' sitemap URLs; mobile and desktop Instagram links; canonical, Open Graph, schema, index status and Cloudflare routing.');
