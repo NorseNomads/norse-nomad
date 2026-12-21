@@ -50,5 +50,5 @@ check(!redirects, 'catch-all _redirects overrides route-specific HTML on Cloudfl
 const app = await readFile(join(root.pathname, 'src/main.jsx'), 'utf8');
 check((app.match(/https:\/\/www\.instagram\.com\/norsenomadviking\//g) || []).length >= 2, 'Instagram must appear in mobile menu and footer');
 check(app.includes('<a href="/rune-reference">Free Rune Chart</a>'), 'rune chart link must be extensionless');
-check(app.includes('href={youtubeUrl}') && app.includes('<LatestJournal/>'), 'YouTube or latest journal missing');
+check(app.includes('href={youtubeUrl}') && app.includes('className="visual-lead" href={yuleLadsPath}'), 'YouTube or latest journal missing');
 console.log('SEO checks passed: ' + routes.length + ' sitemap URLs; mobile and desktop Instagram links; canonical, Open Graph, schema, index status and Cloudflare routing.');
