@@ -682,8 +682,8 @@ const visualCategories=[
 ];
 function Home(){const guide=nomadProducts.find(p=>p.id==='elder-futhark');const shirt=printedProducts.find(p=>p.title.startsWith('Mjolnir T-Shirt'));const poster=printedProducts.find(p=>p.title.startsWith('Cosmic Horror Lighthouse'));return <Shell><main className="visual-home">
  <section className="visual-front" aria-label="Welcome to Norse Nomad">
-  <div className="visual-hero" style={{backgroundImage:`linear-gradient(90deg,#071522e8 0%,#07152288 52%,#07152210 100%),url(${I.home})`}}>
-   <div className="visual-hero-copy"><h1>The Norse world<br/>awaits.</h1><p>Mythology, Viking history, ancient languages, and stories from beyond the firelight.</p><div className="visual-actions"><a className="visual-button" href="/mythology">Explore the myths</a><a className="visual-button secondary" href="/viking-world">Enter Skeldvik</a></div></div>
+  <div className="editorial-hero" style={{backgroundImage:`linear-gradient(90deg,#071522e8 0%,#07152288 52%,#07152210 100%),url(${I.home})`}}>
+   <div className="editorial-hero-copy"><h1>The Norse world<br/>awaits.</h1><p>Mythology, Viking history, ancient languages, and stories from beyond the firelight.</p><div className="visual-actions"><a className="visual-button" href="/mythology">Explore the myths</a><a className="visual-button secondary" href="/viking-world">Enter Skeldvik</a></div></div>
   </div>
   <a className="visual-lead" href={yuleLadsPath}><img src={yuleLadsEssay.cover.src} alt="" width={1440} height={810}/><div><small>From the Journal · Folklore</small><h2>{yuleLadsEssay.title}</h2><span>Read the story →</span></div></a>
  </section>
