@@ -31,6 +31,15 @@ test('every sitemap page renders content instead of an error or an accidental 40
       assert.match(html,/<h1\b/,path+' must have a page heading');
       assert.doesNotMatch(html,/<h1[^>]*>404<\/h1>|This page hit a loading error/,path+' must be a working content page');
       assert.equal((html.match(/<h1\b/g)||[]).length,1,path+' must have one main heading');
+      if(path==='/'||path===''){
+        assert.match(html,/norse-nomad-emblem\.webp/,'homepage uses the local brand artwork');
+        assert.match(html,/class="visual-lead" href="\/blog\/iceland-thirteen-yule-lads"><img/,'lead image links to its article');
+        assert.match(html,/href="\/viking-world" class="visual-experience"/,'interactive experience is prominently linked');
+        assert.ok(html.indexOf('visual-front') < html.indexOf('raven-dispatch'),'content precedes newsletter promotion');
+      }
+      if(path==='/mythology'){
+        assert.match(html,/class="visual-story-card" href="\/mythology\/odin-wanderer-king-seeker"><div class="visual-story-image"><img/,'mythology archive contains image-linked articles');
+      }
     }
     globalThis.location={pathname:'/missing-page-regression-check',search:'',href:'https://norsenomad.com/missing-page-regression-check'};
     assert.match(renderToString(createElement(App)),/<h1[^>]*>404<\/h1>/,'unknown pages still show a 404');
