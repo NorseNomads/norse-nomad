@@ -1,3 +1,4 @@
+import { livingTraditions, livingTitle, livingSummary } from '../src/living-traditions.js';
 import { freyjaCats } from '../src/freyja-cats.js';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
@@ -20,6 +21,8 @@ const homeHtml = await readFile(new URL('index.html', dist), 'utf8');
 const sitemap = await readFile(new URL('sitemap.xml', dist), 'utf8');
 
 const pages = {
+  '/living-traditions': [livingTitle,livingSummary],
+  ...Object.fromEntries(livingTraditions.map(a=>['/blog/'+a.slug,[a.title,a.summary]])),
   [yuleLadsPath]: [yuleLadsEssay.title, yuleLadsEssay.summary],
   ...Object.fromEntries(yuleLadProfiles.map(p=>[yuleLadPath(p),[p.title,p.summary]])),
   [yulePath]: [yuleEssay.title, yuleEssay.summary],
@@ -76,7 +79,7 @@ const articleLookup = new Map(articles.map(a => ['/' + a.category + '/' + a.slug
 const ancestryLookup = new Map(ancestryArticles.map(a => ['/ancestry/' + a.slug, a]));
 const humanTitle = segment => segment.split('-').map(s => s ? s[0].toUpperCase() + s.slice(1) : '').join(' ');
 const isArticle = path => /^\/(mythology|history|runes|sagas|ancestry|blog|folklore|myth-vs-fact|story-hall|books)\//.test(path);
-const blogCovers = new Map([...yuleLadProfiles, yuleLadsEssay, yuleEssay, allfatherEssay, odinJesusEssay, freyjaCats].map(post => ['/blog/' + post.slug, post.cover]));
+const blogCovers = new Map([...livingTraditions,...yuleLadProfiles, yuleLadsEssay, yuleEssay, allfatherEssay, odinJesusEssay, freyjaCats].map(post => ['/blog/' + post.slug, post.cover]));
 const escapeHtml = value => String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function routeMetadata(path) {
@@ -98,7 +101,7 @@ function renderHtml(path) {
   const schema = article
     ? { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, url, publisher: { '@type': 'Organization', name: 'Norse Nomad', url: base + '/' } }
     : { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, url, isPartOf: { '@type': 'WebSite', name: 'Norse Nomad', url: base + '/' } };
-  const seasonalPost=path===yulePath?yuleEssay:path===yuleLadsPath?yuleLadsEssay:yuleLadProfiles.find(p=>yuleLadPath(p)===path);
+  const seasonalPost=livingTraditions.find(a=>path==='/blog/'+a.slug)|| (path===yulePath?yuleEssay:path===yuleLadsPath?yuleLadsEssay:yuleLadProfiles.find(p=>yuleLadPath(p)===path));
   if (seasonalPost) Object.assign(schema,{datePublished:seasonalPost.date,author:{'@type':'Person',name:seasonalPost.author},image:coverUrl});
   const tags = [
     '<title>' + escapeHtml(title) + ' | Norse Nomad</title>',

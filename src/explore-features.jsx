@@ -1,3 +1,4 @@
+import { livingTraditions } from './living-traditions.js';
 import { yuleEssay, yulePath, youtubeUrl } from './yule-essay.js';
 import { yuleLadsEssay, yuleLadsPath } from './yule-lads-essay.js';
 import { yuleLadProfiles, yuleLadPath } from './yule-lad-profiles.js';
@@ -105,6 +106,7 @@ export function OathAndThorn() {
 }
 
 export function SocialHub(){const links=[
+  ...livingTraditions.map(a=>({href:'/blog/'+a.slug,title:a.title,text:a.summary,tag:'LIVING TRADITIONS'})),
   {href:yuleLadPath(yuleLadProfiles[8]),title:yuleLadProfiles[8].title,text:yuleLadProfiles[8].summary,tag:'FOLKLORE'},
   {href:yuleLadsPath,title:yuleLadsEssay.title,text:yuleLadsEssay.summary,tag:'FOLKLORE'},
   {href:yulePath,title:yuleEssay.title,text:yuleEssay.summary,tag:'HISTORY'},

@@ -1,3 +1,4 @@
+import { livingTraditions } from '../src/living-traditions.js';
 import { freyjaCats } from '../src/freyja-cats.js';
 import { odinJesusEssay } from '../src/odin-jesus-essay.js';
 import { allfatherEssay } from '../src/allfather-essay.js';
@@ -10,9 +11,9 @@ import { writeFile, mkdir } from 'node:fs/promises';
 
 const base='https://norsenomad.com';
 const folklorePaths=['/folklore',...['/folklore/draugr-restless-dead','/folklore/mara-night-rider','/folklore/nokken-water-spirit','/folklore/huldra-hidden-woman','/folklore/myling-unquiet-child','/folklore/trolls-beyond-the-firelight']];
-const blogPaths=[yuleLadsPath,...yuleLadProfiles.map(yuleLadPath),yulePath,'/blog/' + allfatherEssay.slug,'/blog/' + freyjaCats.slug,'/blog/' + odinJesusEssay.slug,'/blog/who-were-the-vikings','/blog/runes-are-writing','/blog/nine-worlds','/blog/vinland'];
+const blogPaths=[...livingTraditions.map(a=>'/blog/'+a.slug),yuleLadsPath,...yuleLadProfiles.map(yuleLadPath),yulePath,'/blog/' + allfatherEssay.slug,'/blog/' + freyjaCats.slug,'/blog/' + odinJesusEssay.slug,'/blog/who-were-the-vikings','/blog/runes-are-writing','/blog/nine-worlds','/blog/vinland'];
 const mythFactPaths=['/myth-vs-fact',...['/myth-vs-fact/horned-helmets','/myth-vs-fact/everyone-was-a-viking','/myth-vs-fact/valhalla-was-viking-heaven','/myth-vs-fact/berserkers-were-invincible','/myth-vs-fact/blood-eagle','/myth-vs-fact/runes-were-mainly-magic','/myth-vs-fact/shieldmaidens-were-common-armies','/myth-vs-fact/vikings-were-dirty','/myth-vs-fact/vikings-only-raided','/myth-vs-fact/one-viking-nation','/myth-vs-fact/fixed-nine-worlds-map','/myth-vs-fact/loki-was-the-norse-devil']];
-const staticPaths=['/discoveries','/glossary','/oath-and-thorn','/social','/media','/discoveries/morstad-hoard','/rune-reference','/viking-world','/','/quiz','/choose-your-fate','/story-hall','/story-hall/the-third-oar','/story-hall/the-mound-that-breathed','/story-hall/the-woman-in-the-fog','/timeline','/atlas','/names','/submissions','/explore','/ancestry','/mythology','/history','/runes','/sagas','/translator','/books','/books/best-norse-mythology-books-for-beginners','/books/advanced-norse-mythology-books','/books/best-books-on-runes','/books/best-saga-translations','/books/best-viking-age-history-books','/books/reviews','/blog','/shop','/about','/hire-me','/contact','/sources','/privacy','/terms'];
+const staticPaths=['/living-traditions','/discoveries','/glossary','/oath-and-thorn','/social','/media','/discoveries/morstad-hoard','/rune-reference','/viking-world','/','/quiz','/choose-your-fate','/story-hall','/story-hall/the-third-oar','/story-hall/the-mound-that-breathed','/story-hall/the-woman-in-the-fog','/timeline','/atlas','/names','/submissions','/explore','/ancestry','/mythology','/history','/runes','/sagas','/translator','/books','/books/best-norse-mythology-books-for-beginners','/books/advanced-norse-mythology-books','/books/best-books-on-runes','/books/best-saga-translations','/books/best-viking-age-history-books','/books/reviews','/blog','/shop','/about','/hire-me','/contact','/sources','/privacy','/terms'];
 const articlePaths=articles.map(a=>`/${a.category}/${a.slug}`);
 const ancestryPaths=ancestryArticles.map(a=>`/ancestry/${a.slug}`);
 const paths=[...staticPaths,...blogPaths,...folklorePaths,...mythFactPaths,...articlePaths,...ancestryPaths];
