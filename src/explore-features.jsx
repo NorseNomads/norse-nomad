@@ -1,4 +1,5 @@
 import { livingTraditions } from './living-traditions.js';
+import printedProducts from './printed-products.json';
 import { holidayStories } from './holiday-stories.js';
 import { yuleEssay, yulePath, youtubeUrl } from './yule-essay.js';
 import { yuleLadsEssay, yuleLadsPath } from './yule-lads-essay.js';
@@ -11,7 +12,7 @@ export const featureRoutes = [
   {href:'/discoveries',title:'Latest Discoveries',summary:'Archaeological discoveries, real museum photographs, and the people behind the finds.',tag:'ARCHAEOLOGY'},
   {href:'/glossary',title:'Norse Glossary',summary:'Plain-language definitions of Norse terms, runic writing, and archaeological vocabulary.',tag:'REFERENCE'},
   {href:'/oath-and-thorn',title:'Oath & Thorn',summary:'Erin Carney’s Norse-inspired tabletop roleplaying game. Explore the setting and free playtest starter.',tag:'TABLETOP RPG'},
-  {href:'/social',title:'Social & YouTube',summary:'Find the Mørstad treasure story, Starlink review, certificates, and Norse Nomad shop.',tag:'SOCIAL LINKS'}
+  {href:'/social',title:'Social & YouTube',summary:'Find the latest Norse Nomad stories, all thirteen Yule Lads, the 2027 calendar, tools, gifts and our free newsletter.',tag:'SOCIAL LINKS'}
 ];
 const museumArticle='https://www.khm.uio.no/english/news/sensational-discovery-first-in-norway-since-1924.html';
 const museumPhotos='https://www.khm.uio.no/om/aktuelt/aktuelle-saker/sensasjon-forste-i-norge-siden-1924.html';
@@ -106,18 +107,21 @@ export function OathAndThorn() {
   );
 }
 
-export function SocialHub(){const links=[
+export function SocialHub(){const calendar=printedProducts.find(p=>p.id==='6b2a0f0707e60b53c104df23');const links=[
+  ...(calendar?[{href:calendar.href,title:'2027 Yule Lads Wall Calendar',text:'All thirteen mischievous Icelandic Christmas visitors in one illustrated calendar. $24.99 USD plus shipping.',tag:'FEATURED · NORSE NOMAD SHOP',image:calendar.cover,alt:'Cover of the illustrated Norse Nomad 2027 Yule Lads wall calendar',width:400,height:400,cta:'SHOP THE CALENDAR ↗',calendar:true}]:[]),
+  {href:yuleLadsPath,title:yuleLadsEssay.title,text:yuleLadsEssay.summary,tag:'ILLUSTRATED FOLKLORE',cta:'MEET ALL THIRTEEN →'},
   ...livingTraditions.map(a=>({href:'/blog/'+a.slug,title:a.title,text:a.summary,tag:'LIVING TRADITIONS'})),
   ...holidayStories.map(a=>({href:'/blog/'+a.slug,title:a.title,text:a.summary,tag:a.category})),
-  {href:yuleLadPath(yuleLadProfiles[8]),title:yuleLadProfiles[8].title,text:yuleLadProfiles[8].summary,tag:'FOLKLORE'},
-  {href:yuleLadsPath,title:yuleLadsEssay.title,text:yuleLadsEssay.summary,tag:'FOLKLORE'},
+  ...yuleLadProfiles.slice(-5).reverse().map(p=>({href:yuleLadPath(p),title:p.title,text:p.summary,tag:'FOLKLORE'})),
   {href:yulePath,title:yuleEssay.title,text:yuleEssay.summary,tag:'HISTORY'},
   {href:'/discoveries/morstad-hoard',title:'The Mørstad treasure',text:'The silver hoard, rare Olav coin, and people behind the discovery.',tag:'ARCHAEOLOGY',image:coin},
   {href:'/starlink-review.html',title:'My Starlink Mini review',text:'My experience, speed-test context, and referral details. Terms apply.',tag:'NOMAD LIFE'},
   {href:'/choose-your-fate',title:'Earn your Norse Nomad certificate',text:'Follow the interactive story to earn your title and personalized certificate.',tag:'INTERACTIVE STORY'},
-  {href:'/shop',title:'The Norse Nomad shop',text:'Browse digital guides and printed products, with checkout links on each collection.',tag:'SHOP'},
+  {href:'/shop#printed-products',title:'Printed gifts & artwork',text:'Browse original illustrated calendars, shirts, mugs and posters.',tag:'SHOP',cta:'EXPLORE PRINTED PRODUCTS →'},
+  {href:'/shop#digital-downloads',title:'Digital guides & journals',text:'Printable rune guides, mythology, writing kits and journals.',tag:'SHOP',cta:'EXPLORE DIGITAL DOWNLOADS →'},
+  {href:'/translator',title:'Free Old Norse translator & rune converter',text:'Search the historical dictionary or transliterate letters into runes.',tag:'FREE TOOL'},
   {href:'/oath-and-thorn',title:'Try Oath & Thorn',text:'Explore the free Norse-inspired tabletop RPG playtest.',tag:'FREE PLAYTEST'},
   {href:'/discoveries',title:'More discoveries',text:'Real photographs and source-led archaeology stories.',tag:'EXPLORE'}
-];return <main className="feature-page social-feature"><PageHead kicker="FROM SOCIAL MEDIA & YOUTUBE" title="You saw it. Find it here.">Stories, adventures, and products featured by Norse Nomad—all in one place.</PageHead><div className="social-hub-grid">{links.map(l=><a className={'social-hub-card'+(l.image?' social-hub-featured':'')} href={l.href} key={l.href}>{l.image&&<img src={l.image} width="1920" height="1081" alt="The Olav coin from the Mørstad Hoard."/>}<div><small>{l.tag}</small><h2>{l.title}</h2><p>{l.text}</p><b>TAKE A LOOK →</b></div></a>)}</div><p className="feature-footnote">Coin photo: Lill-Ann Chepstow-Lusty / Museum of Cultural History, University of Oslo.</p><div className="feature-actions"><a href="https://www.instagram.com/norsenomadviking/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://x.com/TheNorseNomad" target="_blank" rel="noopener noreferrer">X ↗</a><a href={youtubeUrl} target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></main>}
+];return <main className="feature-page social-feature"><PageHead kicker="FROM SOCIAL MEDIA & YOUTUBE" title="You saw it. Find it here.">Stories, adventures, and products featured by Norse Nomad—all in one place.</PageHead><nav className="feature-actions social-hub-quicklinks" aria-label="Quick links"><a href={yuleLadsPath}>Meet the Yule Lads</a><a href="/shop#printed-products">Shop printed gifts</a><a href="/shop#digital-downloads">Digital guides</a><a href="#raven-dispatch">Free newsletter</a></nav><div className="social-hub-grid">{links.map(l=><a className={'social-hub-card'+(l.image?' social-hub-featured':'')+(l.calendar?' social-hub-calendar':'')} href={l.href} key={l.href}>{l.image&&<img src={l.image} width={l.width||1920} height={l.height||1081} alt={l.alt||"The Olav coin from the Mørstad Hoard."} loading={l.calendar?"eager":"lazy"}/>}<div><small>{l.tag}</small><h2>{l.title}</h2><p>{l.text}</p><b>{l.cta||"TAKE A LOOK →"}</b></div></a>)}</div><p className="feature-footnote">Coin photo: Lill-Ann Chepstow-Lusty / Museum of Cultural History, University of Oslo.</p><div className="feature-actions"><a href="https://www.instagram.com/norsenomadviking/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://x.com/TheNorseNomad" target="_blank" rel="noopener noreferrer">X ↗</a><a href={youtubeUrl} target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></main>}
 
 

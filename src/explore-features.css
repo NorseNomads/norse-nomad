@@ -34,3 +34,5 @@
   .oath-art-grid { grid-template-columns: 1fr; }
   .oath-feature .oath-cover img { max-width: 245px; }
 }
+
+.social-hub-quicklinks{margin:-10px 0 24px;gap:10px}.social-hub-quicklinks a{display:inline-block;border:1px solid #52758f;padding:10px 14px;border-radius:5px;text-decoration:none}.social-hub-quicklinks a:hover{background:#20445d}.social-hub-calendar img{height:auto;max-height:350px;aspect-ratio:1/1;object-fit:contain}.social-hub-calendar small{color:#cee5f5}
