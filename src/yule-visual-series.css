@@ -25,3 +25,18 @@
 .yule-lad-story .yule-lad-hero{margin-top:.5rem;margin-bottom:.9rem}
 .yule-lad-story .magazine-article-heading{padding-top:0;margin-top:0}
 .yule-lad-story .magazine-article-heading h1{font-size:clamp(2rem,4.5vw,3.8rem);line-height:1.08}
+
+/* A single, related merchandise feature on the Yule gallery and character stories. */
+.yule-calendar-offer{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);align-items:center;gap:1.3rem;margin:1.25rem 0 1.8rem;padding:1rem;background:#142539;color:#f5f0e5;border:1px solid #7390ac;border-radius:4px;box-sizing:border-box}
+.yule-calendar-offer-art{display:block;background:#fff;border-radius:3px;overflow:hidden}
+.yule-calendar-offer-art img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.yule-calendar-offer div{min-width:0}
+.yule-calendar-offer small{font-size:.72rem;letter-spacing:.1em;color:#d5bd89;font-weight:700}
+.yule-calendar-offer h3{font-size:clamp(1.25rem,2.7vw,1.8rem);line-height:1.15;margin:.4rem 0 .5rem;color:inherit}
+.yule-calendar-offer p{font-size:.96rem;line-height:1.5;margin:0 0 .7rem;color:inherit}
+.yule-calendar-offer strong{display:block;font-size:1.2rem;margin:.15rem 0 .7rem;color:#fff}
+.yule-calendar-offer strong span{font-size:.78rem;font-weight:400;color:#ccd6df}
+.yule-calendar-shop-link{display:inline-block;padding:.7rem 1.05rem;background:#d5bd89;color:#142539!important;font-weight:700;text-decoration:none;border-radius:2px}
+.yule-calendar-shop-link:focus-visible,.yule-calendar-offer-art:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.yule-calendar-story-offer{max-width:740px;margin:auto}
+@media(max-width:520px){.yule-calendar-offer{grid-template-columns:1fr;gap:.8rem;padding:.85rem}.yule-calendar-offer-art{max-width:235px;margin:0 auto;width:100%}.yule-calendar-shop-link{display:block;text-align:center}}
