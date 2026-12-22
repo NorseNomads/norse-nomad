@@ -1,4 +1,5 @@
 import { livingTraditions } from './living-traditions.js';
+import { holidayStories } from './holiday-stories.js';
 import { yuleEssay, yulePath, youtubeUrl } from './yule-essay.js';
 import { yuleLadsEssay, yuleLadsPath } from './yule-lads-essay.js';
 import { yuleLadProfiles, yuleLadPath } from './yule-lad-profiles.js';
@@ -107,6 +108,7 @@ export function OathAndThorn() {
 
 export function SocialHub(){const links=[
   ...livingTraditions.map(a=>({href:'/blog/'+a.slug,title:a.title,text:a.summary,tag:'LIVING TRADITIONS'})),
+  ...holidayStories.map(a=>({href:'/blog/'+a.slug,title:a.title,text:a.summary,tag:a.category})),
   {href:yuleLadPath(yuleLadProfiles[8]),title:yuleLadProfiles[8].title,text:yuleLadProfiles[8].summary,tag:'FOLKLORE'},
   {href:yuleLadsPath,title:yuleLadsEssay.title,text:yuleLadsEssay.summary,tag:'FOLKLORE'},
   {href:yulePath,title:yuleEssay.title,text:yuleEssay.summary,tag:'HISTORY'},
@@ -117,4 +119,5 @@ export function SocialHub(){const links=[
   {href:'/oath-and-thorn',title:'Try Oath & Thorn',text:'Explore the free Norse-inspired tabletop RPG playtest.',tag:'FREE PLAYTEST'},
   {href:'/discoveries',title:'More discoveries',text:'Real photographs and source-led archaeology stories.',tag:'EXPLORE'}
 ];return <main className="feature-page social-feature"><PageHead kicker="FROM SOCIAL MEDIA & YOUTUBE" title="You saw it. Find it here.">Stories, adventures, and products featured by Norse Nomad—all in one place.</PageHead><div className="social-hub-grid">{links.map(l=><a className={'social-hub-card'+(l.image?' social-hub-featured':'')} href={l.href} key={l.href}>{l.image&&<img src={l.image} width="1920" height="1081" alt="The Olav coin from the Mørstad Hoard."/>}<div><small>{l.tag}</small><h2>{l.title}</h2><p>{l.text}</p><b>TAKE A LOOK →</b></div></a>)}</div><p className="feature-footnote">Coin photo: Lill-Ann Chepstow-Lusty / Museum of Cultural History, University of Oslo.</p><div className="feature-actions"><a href="https://www.instagram.com/norsenomadviking/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://x.com/TheNorseNomad" target="_blank" rel="noopener noreferrer">X ↗</a><a href={youtubeUrl} target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></main>}
+
 

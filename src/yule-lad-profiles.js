@@ -516,5 +516,232 @@ export const yuleLadProfiles = [
       ]
     ]
   }
+,
+  {
+    "id": "window-peeper",
+    "slug": "yule-lad-window-peeper",
+    "name": "Gluggagægir",
+    "english": "Window Peeper",
+    "order": 10,
+    "arrival": "December 21",
+    "departure": "January 3",
+    "title": "Window Peeper: The Yule Lad Watching Through the Glass",
+    "summary": "The tenth Yule Lad studies the contents of your home from outside before deciding what to steal.",
+    "author": "Erin James Carney",
+    "date": "2026-12-22",
+    "displayDate": "December 22, 2026",
+    "cover": {
+      "src": "/images/journal/yule-lads/window-peeper.webp",
+      "width": 1440,
+      "height": 810,
+      "alt": "A mischievous folklore troll peering through a frost-edged window into an Icelandic farmhouse."
+    },
+    "sections": [
+      {
+        "heading": "",
+        "paragraphs": [
+          "Imagine looking up from supper and catching a face in the window. It disappears before you can get a good look at it. That's Gluggagægir, the tenth of Iceland's thirteen Yule Lads. December 21 is his arrival date in the familiar modern calendar.",
+          "Unlike Door Slammer, he tries not to make any noise. His talent is looking. He peers inside for something he might be able to carry off later. You may have no idea which of your belongings has caught his eye."
+        ]
+      },
+      {
+        "heading": "Why a window?",
+        "paragraphs": [
+          "A window in a winter farmhouse marks a hard boundary: cold, snow and darkness outside; warmth, food and belongings inside. It's a great setting for a folk story because the visitor can see the household before anyone sees him.",
+          "The old prank has survived even as the character has become part of a friendlier Christmas ritual. These days he may leave something in a child's shoe rather than take something from the house."
+        ]
+      },
+      {
+        "heading": "The story behind the calendar",
+        "paragraphs": [
+          "The dates belong to Icelandic Christmas folklore, not a demonstrable Viking-Age rite. In the familiar thirteen-Lad calendar, Window Peeper follows Sausage Swiper and heads home on January 3. Jóhannes úr Kötlum's 1932 poetry collection Jólin koma helped establish the versions readers recognize today."
+        ]
+      }
+    ],
+    "refs": [
+      [
+        "National and University Library of Iceland — Jólin koma",
+        "https://landsbokasafn.is/en/yule-lads-jolin-koma/"
+      ],
+      [
+        "Visit Iceland — Meet the Icelandic Yule Troll Family",
+        "https://www.visiticeland.com/article/meet-the-icelandic-yule-troll-family/"
+      ],
+      [
+        "Visit Reykjavík — Thirteen Footsteps in the Snow",
+        "https://visitreykjavik.is/thirteen-footsteps-snow-story-icelands-yule-lads"
+      ]
+    ]
+  },
+  {
+    "id": "door-sniffer",
+    "slug": "yule-lad-door-sniffer",
+    "name": "Gáttaþefur",
+    "english": "Door Sniffer",
+    "order": 11,
+    "arrival": "December 22",
+    "departure": "January 4",
+    "title": "Door Sniffer: The Yule Lad Who Can Smell Supper Through the Door",
+    "summary": "The eleventh Yule Lad follows the scent of Christmas bread wherever his enormous nose leads.",
+    "author": "Erin James Carney",
+    "date": "2026-12-22",
+    "displayDate": "December 22, 2026",
+    "cover": {
+      "src": "/images/journal/yule-lads/door-sniffer.webp",
+      "width": 1440,
+      "height": 810,
+      "alt": "A long-nosed folklore troll sniffing the warm doorway of a snowy Icelandic farmhouse."
+    },
+    "sections": [
+      {
+        "heading": "",
+        "paragraphs": [
+          "If you're baking tonight, keep an eye on the doorway. Gáttaþefur arrives on December 22, and the poor fellow has a nose that is almost impossible to ignore. It also happens to be his greatest asset.",
+          "Many of the Lads steal food directly from bowls and pans. Door Sniffer approaches food like a detective. He can follow the aroma to a house and, in familiar accounts, is particularly fond of leaf bread."
+        ]
+      },
+      {
+        "heading": "The bread he is looking for",
+        "paragraphs": [
+          "Laufabrauð is a thin, decorated Icelandic bread associated with Christmas. Its intricate cut designs make it distinctive long before the finished bread reaches the table. A household making it is an excellent setting for a story about someone who can't resist the smell.",
+          "That's part of the charm of these figures. People could recognize the work and food behind a character's absurd obsession; the supernatural part was the enormous nose and the mysterious visitor."
+        ]
+      },
+      {
+        "heading": "An Icelandic visitor, not evidence of ancient worship",
+        "paragraphs": [
+          "The familiar December schedule was popularized in twentieth-century Icelandic Christmas culture, drawing on older traditions. Door Sniffer comes after Window Peeper and leaves on January 4. The following evening belongs to Meat Hook."
+        ]
+      }
+    ],
+    "refs": [
+      [
+        "National and University Library of Iceland — Jólin koma",
+        "https://landsbokasafn.is/en/yule-lads-jolin-koma/"
+      ],
+      [
+        "Visit Iceland — Meet the Icelandic Yule Troll Family",
+        "https://www.visiticeland.com/article/meet-the-icelandic-yule-troll-family/"
+      ],
+      [
+        "Visit Reykjavík — Thirteen Footsteps in the Snow",
+        "https://visitreykjavik.is/thirteen-footsteps-snow-story-icelands-yule-lads"
+      ]
+    ]
+  },
+  {
+    "id": "meat-hook",
+    "slug": "yule-lad-meat-hook",
+    "name": "Ketkrókur",
+    "english": "Meat Hook",
+    "order": 12,
+    "arrival": "December 23",
+    "departure": "January 5",
+    "title": "Meat Hook: The Yule Lad Who Steals Christmas Dinner",
+    "summary": "Iceland's twelfth Yule Lad uses a hook to help himself to meat that was meant for the household.",
+    "author": "Erin James Carney",
+    "date": "2026-12-22",
+    "displayDate": "December 22, 2026",
+    "cover": {
+      "src": "/images/journal/yule-lads/meat-hook.webp",
+      "width": 1440,
+      "height": 810,
+      "alt": "A grizzled folklore troll holding a long hooked pole close to a snowy farmhouse smoke vent and smoked meat."
+    },
+    "sections": [
+      {
+        "heading": "",
+        "paragraphs": [
+          "The day before Christmas Eve, you might be forgiven for thinking the worst of the Yule Lads' food thefts is over. Then Ketkrókur arrives with a hook.",
+          "Unlike his brother Sausage Swiper, who hides in rafters, Meat Hook has a tool for reaching food that would otherwise be out of his grasp. Familiar tellings have him fishing for meat around the chimney or through openings into the house."
+        ]
+      },
+      {
+        "heading": "A thief with a practical tool",
+        "paragraphs": [
+          "A hook isn't magical in itself. It's useful because meat might be hung somewhere a person couldn't reach from below or stored out of the way. The joke depends on recognizable domestic arrangements: somebody has put effort into preparing food, and the troll turns those precautions against them.",
+          "A winter household could hardly laugh off losing an entire store of meat, but as folklore the character exaggerates the small daily possibility that someone might steal supper before it's served."
+        ]
+      },
+      {
+        "heading": "One night left",
+        "paragraphs": [
+          "Ketkrókur is the penultimate visitor. In the modern Icelandic sequence he arrives December 23, departs January 5, and leaves only Candle Beggar behind. The story survives as part of an Icelandic Christmas tradition, not a verified Viking-Age ceremony."
+        ]
+      }
+    ],
+    "refs": [
+      [
+        "National and University Library of Iceland — Jólin koma",
+        "https://landsbokasafn.is/en/yule-lads-jolin-koma/"
+      ],
+      [
+        "Visit Iceland — Meet the Icelandic Yule Troll Family",
+        "https://www.visiticeland.com/article/meet-the-icelandic-yule-troll-family/"
+      ],
+      [
+        "Visit Reykjavík — Thirteen Footsteps in the Snow",
+        "https://visitreykjavik.is/thirteen-footsteps-snow-story-icelands-yule-lads"
+      ]
+    ]
+  },
+  {
+    "id": "candle-beggar",
+    "slug": "yule-lad-candle-beggar",
+    "name": "Kertasníkir",
+    "english": "Candle Beggar",
+    "order": 13,
+    "arrival": "December 24",
+    "departure": "January 6",
+    "title": "Candle Beggar: The Last Yule Lad to Arrive and Leave",
+    "summary": "The thirteenth and final Yule Lad wants candles, which were once commonly made from edible animal fat.",
+    "author": "Erin James Carney",
+    "date": "2026-12-22",
+    "displayDate": "December 22, 2026",
+    "cover": {
+      "src": "/images/journal/yule-lads/candle-beggar.webp",
+      "width": 1440,
+      "height": 810,
+      "alt": "An impish folklore troll slipping an unlit tallow candle from a wooden table in a candlelit Icelandic farmhouse."
+    },
+    "sections": [
+      {
+        "heading": "",
+        "paragraphs": [
+          "Christmas Eve brings the last of the thirteen Icelandic visitors. Kertasníkir doesn't want to steal a spoon, sausage or bowl of skyr. He's after a candle.",
+          "That may seem ridiculous if you picture a modern scented paraffin candle. Historically, however, candles could be made of tallow, rendered animal fat. To the hungry figure in the old story, that material could be food."
+        ]
+      },
+      {
+        "heading": "Light at the darkest point of the year",
+        "paragraphs": [
+          "In a winter farmhouse a candle was a valuable source of light. The temperature, weather and long darkness made the contrast between the flame and the cold outdoors especially vivid. The theft matters for reasons beyond a troll's appetite.",
+          "It's a fitting final character: the festive season is full of light, and the last mischievous visitor wants to steal some of it."
+        ]
+      },
+      {
+        "heading": "When Christmas finally ends",
+        "paragraphs": [
+          "With Candle Beggar's arrival, all thirteen are in town. The brothers start leaving on December 25 in their original order. He is the last to depart on January 6, the Icelandic Þrettándinn, when the Christmas season traditionally concludes.",
+          "The calendar is part of modern Icelandic folklore and Christmas customs. It should not be mistaken for a precisely documented set of Viking-Age Yule observances."
+        ]
+      }
+    ],
+    "refs": [
+      [
+        "National and University Library of Iceland — Jólin koma",
+        "https://landsbokasafn.is/en/yule-lads-jolin-koma/"
+      ],
+      [
+        "Visit Iceland — Meet the Icelandic Yule Troll Family",
+        "https://www.visiticeland.com/article/meet-the-icelandic-yule-troll-family/"
+      ],
+      [
+        "Visit Reykjavík — Thirteen Footsteps in the Snow",
+        "https://visitreykjavik.is/thirteen-footsteps-snow-story-icelands-yule-lads"
+      ]
+    ]
+  }
 ];
 export const yuleLadPath = profile => '/blog/' + profile.slug;
+
