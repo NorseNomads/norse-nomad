@@ -42,6 +42,7 @@ const pages = {
   '/thanks': ['Message Sent', 'Your message has been sent to Norse Nomad.'],
   '/submissions': ['Community Submissions', 'Submit original Norse-inspired fiction, poetry, artwork, essays, sources, and ideas for review.'],
   '/names': ['Norse Name Explorer', 'Browse attested Old Norse names, their historical elements, and short notes.'],
+  '/media': ['Media Gallery', 'Browse Norse Nomad’s illustrated stories, films, rune charts, historical photographs, and original artwork.'],
   '/atlas': ['Places & Atlas — The Norse World', 'Explore Viking-Age ports, settlements, islands, routes, and archaeological crossroads.'],
   '/story-hall': ['The Story Hall — Original Norse-Inspired Fiction', 'Original Norse-inspired horror, legend, and historical fiction, clearly separated from the factual archive.'],
   '/timeline': ['Viking Age Timeline', 'A visual timeline of major Viking-Age raids, settlements, kingdoms, trade, and Atlantic expansion.'],
