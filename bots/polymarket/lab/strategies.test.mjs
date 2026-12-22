@@ -1,0 +1,14 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {STRATEGIES,CONTROL,signal} from "./strategies.mjs";
+const now=20000;
+const snapshot=()=>({symbol:"EXAMPLE",assetClass:"crypto",at:now-1,bid:95,ask:96,feeRate:.004,slippageRate:.001,minimumNotional:.5,quantityStep:.00001,sessionOpen:true,barIntervalSeconds:60,completedBars:Array.from({length:30},(_,i)=>({close:100,end:now-1800+i*60}))});
+const account=()=>({cash:100,openCost:0,correlatedCryptoCost:0,dayPnl:0,anchor:100});
+test("all five requested strategies are registered and live execution is absent",()=>{assert.deepEqual(STRATEGIES.map(s=>s.requestedOption),[1,2,7,8,9]);assert.equal(CONTROL.mode,"PAPER");assert.equal(STRATEGIES.find(s=>s.id==="news").rules.tradingEnabled,false);});
+test("crypto dip proposes a costed paper order only after a qualifying drop",()=>{const q=snapshot(),s=signal("crypto-dip",q,account(),now);assert.equal(s.action,"PAPER_ENTRY");assert.ok(s.quote.cost<=1);assert.ok(s.quote.fee>0);q.bid=99;q.ask=100;assert.equal(signal("crypto-dip",q,account(),now).action,"WAIT");});
+test("rejects stale data, missing venue minimums and incomplete future bars",()=>{const q=snapshot();q.at=now-11;assert.equal(signal("crypto-dip",q,account(),now).action,"SKIP");q.at=now;delete q.minimumNotional;assert.equal(signal("crypto-dip",q,account(),now).action,"SKIP");const x=snapshot();x.completedBars[29].end=now+1;assert.equal(signal("crypto-dip",x,account(),now).action,"SKIP");});
+test("one-dollar model does not invent live feasibility when venue minimum is higher",()=>{const q=snapshot();q.minimumNotional=5;assert.match(signal("crypto-dip",q,account(),now).reason,/minimums/);});
+test("multiple crypto strategies cannot each ignore the shared exposure limit",()=>{const a=account();a.correlatedCryptoCost=2.5;assert.match(signal("crypto-grid",snapshot(),a,now).reason,/Shared crypto/);a.correlatedCryptoCost=0;a.dayPnl=-2.5;assert.match(signal("crypto-grid",snapshot(),a,now).reason,/loss budget/);});
+test("grid waits for its entry level and checks its recovery exit",()=>{const q=snapshot(),a=account();q.bid=98;q.ask=99;assert.equal(signal("crypto-grid",q,a,now).action,"WAIT");a.position={entryPrice:90};assert.equal(signal("crypto-grid",q,a,now).action,"PAPER_EXIT");});
+test("ETF strategy refuses crypto data and accepts an ETF dip proposal",()=>{const q=snapshot();assert.equal(signal("etf-dip",q,account(),now).action,"SKIP");q.assetClass="equity";assert.equal(signal("etf-dip",q,account(),now).action,"PAPER_ENTRY");});
+test("news monitoring and existing prediction engine cannot accidentally create draft orders",()=>{assert.equal(signal("news",null,null,now).action,"MONITOR");assert.equal(signal("prediction",null,null,now).action,"DELEGATE");});
