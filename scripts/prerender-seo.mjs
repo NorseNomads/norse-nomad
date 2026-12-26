@@ -23,6 +23,7 @@ const homeHtml = await readFile(new URL('index.html', dist), 'utf8');
 const sitemap = await readFile(new URL('sitemap.xml', dist), 'utf8');
 
 const pages = {
+  '/newsletter': ['The Raven’s Dispatch','Free Norse mythology, Viking history, archaeology and Norse Nomad news in your inbox.'],
   '/living-traditions': [livingTitle,livingSummary],
   ...Object.fromEntries([...archaeologyStories,...livingTraditions,...holidayStories].map(a=>['/blog/'+a.slug,[a.title,a.summary]])),
   [yuleLadsPath]: [yuleLadsEssay.title, yuleLadsEssay.summary],
