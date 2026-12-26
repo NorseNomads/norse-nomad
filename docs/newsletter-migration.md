@@ -1,0 +1,8 @@
+# Raven's Dispatch migration (draft, not ready to publish)
+- Resend sending domain: news.norsenomad.com; sender dispatch@news.norsenomad.com; reply-to contact@norsenomad.com.
+- Dedicated segment: The Raven’s Dispatch.
+- Add the following **server-side Cloudflare Pages secrets** (no values in Git or client code): RESEND_API_KEY (contact access and sending), NEWSLETTER_TOKEN_SECRET (random 32+ character value), TURNSTILE_SECRET. Set public TURNSTILE_SITE_KEY as a Pages variable. Configure the widget for norsenomad.com. Set NEWSLETTER_ENABLED=true only after verifying DNS, configuring secrets and completing security review. No secret should be copied into chat.
+- The signup sends a confirmation message and adds contacts only after an explicit confirmation click; existing global unsubscribes are never reset automatically. Turnstile validates submissions server-side. Before activation, add a Cloudflare rate-limit rule for POST /api/newsletter and confirm limits and consent/suppression handling.
+- Existing Substack archive is linked temporarily; transfer published editions and only eligible opt-in subscribers after export; preserve suppressions, review any paid subscriptions, keep subscriber data out of Git. Replace old links only after migration and production test. Add a monitored postal/contact address and unsubscribe link to each broadcast.
+- Test DNS, delivery, duplicate signups, expired and tampered confirmation links, invalid Turnstile, unsubscribed contacts, mobile layout, canonical and sitemap. Do not send a mass campaign without approval.
+- Update page archive when editions have been imported; reconsider the previously used thank-you page's welcome-email wording because this flow sends a confirmation email but not a separate welcome email.
