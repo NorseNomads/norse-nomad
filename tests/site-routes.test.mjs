@@ -57,6 +57,8 @@ test('every sitemap page renders content instead of an error or an accidental 40
       assert.match(html,/<footer>[\s\S]*?href="\/newsletter"/,path+' links to the Dispatch archive');
       assert.doesNotMatch(html,/ravensdispatch\.substack\.com/);
       if(path==='/newsletter'){
+        assert.doesNotMatch(html,/id="dispatch-email"/,'Do not request email before configuration is verified');
+        assert.doesNotMatch(html,/href="#subscribe"/,'No signup link unless the form is available');
         assert.equal((html.match(/class="rd-preview"/g)||[]).length,dispatchIssues.length);
         for(const issue of dispatchIssues) assert.ok(html.includes('href="'+issue.path+'"'));
         assert.match(html,/href="\/newsletter\/feed.xml"/);

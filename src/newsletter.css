@@ -1,0 +1,17 @@
+.dispatch-confirm{padding:clamp(24px,6vw,82px) 18px}
+.dispatch-signup{
+  max-width:720px;margin:36px auto;padding:clamp(16px,4vw,38px);scroll-margin-top:105px;
+  border:1px solid #6685a0;background:#13283a;border-radius:6px;min-width:0
+}
+.dispatch-signup :is(h1,h2){font-size:clamp(32px,4vw,46px)}
+.dispatch-signup p{margin:16px 0;line-height:1.65;overflow-wrap:anywhere}
+.dispatch-signup form{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.dispatch-signup input[type=email]{width:100%;min-width:0;padding:14px;font-size:16px;color:#0e2334;background:white;border:1px solid #739bb5}
+.dispatch-signup input[type=checkbox]{width:18px;height:18px;flex:none}
+.dispatch-consent{display:flex;gap:12px;line-height:1.5;align-items:flex-start}
+.dispatch-signup button{min-height:44px;padding:14px;background:#c3d9e9;color:#102536;font-weight:700;border:0;border-radius:3px;font-size:1rem;cursor:pointer}
+.dispatch-signup button:disabled{opacity:.55;cursor:not-allowed}
+.dispatch-signup small,.dispatch-signup>a{display:block;margin-top:18px;line-height:1.55}
+.dispatch-signup [role=status]:empty{display:none}
+.dispatch-signup :is(button,input):focus-visible{outline:3px solid #f3d29a;outline-offset:3px}
+@media(max-width:380px){.rd-list:has(.dispatch-signup){width:calc(100% - 24px)}.dispatch-signup{padding-inline:10px}}
