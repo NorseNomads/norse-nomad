@@ -2,7 +2,12 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {onRequestGet,onRequestPost} from '../functions/api/newsletter.js';
 
-const env={NEWSLETTER_ENABLED:'true',RESEND_API_KEY:'fake-key',NEWSLETTER_TOKEN_SECRET:'test-secret-not-a-real-credential-000',TURNSTILE_SECRET:'fake-turnstile-secret',TURNSTILE_SITE_KEY:'fake-public-site-key'};
+function makeDb(){
+  const counts=new Map();
+  function increment(bucket){let n=(counts.get(bucket)||0)+1;counts.set(bucket,n);return n;}
+  return {prepare(sql){return {bind(...args){return {args,sql,run:async()=>({success:true}),first:async()=>increment(args[0])}}}},batch:async statements=>statements.map(s=>({success:true,results:[{hits:increment(s.args[0])}]}))};
+}
+const env={NEWSLETTER_DB:makeDb(),NEWSLETTER_ENABLED:'true',RESEND_API_KEY:'fake-key',NEWSLETTER_TOKEN_SECRET:'test-secret-not-a-real-credential-000',TURNSTILE_SECRET:'fake-turnstile-secret',TURNSTILE_SITE_KEY:'fake-public-site-key'};
 const site='https://norsenomad.com';
 const segment='9f25c650-0f8f-43d8-87e2-dc58621452bf';
 function request(payload,options={}){
@@ -13,6 +18,7 @@ test('newsletter stays disabled until all bindings are available',async()=>{
   const r=await onRequestGet({env:{...env,NEWSLETTER_ENABLED:'false'}});
   assert.equal((await r.json()).sitekey,null);
   assert.equal((await request(signUp,{env:{...env,RESEND_API_KEY:undefined}})).status,503);
+  assert.equal((await request(signUp,{env:{...env,NEWSLETTER_DB:undefined}})).status,503);
   assert.equal((await (await onRequestGet({env})).json()).sitekey,env.TURNSTILE_SITE_KEY);
 });
 test('rejects malformed email, missing consent, cross-site POST and invalid confirmation',async()=>{
@@ -64,4 +70,9 @@ test('double opt-in adds contacts only after valid confirmation; suppressions ar
   assert.equal((await request({action:'confirm',token:confirmation})).status,409);
   assert.equal(calls.length,1);
   assert.equal(calls[0].method,'GET');
+  assert.equal((await request(signUp)).status,200);
+  calls=[];
+  assert.equal((await request(signUp)).status,429);
+  assert.equal(calls.filter(c=>c.url.endsWith('/emails')).length,0);
+
 });
