@@ -1,0 +1,75 @@
+.nn-project {
+  --project-bg:#071321; --project-panel:#0d2030; --project-line:#344b60;
+  --project-silver:#d5d8dc; --project-ice:#aee3f8; --project-muted:#b6c7d2;
+  background:var(--project-bg); color:var(--project-silver); font-size:16px; line-height:1.68;
+}
+.nn-project * {box-sizing:border-box}
+.nn-project h1,.nn-project h2,.nn-project h3,.nn-project p {margin:0}
+.nn-project h1,.nn-project h2,.nn-project h3 {font-family:'Cormorant Garamond',Georgia,serif; font-weight:600;line-height:1.03;letter-spacing:-.025em;color:#eef2f5;text-shadow:none}
+.nn-project h1 {font-size:clamp(3.1rem,6vw,6.2rem);max-width:10ch}
+.nn-project h2 {font-size:clamp(2.2rem,4.7vw,3.8rem);max-width:24ch}
+.nn-project h3 {font-size:clamp(1.45rem,2.4vw,2rem)}
+.nn-project-frame {width:min(1180px,calc(100% - 72px));margin:0 auto}
+.nn-project-hero {background:radial-gradient(ellipse at 78% 48%,#1a3447 0%,#0a1b2c 33%,#071321 72%);padding:clamp(65px,9vw,124px) 0;border-bottom:1px solid var(--project-line)}
+.nn-project-hero-grid {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(30px,6vw,100px);align-items:center}
+.nn-project-back {display:inline-block;color:var(--project-muted);font-size:.8rem;margin-bottom:30px;text-decoration:none}
+.nn-project-kicker {font-size:.74rem;font-weight:800;letter-spacing:.19em;color:var(--project-ice);line-height:1.45}
+.nn-project-hero .nn-project-kicker {margin-bottom:16px}
+.nn-project-motto {font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.4rem,2.9vw,2.25rem);font-weight:600;color:var(--project-ice);margin:15px 0 22px!important}
+.nn-project-intro {max-width:56ch;font-size:clamp(1rem,1.6vw,1.2rem);line-height:1.65}
+.nn-project-status {font-size:.78rem;color:var(--project-muted);padding-left:12px;border-left:2px solid var(--project-ice);margin-top:23px!important}
+.nn-project-symbol {text-align:center}
+.nn-project-symbol img {display:block;max-width:100%;width:min(100%,430px);height:auto;aspect-ratio:1;margin:0 auto;object-fit:contain;filter:drop-shadow(0 16px 36px #0005)}
+.nn-project-ethos .nn-project-symbol img {width:min(100%,480px)}
+.nn-project-community .nn-project-symbol img {border-radius:5px;border:1px solid #344b60}
+.nn-project-symbol p {font-size:.75rem;letter-spacing:.05em;color:var(--project-muted);margin:18px auto 0;max-width:35ch}
+.nn-project-actions {display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.nn-project-button {display:inline-flex;justify-content:center;align-items:center;gap:10px;padding:12px 17px;min-height:46px;background:#d5d8dc;color:#071321!important;border:1px solid #d5d8dc;border-radius:3px;font-size:.84rem;font-weight:700;text-decoration:none!important}
+.nn-project-button-secondary {background:transparent;color:var(--project-silver)!important;border:1px solid #61768b}
+.nn-project-button:hover,.nn-project-button:focus-visible {background:var(--project-ice);color:#071321!important;border-color:var(--project-ice)}
+.nn-project a:focus-visible {outline:2px solid var(--project-ice);outline-offset:3px}
+.nn-project-section {padding:clamp(52px,8vw,100px) 0;border-bottom:1px solid var(--project-line);scroll-margin-top:100px}
+.nn-project-section:nth-of-type(even) {background:#091827}
+.nn-project-section-head {display:grid;gap:12px;margin-bottom:30px}
+.nn-project-section-description {color:var(--project-muted);margin-bottom:24px!important;max-width:70ch}
+.nn-project-prose {max-width:760px}
+.nn-project-prose p + p {margin-top:17px}
+.nn-project-lead {font-size:clamp(1.2rem,2.2vw,1.55rem);font-family:'Cormorant Garamond',Georgia,serif;color:#f0f1f2;font-weight:600;line-height:1.42}
+.nn-project-quote {font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.45rem,3vw,2.25rem);font-style:italic;line-height:1.3;max-width:36ch;color:var(--project-ice);border-left:2px solid var(--project-ice);padding:12px 0 12px 20px;margin-top:30px!important}
+.nn-project-card-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;list-style:none;margin:0;padding:0}
+.nn-project-pillars {grid-template-columns:repeat(5,minmax(0,1fr))}
+.nn-project-card {padding:24px 20px;min-width:0;background:linear-gradient(145deg,#112b3b,#0b1d2d);border:1px solid var(--project-line);border-radius:4px}
+.nn-project-number {display:block;font-size:.7rem;letter-spacing:.16em;font-weight:800;color:var(--project-ice);margin-bottom:12px}
+.nn-project-card p {font-size:.94rem;line-height:1.55;color:var(--project-muted);margin-top:12px!important}
+.nn-project-practice-list {max-width:900px;margin:25px 0 0;padding:0;list-style:none}
+.nn-project-practice-list li {display:grid;grid-template-columns:105px minmax(0,1fr);gap:18px;align-items:start;padding:20px 0;border-top:1px solid var(--project-line)}
+.nn-project-practice-list li:last-child {border-bottom:1px solid var(--project-line)}
+.nn-project-practice-list li>span {font-size:.75rem;letter-spacing:.08em;color:var(--project-ice);font-weight:800;padding-top:5px}
+.nn-project-practice-list h3 {font-size:1.55rem;margin-bottom:4px}
+.nn-project-note {color:var(--project-muted);font-size:.89rem;margin-top:24px!important;max-width:75ch}
+.nn-project-reading {padding:0;list-style:none;margin:24px 0;display:grid;gap:8px}
+.nn-project-reading a,.nn-project-textlink {color:var(--project-ice)!important;text-decoration:underline;text-underline-offset:3px}
+.nn-project-callout {max-width:900px;background:#102536;padding:27px;border:1px solid #506477;border-radius:4px;margin-top:35px;display:grid;gap:10px}
+.nn-project-callout a {display:block}
+.nn-project-prose .nn-project-button {margin-top:24px}
+.nn-project-related {padding:48px 0;background:#102536}
+.nn-project-related h2 {font-size:clamp(2rem,4vw,3rem);margin:12px 0}
+.nn-project-related p:not(.nn-project-kicker) {max-width:70ch;margin-bottom:10px}
+@media(max-width:970px){.nn-project-pillars{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:740px){
+  .nn-project-frame{width:calc(100% - 40px)}
+  .nn-project-hero{padding:46px 0 40px}
+  .nn-project-hero-grid{grid-template-columns:1fr;gap:32px}
+  .nn-project-symbol{max-width:330px;margin:auto;width:100%}
+  .nn-project-back{margin-bottom:20px}
+  .nn-project-card-grid,.nn-project-pillars{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+}
+@media(max-width:425px){
+  .nn-project-frame{width:calc(100% - 32px)}
+  .nn-project-actions{display:grid;grid-template-columns:1fr}
+  .nn-project-card-grid,.nn-project-pillars{grid-template-columns:1fr}
+  .nn-project-card{padding:19px}
+  .nn-project-practice-list li{grid-template-columns:1fr;gap:7px;padding:16px 0}
+  .nn-project-callout{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){.nn-project *{scroll-behavior:auto}}
