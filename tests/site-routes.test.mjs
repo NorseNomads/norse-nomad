@@ -42,12 +42,33 @@ test('every sitemap page renders content instead of an error or an accidental 40
       assert.match(html,/<h1\b/,path+' must have a page heading');
       assert.doesNotMatch(html,/<h1[^>]*>404<\/h1>|This page hit a loading error/,path+' must be a working content page');
       assert.equal((html.match(/<h1\b/g)||[]).length,1,path+' must have one main heading');
+      const header=html.match(/<header class="topbar">([\s\S]*?)<\/header>/)?.[1] || '';
+      assert.equal((header.match(/href="\/shop"/g)||[]).length,1,path+' has one Shop link with menus closed');
+      assert.match(header,/<\/nav>\s*<a [^>]*href="\/shop"/,path+' keeps Shop outside the collapsible nav');
+      assert.match(html,/<footer>[\s\S]*?<a href="\/shop">Shop<\/a>[\s\S]*?<\/footer>/,path+' links to Shop in the footer');
       if(path==='/'||path===''){
         assert.match(html,/norse-nomad-emblem\.webp/,'homepage uses the local brand artwork');
         assert.match(html,/class="visual-lead" href="\/blog\/iceland-thirteen-yule-lads"><img/,'lead image links to its article');
         assert.match(html,/href="\/media\?type=Video"/, 'homepage links to video gallery');
         assert.match(html,/href="\/viking-world" class="visual-experience"/,'interactive experience is prominently linked');
         assert.ok(html.indexOf('visual-front') < html.indexOf('raven-dispatch'),'content precedes newsletter promotion');
+      }
+      assert.match(html,/<footer>[\s\S]*?href="\/newsletter"/,path+' links to The Raven’s Dispatch');
+      if(path==='/newsletter'){
+        assert.match(html,/id="dispatch-signup-title"/);
+        assert.match(html,/href="\/lost-magic"/);
+        assert.match(html,/ravensdispatch\.substack\.com\/archive/);
+        assert.doesNotMatch(html,/id="dispatch-email"/, 'wait for the configured service before accepting addresses');
+      }
+      if(path==='/ethos'){
+        assert.equal((html.match(/class="nn-project-number"/g)||[]).length,10);
+        assert.match(html,/Days 28–30/);
+        assert.doesNotMatch(html,/href="\/honorholm"/);
+      }
+      if(path==='/lost-magic'){
+        assert.match(html,/Varðlokur/);
+        assert.match(html,/sagadb.org/);
+        assert.match(html,/natmus.dk/);
       }
       if(path==='/mythology'){
         assert.match(html,/class="visual-story-card" href="\/mythology\/odin-wanderer-king-seeker"><div class="visual-story-image"><img/,'mythology archive contains image-linked articles');
@@ -58,5 +79,12 @@ test('every sitemap page renders content instead of an error or an accidental 40
   }finally{
     if(originalLocation===undefined)delete globalThis.location;else globalThis.location=originalLocation;
     await server.close();
+  }
+});
+
+test('standalone reading pages also have a direct shop link', async () => {
+  for(const path of ['rune-reference','discoveries/morstad-hoard','sagas/read-laxdaela-saga','starlink-review']){
+    const html=await readFile(new URL('../public/'+path+'.html',import.meta.url),'utf8');
+    assert.match(html,/<a href="\/shop">Shop<\/a>/,path+' links to the shop');
   }
 });

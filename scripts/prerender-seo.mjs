@@ -1,3 +1,5 @@
+import { projectRoutes, magicProject } from '../src/project-pages-data.js';
+import { designTitle, designDescription } from '../src/shop-designs.js';
 import { livingTraditions, livingTitle, livingSummary } from '../src/living-traditions.js';
 import { holidayStories } from '../src/holiday-stories.js';
 import { archaeologyStories } from '../src/archaeology-stories.js';
@@ -65,6 +67,8 @@ const pages = {
   '/books/best-saga-translations': ['Best Saga Translations', 'Readable and respected Norse saga translations for beginners and returning readers.'],
   '/books/best-viking-age-history-books': ['Best Viking-Age History Books', 'Books on Viking-Age history, archaeology, society, trade, law, and migration.'],
   '/blog': ['Journal', 'Illustrated features, essays, and source notes from Norse Nomad.'],
+  ...Object.fromEntries(projectRoutes.map(r=>[r.path,[r.title,r.summary]])),
+  '/shop-by-design': [designTitle, designDescription],
   '/shop': ['Norse Nomad Shop', 'Shop Norse Nomad digital downloads, rune guides, shirts, mugs, posters, and printed gifts.'],
   '/about': ['About Norse Nomad', 'Learn why Norse Nomad exists and its approach to Norse history, mythology, and evidence.'],
   '/hire-me': ['Hire Erin Carney — Design & Creative Portfolio', 'Explore Erin Carney’s thumbnails, social graphics, books, tabletop RPG, and digital products. View the creative portfolio and get in touch about a design project.'],
@@ -98,7 +102,7 @@ function renderHtml(path) {
   const [title, description] = routeMetadata(path);
   const url = base + path;
   const article = isArticle(path);
-  const cover = blogCovers.get(path);
+  const cover = path===magicProject.path?{src:magicProject.emblem,alt:magicProject.emblemAlt}:blogCovers.get(path);
   const coverUrl = cover ? new URL(cover.src, base).href : null;
   const meta = (attr, key, value) => '<meta ' + attr + '="' + key + '" content="' + escapeHtml(value) + '">';
   const schema = article
