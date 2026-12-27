@@ -1,3 +1,4 @@
+import { issues as dispatchIssues } from '../src/dispatch-issues.js';
 import { projectRoutes, magicProject } from '../src/project-pages-data.js';
 import { designTitle, designDescription } from '../src/shop-designs.js';
 import { livingTraditions, livingTitle, livingSummary } from '../src/living-traditions.js';
@@ -25,7 +26,8 @@ const homeHtml = await readFile(new URL('index.html', dist), 'utf8');
 const sitemap = await readFile(new URL('sitemap.xml', dist), 'utf8');
 
 const pages = {
-  '/newsletter': ['The Raven’s Dispatch','Free Norse mythology, Viking history, archaeology and Norse Nomad news in your inbox.'],
+  '/newsletter': ['The Raven’s Dispatch','Read Erin James Carney’s illustrated letters about Norse myths, history and interactive stories.'],
+  ...Object.fromEntries(dispatchIssues.map(issue=>[issue.path,[issue.title,issue.description]])),
   '/living-traditions': [livingTitle,livingSummary],
   ...Object.fromEntries([...archaeologyStories,...livingTraditions,...holidayStories].map(a=>['/blog/'+a.slug,[a.title,a.summary]])),
   [yuleLadsPath]: [yuleLadsEssay.title, yuleLadsEssay.summary],
@@ -101,8 +103,10 @@ function routeMetadata(path) {
 function renderHtml(path) {
   const [title, description] = routeMetadata(path);
   const url = base + path;
-  const article = isArticle(path);
-  const cover = path===magicProject.path?{src:magicProject.emblem,alt:magicProject.emblemAlt}:blogCovers.get(path);
+  const edition = dispatchIssues.find(issue=>issue.path===path);
+  const article = Boolean(edition) || isArticle(path);
+  const dispatchCover = (path==='/newsletter'?dispatchIssues.at(-1):edition)?.blocks.find(b=>b.type==='image')?.image;
+  const cover = path===magicProject.path?{src:magicProject.emblem,alt:magicProject.emblemAlt}:(dispatchCover || blogCovers.get(path));
   const coverUrl = cover ? new URL(cover.src, base).href : null;
   const meta = (attr, key, value) => '<meta ' + attr + '="' + key + '" content="' + escapeHtml(value) + '">';
   const schema = article
@@ -110,7 +114,9 @@ function renderHtml(path) {
     : { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, url, isPartOf: { '@type': 'WebSite', name: 'Norse Nomad', url: base + '/' } };
   const seasonalPost=[...archaeologyStories,...livingTraditions,...holidayStories].find(a=>path==='/blog/'+a.slug)|| (path===yulePath?yuleEssay:path===yuleLadsPath?yuleLadsEssay:yuleLadProfiles.find(p=>yuleLadPath(p)===path));
   if (seasonalPost) Object.assign(schema,{datePublished:seasonalPost.date,author:{'@type':'Person',name:seasonalPost.author},image:coverUrl});
+  if (edition) Object.assign(schema,{datePublished:edition.date,author:{'@type':'Person',name:'Erin James Carney'},image:coverUrl});
   const tags = [
+    '<link rel="alternate" type="application/rss+xml" title="The Raven’s Dispatch" href="/newsletter/feed.xml">',
     '<title>' + escapeHtml(title) + ' | Norse Nomad</title>',
     '<link rel="canonical" href="' + escapeHtml(url) + '">',
     meta('name', 'description', description),

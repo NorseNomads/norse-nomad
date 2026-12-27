@@ -1,3 +1,4 @@
+import { issues as dispatchIssues } from '../src/dispatch-issues.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -53,12 +54,25 @@ test('every sitemap page renders content instead of an error or an accidental 40
         assert.match(html,/href="\/viking-world" class="visual-experience"/,'interactive experience is prominently linked');
         assert.ok(html.indexOf('visual-front') < html.indexOf('raven-dispatch'),'content precedes newsletter promotion');
       }
-      assert.match(html,/<footer>[\s\S]*?href="\/newsletter"/,path+' links to The Raven’s Dispatch');
+      assert.match(html,/<footer>[\s\S]*?href="\/newsletter"/,path+' links to the Dispatch archive');
+      assert.doesNotMatch(html,/ravensdispatch\.substack\.com/);
       if(path==='/newsletter'){
-        assert.match(html,/id="dispatch-signup-title"/);
-        assert.match(html,/href="\/lost-magic"/);
-        assert.match(html,/ravensdispatch\.substack\.com\/archive/);
-        assert.doesNotMatch(html,/id="dispatch-email"/, 'wait for the configured service before accepting addresses');
+        assert.doesNotMatch(html,/id="dispatch-email"/,'Do not request email before configuration is verified');
+        assert.doesNotMatch(html,/href="#subscribe"/,'No signup link unless the form is available');
+        assert.equal((html.match(/class="rd-preview"/g)||[]).length,dispatchIssues.length);
+        for(const issue of dispatchIssues) assert.ok(html.includes('href="'+issue.path+'"'));
+        assert.match(html,/href="\/newsletter\/feed.xml"/);
+      }
+      if(path.startsWith('/newsletter/')){
+        const issue=dispatchIssues.find(i=>i.path===path);
+        assert.ok(issue);
+        assert.ok(html.includes(issue.title));
+        for(const block of issue.blocks.filter(b=>b.type==='image')){
+          assert.ok(html.includes(block.image.src));
+          await readFile(new URL('public'+block.image.src,root));
+        }
+        assert.match(html,/class="rd-story"/);
+        assert.match(html,/href="\/newsletter"/);
       }
       if(path==='/ethos'){
         assert.equal((html.match(/class="nn-project-number"/g)||[]).length,10);

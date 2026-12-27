@@ -46,6 +46,6 @@ export function YuleLadStory({profile,dispatchUrl}) {
     </article>
     <div className="yule-calendar-story-offer"><YuleCalendarOffer/></div>
     <section className="yule-visual-gallery"><h2>More Yule Lad stories</h2><div className="yule-lad-grid">{adjacent.map(p=><LadCard key={p.slug} profile={p}/>)}</div><a className="magazine-link" href={yuleLadsPath+'#yule-lad-stories'}>All Yule Lad stories and arrival dates</a></section>
-    <div className="magazine-reading yule-lad-reading"><p><a href={youtubeUrl}>Follow Norse Nomad on YouTube</a> · <a href={dispatchUrl}>Subscribe to The Raven’s Dispatch</a></p><p><a href="/blog">Back to the Journal</a></p></div>
+    <div className="magazine-reading yule-lad-reading"><p><a href={youtubeUrl}>Follow Norse Nomad on YouTube</a> · <a href={dispatchUrl}>Read The Raven’s Dispatch</a></p><p><a href="/blog">Back to the Journal</a></p></div>
   </main>;
 }
