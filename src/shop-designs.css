@@ -9,3 +9,5 @@
 @media(max-width:780px){.nn-design-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.nn-design-detail{display:block;min-height:0}.nn-design-stage{padding:16px}.nn-design-stage img{max-height:35dvh}.nn-design-info{padding:24px 22px 20px}.nn-design-info h2{font-size:35px}}
 @media(max-width:560px){.nn-design-wrap{width:calc(100% - 24px)}.nn-design-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.nn-design-intro{margin:25px auto 14px}.nn-design-intro>p:not(.nn-design-kicker){font-size:14px}.nn-design-filters{gap:2px 14px;margin:13px 0}.nn-design-filters button{font-size:13px}.nn-design-caption{padding:24px 8px 8px;font-size:11px}.nn-design-bottom{flex-wrap:wrap}.nn-design-top span{font-size:9px}.nn-design-shop{padding:15px 0 24px}}
 @media(prefers-reduced-motion:reduce){.nn-design-piece img{transition:none}.nn-design-piece:hover img{transform:none}}
+
+.nn-design-piece.nn-design-light,.nn-design-stage.nn-design-light{background:radial-gradient(ellipse at 50% 45%,#e5e8e7,#c8d0d5 92%)}
