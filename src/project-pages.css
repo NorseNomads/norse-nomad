@@ -82,9 +82,12 @@
 .nn-lost .nn-project-hero h1{max-width:13ch;font-size:clamp(46px,6.2vw,102px);text-wrap:balance}
 .nn-lost .nn-project-intro{margin-top:24px;max-width:42ch;color:#fff}
 .nn-project .nn-lost-credit{margin:10px auto 0;color:#b5c7d4;font-size:12px}
-.nn-lost .nn-project-prose{font-size:clamp(17px,1.5vw,20px);line-height:1.68}
+/* Center the entire reading column, including its heading and quotation. */
+.nn-lost #the-song>.nn-project-frame{max-width:920px}
+.nn-lost #the-song h2{max-width:none;text-wrap:balance}
+.nn-lost .nn-project-prose{max-width:none;font-size:clamp(17px,2vw,20px);line-height:1.68}
 .nn-lost :is(.nn-project-prose h3,details){margin:30px 0 14px}
-.nn-lost .nn-project-callout{margin:36px 0}
+.nn-lost .nn-project-callout{max-width:none;margin:36px 0}
 .nn-lost summary{cursor:pointer;font-weight:700;color:var(--project-ice)}
 .nn-lost .nn-project-card:hover{border-color:var(--project-ice)}
 @media(max-width:760px){
