@@ -1,4 +1,5 @@
 import { livingTraditions, livingTitle, livingSummary } from '../src/living-traditions.js';
+import { projectRoutes } from '../src/project-pages-data.js';
 import { holidayStories } from '../src/holiday-stories.js';
 import { archaeologyStories } from '../src/archaeology-stories.js';
 import { freyjaCats } from '../src/freyja-cats.js';
@@ -23,6 +24,7 @@ const homeHtml = await readFile(new URL('index.html', dist), 'utf8');
 const sitemap = await readFile(new URL('sitemap.xml', dist), 'utf8');
 
 const pages = {
+  ...Object.fromEntries(projectRoutes.map(r=>[r.path,[r.title,r.summary]])),
   '/living-traditions': [livingTitle,livingSummary],
   ...Object.fromEntries([...archaeologyStories,...livingTraditions,...holidayStories].map(a=>['/blog/'+a.slug,[a.title,a.summary]])),
   [yuleLadsPath]: [yuleLadsEssay.title, yuleLadsEssay.summary],
