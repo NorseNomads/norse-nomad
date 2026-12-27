@@ -1,6 +1,6 @@
 import React from 'react';
 import './project-pages.css';
-import { ethosProject, communityProject } from './project-pages-data.js';
+import { ethosProject, communityProject, communityConcepts } from './project-pages-data.js';
 
 const pillars = [
   ['Courage','Face fear and adversity thoughtfully.','Take a manageable, safe step toward a task you have been avoiding.','Days 1–3'],
@@ -91,18 +91,24 @@ export function NorthernEthos() {
 
 export function CommunityProject() {
   return <article className="nn-project nn-project-community">
-    <ProjectHero project={communityProject} primary="Explore the proposal" primaryHref="#community-vision" secondary="Project status" secondaryHref="#community-status"><p className="nn-project-status">Planning-stage concept · No land acquired · No housing offered</p></ProjectHero>
+    <ProjectHero project={communityProject} primary="Explore the proposal" primaryHref="#community-vision" secondary="Project status" secondaryHref="#community-status"><p className="nn-project-status">Planning-stage concept · No land acquired · No housing offered</p><p className="nn-project-equality"><strong>Equal opportunity is foundational.</strong> This proposed community is open to people regardless of race, ethnicity, ancestry, religion, gender, disability or economic circumstances. Cultural participation is voluntary.</p></ProjectHero>
     <Section id="community-vision" eyebrow="01 / THE VISION" title="A place built around shared responsibility">
       <div className="nn-project-prose"><p className="nn-project-lead">Imagine a place where affordable living, practical knowledge, individual liberty, and a genuine sense of community can coexist.</p><p>{communityProject.title} is a proposal for a permanent, multigenerational, secular residential community inspired by Norse and Scandinavian heritage. It explores how cooperative housing and shared facilities might support independent lives, education, craftsmanship, and mutual care.</p><p>The cultural inspiration is voluntary. Nobody is required to share a particular faith, ancestry, or lifestyle. This is a modern concept rather than an attempt to recreate Viking Age social structures.</p></div>
     </Section>
-    <Section id="community-principles" eyebrow="02 / PROPOSED FOUNDING CHARTER" title="The principles that guide the proposal">
+  <Section id="community-concepts" eyebrow="02 / CONCEPT ARTWORK" title="Visualizing possible shared spaces">
+      <p className="nn-project-section-description">AI-generated architectural concepts only. These images are not photographs of an existing settlement, available houses, a chosen site, or approved construction plans.</p>
+      <div className="nn-project-gallery">
+        {communityConcepts.map(concept=><figure className="nn-project-figure" key={concept.image}><img loading="lazy" decoding="async" width="960" height="960" src={concept.image} alt={concept.alt}/><figcaption><span>AI-GENERATED CONCEPT</span><h3>{concept.title}</h3><p>{concept.description}</p></figcaption></figure>)}
+      </div>
+    </Section>
+    <Section id="community-principles" eyebrow="03 / PROPOSED FOUNDING CHARTER" title="The principles that guide the proposal">
       <div className="nn-project-card-grid">{communityValues.map(([title,desc],index)=><article className="nn-project-card" key={title}><span className="nn-project-number">{String(index+1).padStart(2,'0')}</span><h3>{title}</h3><p>{desc}</p></article>)}</div>
       <p className="nn-project-note">These are proposed principles. Any eventual housing arrangements must be lawful, transparent, consistently applied, accessible, and nondiscriminatory, and must protect individual rights and reasonable accommodations.</p>
     </Section>
-    <Section id="community-development" eyebrow="03 / DEVELOPMENT ROADMAP" title="From a proposal to a realistic plan">
+    <Section id="community-development" eyebrow="04 / DEVELOPMENT ROADMAP" title="From a proposal to a realistic plan">
       <ol className="nn-project-practice-list">{development.map(([n,title,desc])=><li key={n}><span>PHASE {n}</span><div><h3>{title}</h3><p>{desc}</p></div></li>)}</ol>
     </Section>
-    <Section id="community-status" eyebrow="04 / WHERE THINGS STAND" title="A project in development, not an established settlement">
+    <Section id="community-status" eyebrow="05 / WHERE THINGS STAND" title="A project in development, not an established settlement">
       <div className="nn-project-prose"><p>There is no acquired property, legally established community organization, or available housing. The governance ideas, infrastructure, membership rules, and budgets remain provisional and require independent professional and legal review.</p><p>There is no residential application, paid membership, fundraising campaign, or reservation on this page. No housing, employment, ownership, return on investment, or tax deductibility is promised.</p><p>General questions about the proposal can be sent through Norse Nomad’s existing contact page; please do not submit financial, medical, identity, or other sensitive information.</p><a className="nn-project-button nn-project-button-secondary" href="/contact">Contact Norse Nomad →</a></div>
     </Section>
     <Related ethos={false}/>
