@@ -53,6 +53,16 @@ test('every sitemap page renders content instead of an error or an accidental 40
         assert.match(html,/href="\/viking-world" class="visual-experience"/,'interactive experience is prominently linked');
         assert.ok(html.indexOf('visual-front') < html.indexOf('raven-dispatch'),'content precedes newsletter promotion');
       }
+      if(path==='/ethos'){
+        assert.equal((html.match(/class="nn-project-number"/g)||[]).length,10);
+        assert.match(html,/Days 28–30/);
+        assert.doesNotMatch(html,/href="\/honorholm"/);
+      }
+      if(path==='/lost-magic'){
+        assert.match(html,/Varðlokur/);
+        assert.match(html,/sagadb.org/);
+        assert.match(html,/natmus.dk/);
+      }
       if(path==='/mythology'){
         assert.match(html,/class="visual-story-card" href="\/mythology\/odin-wanderer-king-seeker"><div class="visual-story-image"><img/,'mythology archive contains image-linked articles');
       }
