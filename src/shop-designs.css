@@ -37,3 +37,16 @@
 
 
 .nn-design-piece.nn-design-light,.nn-design-stage.nn-design-light{background:radial-gradient(ellipse at 50% 45%,#e5e8e7,#c8d0d5 92%)}
+
+.nn-design-shop .nn-design-count{white-space:nowrap;font:600 11px/1.25 Arial,sans-serif}
+.nn-design-caption>span.nn-design-count:last-child{font-size:11px}
+.nn-design-products a:is(:focus-visible,:hover){color:#071626;background:#f2f9ff}
+.nn-design-shop button:focus-visible,.nn-design-dialog a:focus-visible,.nn-shop .nn-design-feature:focus-visible{outline:3px solid #67bfff;outline-offset:3px}
+.nn-design-info{min-width:0;overflow-wrap:anywhere}
+.nn-design-shop .nn-design-shop-note{color:#b6cddd;line-height:1.5}
+.nn-shop .nn-design-feature{display:flex;gap:15px;justify-content:space-between;align-items:center;background:linear-gradient(105deg,#0b1928,#1d354b);color:#d6e6f2;padding:14px clamp(15px,4vw,54px);margin:0 0 22px;line-height:1.5;text-decoration:none}
+.nn-shop .nn-design-feature strong{display:block;font:700 clamp(26px,3.4vw,44px)/1.1 'Cormorant Garamond',Georgia,serif;color:white;margin:0 0 4px}
+.nn-shop .nn-design-feature:hover strong{text-decoration:underline;text-underline-offset:4px}
+.nn-design-feature>span:last-child{display:flex;gap:2vw}
+.nn-design-feature img{display:block;object-fit:contain;width:clamp(72px,10vw,118px);height:clamp(78px,10vw,118px)}
+@media(max-width:680px){.nn-design-feature img:not(:first-child){display:none}.nn-shop .nn-design-feature{font-size:13px}.nn-design-caption{flex-wrap:wrap}}

@@ -23,7 +23,7 @@ import React,{useEffect,useMemo,useRef,useState}from'react';import{createRoot}fr
 import './visual-editorial.css';
 import MediaGallery,{galleryTitle,galleryDescription} from './MediaGallery.jsx';
 import ShopByDesign from './ShopByDesign.jsx';
-import {designTitle,designDescription} from './shop-designs.js';
+import {designTitle,designDescription,designs,storefrontCollection} from './shop-designs.js';
 const ravenDispatchSignupUrl = 'https://ravensdispatch.substack.com/';
 const I={home:'https://d2ol7oe51mr4n9.cloudfront.net/user_3IpabtiOPfcjx9gYL2Q54XlaVQj/447dbc2d-c81b-4108-b948-2d51c9cff8ad.png',mythology:'https://d2ol7oe51mr4n9.cloudfront.net/user_3IpabtiOPfcjx9gYL2Q54XlaVQj/1f21228d-9b67-4f2d-bf57-b8774f863190.png',history:'https://d2ol7oe51mr4n9.cloudfront.net/user_3IpabtiOPfcjx9gYL2Q54XlaVQj/fc4e875b-96b3-47c5-bbdf-99cd3dac7eb8.png',runes:'https://d2ol7oe51mr4n9.cloudfront.net/user_3IpabtiOPfcjx9gYL2Q54XlaVQj/e8a19ebb-6ae8-4916-b8fe-f5168ec87041.png',sagas:'https://d2ol7oe51mr4n9.cloudfront.net/user_3IpabtiOPfcjx9gYL2Q54XlaVQj/2c5f674b-7b19-48a5-893b-93ba89767645.png',translator:'https://d2ol7oe51mr4n9.cloudfront.net/user_3IpabtiOPfcjx9gYL2Q54XlaVQj/a1a817f8-8a1c-4168-8bbb-273c83bbddfe.png',blog:'https://d2ol7oe51mr4n9.cloudfront.net/user_3IpabtiOPfcjx9gYL2Q54XlaVQj/3ebe42c3-4a29-446f-9069-9ca8f386da80.png',shop:'https://d2ol7oe51mr4n9.cloudfront.net/user_3IpabtiOPfcjx9gYL2Q54XlaVQj/1b58e8f1-6086-4f11-a9ba-80f7aa48edd5.png',about:'https://d2ol7oe51mr4n9.cloudfront.net/user_3IpabtiOPfcjx9gYL2Q54XlaVQj/8a46597e-3305-453e-bfd8-1ba316eaa862.png',contact:'https://d2ol7oe51mr4n9.cloudfront.net/user_3IpabtiOPfcjx9gYL2Q54XlaVQj/d5951373-22ce-49ef-a666-ea4859b8a91a.png',logo:'https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/publication/thumbnail/93046ba6-58a5-429b-b704-1d7eb9c1f007/Norse_Nomad_Transparent_Logo.png',full:'https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/publication/thumbnail/93046ba6-58a5-429b-b704-1d7eb9c1f007/Norse_Nomad_Transparent_Logo.png',emblem:'https://d2ol7oe51mr4n9.cloudfront.net/user_3IpabtiOPfcjx9gYL2Q54XlaVQj/b57097fb-6bb4-42a0-a522-fa16de8e31d2.png'};
 const nav=[['/mythology','Mythology'],['/history','History'],['/runes','Runes'],['/sagas','Sagas'],['/translator','Translator'],['/books','Books'],['/shop','Shop']];
@@ -1133,13 +1133,13 @@ return <Shell><div className="nn-shop"><style>{`
 .nn-shop-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
 .nn-shop-card{min-width:0;display:flex;flex-direction:column;background:#f4f0e6;border:1px solid #b3bbae;border-radius:2px;overflow:hidden}
 .nn-shop-cover{display:block;width:100%;border:0;border-bottom:1px solid #d2d5c8;background:#fff;padding:0;cursor:pointer;aspect-ratio:1;overflow:hidden}
-.nn-shop-cover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .2s}
-.nn-shop-cover:hover img{transform:scale(1.025)}
+.nn-shop-cover img{display:block;width:100%;height:100%;object-fit:contain}
+.nn-shop-cover:is(:hover,:focus-visible){outline:2px solid #54799b;outline-offset:-2px}
 .printed-products .nn-shop-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .nn-digital-products{border-top:1px solid #a3aca3;margin-top:58px;padding-top:34px}
 .nn-digital-products>h2{font:600 36px/1.1 'Cormorant Garamond',Georgia,serif;margin:8px 0 26px}
 .nn-digital-products .nn-shop-cover{aspect-ratio:3/4}
-.nn-digital-products .nn-shop-cover img{object-fit:cover}
+.nn-digital-products .nn-shop-cover img{object-fit:contain}
 .nn-shop-card-body{display:flex;flex-direction:column;flex:1;padding:18px}
 .nn-shop-card-tag{font-size:9px;font-weight:700;letter-spacing:.1em;color:#7c582f;line-height:1.5}
 .nn-shop-card h3{font:600 24px/1.15 'Cormorant Garamond',Georgia,serif;margin:9px 0 10px}
@@ -1176,7 +1176,11 @@ return <Shell><div className="nn-shop"><style>{`
 `}</style>
 <Hero image={I.shop} eyebrow="THE TRADER’S HALL" title="THE NORSE NOMAD" accent="SHOP." dek="Shop Norse Nomad clothing, mugs, printed artwork, and digital guides."/>
 <main className="nn-storefront">
-<nav className="shop-collection-links" aria-label="Shop collections"><a href="/shop-by-design">Shop by Design →</a><a href="#printed-products">Printed Products ↓</a><a href="#digital-downloads">Digital Downloads ↓</a></nav>
+<a className="nn-design-feature" href="/shop-by-design">
+  <span><strong>Shop by Design →</strong><span>Choose the artwork, then pick your product.</span></span>
+  <span aria-hidden="true">{designs.filter(d=>['fenrir-breaks-free','silver-knotwork-mjolnir','ravens-of-allfather'].includes(d.id)).map(d=><img key={d.id} src={d.image} alt="" width="96" height="96"/>)}</span>
+</a>
+<nav className="shop-collection-links" aria-label="Shop collections"><a href={storefrontCollection}>Fourthwall →</a><a href="#printed-products">Printed Products ↓</a><a href="#digital-downloads">Digital Downloads ↓</a></nav>
 <section id="printed-products" className="printed-products" aria-labelledby="printed-products-heading"><small>MADE TO ORDER · SHIPPED TO YOU</small><h2 id="printed-products-heading">Printed Products</h2><p>Choose a product to see current prices, available options, and delivery estimates at checkout.</p>
  <nav className="shop-collection-links" aria-label="Printed product collections"><a href="https://norse-nomad.printify.me/collection/viking" target="_blank" rel="noopener noreferrer">Viking ↗</a><a href="https://norse-nomad.printify.me/collection/animals" target="_blank" rel="noopener noreferrer">Animals ↗</a><a href="https://norse-nomad.printify.me/collection/horror" target="_blank" rel="noopener noreferrer">Horror ↗</a></nav>
 <div className="nn-shop-tools">
