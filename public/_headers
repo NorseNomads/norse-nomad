@@ -6,3 +6,6 @@
 /downloads/Oath_and_Thorn_Free_Playtest_Starter_v0.1.pdf
   Content-Disposition: attachment; filename="Oath_and_Thorn_Free_Playtest_Starter_v0.1.pdf"
   Content-Type: application/pdf
+
+/.well-known/atproto-did
+  Content-Type: text/plain; charset=utf-8
