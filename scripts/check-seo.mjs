@@ -26,6 +26,14 @@ for (const route of [...routes, '/search', '/thanks']) {
   try { html = await readFile(new URL(file, dist), 'utf8'); }
   catch { throw Error('Missing prerendered page for ' + route + ': ' + file); }
 
+
+  // Check that representative article text actually exists in the initial HTML.
+  const readerChecks = {
+    '/blog/what-does-odins-allfather-title-mean':'Odin has a father.',
+    '/blog/yule-lad-sheep-cote-clod':'Stekkjastaur wants the milk',
+    '/newsletter/the-boat-has-no-crew':'At dawn, you find a small boat'
+  };
+  if (readerChecks[route]) check(html.includes('data-static-reader') && html.includes(readerChecks[route]), 'Missing readable original HTML for '+route);
   const profile=yuleLadProfiles.find(p=>yuleLadPath(p)===route);
   if(profile) check(html.includes('"datePublished":"'+profile.date+'"') && html.includes(profile.cover.src), 'Yule Lad date or share image missing: '+profile.slug);
   if (route === yuleLadsPath) check(html.includes('"datePublished":"'+yuleLadsEssay.date+'"') && html.includes(yuleLadsEssay.cover.src), 'Yule Lads date or share image missing');

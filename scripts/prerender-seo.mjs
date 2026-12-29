@@ -1,3 +1,4 @@
+import { staticReader } from './static-reader.mjs';
 import { issues as dispatchIssues } from '../src/dispatch-issues.js';
 import { projectRoutes, magicProject } from '../src/project-pages-data.js';
 import { designTitle, designDescription } from '../src/shop-designs.js';
@@ -88,6 +89,15 @@ const articleLookup = new Map(articles.map(a => ['/' + a.category + '/' + a.slug
 const ancestryLookup = new Map(ancestryArticles.map(a => ['/ancestry/' + a.slug, a]));
 const humanTitle = segment => segment.split('-').map(s => s ? s[0].toUpperCase() + s.slice(1) : '').join(' ');
 const isArticle = path => /^\/(mythology|history|runes|sagas|ancestry|blog|folklore|myth-vs-fact|story-hall|books)\//.test(path);
+const blogLookup = new Map([...archaeologyStories,...livingTraditions,...holidayStories,...yuleLadProfiles,yuleLadsEssay,yuleEssay,allfatherEssay,odinJesusEssay,freyjaCats].map(post => ['/blog/'+post.slug,post]));
+const aliasArticles = {'/blog/who-were-the-vikings':'/history/who-was-a-viking','/blog/runes-are-writing':'/runes/how-runic-inscriptions-work','/blog/nine-worlds':'/mythology/yggdrasil-and-the-nine-worlds','/blog/vinland':'/history/greenland-vinland-and-the-west'};
+const readerItems = new Map([...articleLookup,...ancestryLookup,...blogLookup]);
+function directoryFor(path) {
+  if(path==='/') return ['/mythology','/history','/runes','/sagas','/blog','/viking-world','/oath-and-thorn','/lost-magic','/newsletter'].filter(x=>pages[x]).map(href=>({href,title:pages[href][0],summary:pages[href][1]}));
+  if(path==='/newsletter') return dispatchIssues.map(x=>({href:x.path,title:x.title,summary:x.description}));
+  if(['/mythology','/history','/runes','/sagas','/ancestry','/blog'].includes(path)) return [...readerItems].filter(([href])=>href.startsWith(path+'/')).map(([href,x])=>({href,title:x.title,summary:x.summary}));
+  return [];
+}
 const blogCovers = new Map([...archaeologyStories,...livingTraditions,...holidayStories,...yuleLadProfiles, yuleLadsEssay, yuleEssay, allfatherEssay, odinJesusEssay, freyjaCats].map(post => ['/blog/' + post.slug, post.cover]));
 const escapeHtml = value => String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -135,7 +145,9 @@ function renderHtml(path) {
     meta('name', 'twitter:description', description),
     '<script type="application/ld+json" data-norse-schema>' + JSON.stringify(schema).replace(/</g, '\\u003c') + '</script>'
   ].join('\n');
+  const reader = staticReader({path,item:readerItems.get(path)||readerItems.get(aliasArticles[path]),edition,directory:directoryFor(path),title,description});
   return homeHtml
+    .replace('<div id="root"></div>', '<div id="root">'+reader+'</div>')
     .replace(/<title>[\s\S]*?<\/title>\s*/i, '')
     .replace(/<link\b[^>]*\brel=["']canonical["'][^>]*>\s*/gi, '')
     .replace(/<meta\b[^>]*\b(?:name|property)=["'](?:description|robots|og:type|og:title|og:description|og:url|twitter:title|twitter:description)["'][^>]*>\s*/gi, '')
