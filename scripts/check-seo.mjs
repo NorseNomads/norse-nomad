@@ -31,7 +31,9 @@ for (const route of [...routes, '/search', '/thanks']) {
   const readerChecks = {
     '/blog/what-does-odins-allfather-title-mean':'Odin has a father.',
     '/blog/yule-lad-sheep-cote-clod':'Stekkjastaur wants the milk',
-    '/newsletter/the-boat-has-no-crew':'At dawn, you find a small boat'
+    '/newsletter/the-boat-has-no-crew':'At dawn, you find a small boat',
+    '/living-traditions':'Ásatrú: What It Means to Be a Heathen Today',
+    '/blog/was-odin-really-santa-claus':'data-static-reader'
   };
   if (readerChecks[route]) check(html.includes('data-static-reader') && html.includes(readerChecks[route]), 'Missing readable original HTML for '+route);
   const profile=yuleLadProfiles.find(p=>yuleLadPath(p)===route);
@@ -51,9 +53,14 @@ for (const route of [...routes, '/search', '/thanks']) {
   }
 }
 
-let redirects = false;
-try { await access(new URL('_redirects', dist)); redirects = true; } catch {}
-check(!redirects, 'catch-all _redirects overrides route-specific HTML on Cloudflare Pages');
+let redirectRules = '';
+try { redirectRules = await readFile(new URL('_redirects', dist),'utf8'); } catch (error) { if(error.code!=='ENOENT') throw error; }
+for(const rule of redirectRules.split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!x.startsWith('#'))){
+  const [from,to,status,...extra] = rule.split(/\s+/);
+  check(['/library','/library/'].includes(from) && to==='/books' && status==='301' && extra.length===0,
+    'Only explicit legacy library redirects may be added; no catch-all or route override: '+rule);
+}
+
 
 const app = await readFile(join(root.pathname, 'src/main.jsx'), 'utf8');
 check((app.match(/https:\/\/www\.instagram\.com\/norsenomadviking\//g) || []).length >= 2, 'Instagram must appear in mobile menu and footer');

@@ -94,6 +94,7 @@ const aliasArticles = {'/blog/who-were-the-vikings':'/history/who-was-a-viking',
 const readerItems = new Map([...articleLookup,...ancestryLookup,...blogLookup]);
 function directoryFor(path) {
   if(path==='/') return ['/mythology','/history','/runes','/sagas','/blog','/viking-world','/oath-and-thorn','/lost-magic','/newsletter'].filter(x=>pages[x]).map(href=>({href,title:pages[href][0],summary:pages[href][1]}));
+  if(path==='/living-traditions') return livingTraditions.map(x=>({href:'/blog/'+x.slug,title:x.title,summary:x.summary}));
   if(path==='/newsletter') return dispatchIssues.map(x=>({href:x.path,title:x.title,summary:x.description}));
   if(['/mythology','/history','/runes','/sagas','/ancestry','/blog'].includes(path)) return [...readerItems].filter(([href])=>href.startsWith(path+'/')).map(([href,x])=>({href,title:x.title,summary:x.summary}));
   return [];
