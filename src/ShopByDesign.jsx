@@ -1,6 +1,7 @@
 import React,{useRef,useState} from 'react';
 import {designs, designFilters, designsInCollection, offersForDesign, storefrontCollection} from './shop-designs.js';
 import './shop-designs.css';
+import { merchPreview } from './shop-thumbnail.js';
 
 export default function ShopByDesign(){
  const [collection,setCollection]=useState('All designs');
@@ -24,7 +25,7 @@ export default function ShopByDesign(){
   <dialog className="nn-design-dialog" ref={dialog} aria-labelledby="nn-design-detail-title" onClose={closeDesign} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}} onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}}}>
    <button type="button" className="nn-design-close" aria-label="Back to gallery" onClick={()=>dialog.current.close()} autoFocus>×</button>
    {selected&&<div className="nn-design-detail"><div className={`nn-design-stage${selected.lightBackground?' nn-design-light':''}`}><img src={selected.image} alt={selected.alt} width={selected.width} height={selected.height}/></div><section className="nn-design-info"> <h2 id="nn-design-detail-title">{selected.name}</h2><p className="nn-design-collections">{selected.collections.filter(c=>c!=='Existing designs').join(' · ')}</p>
-    <div className="nn-design-products"><h3>Choose a product ({offers.length})</h3>{offers.length?<ul>{offers.map(offer=><li key={offer.offerId}><a href={offer.url} target="_blank" rel="noopener noreferrer" aria-label={offer.title+" on Fourthwall (opens in a new tab)"}><div className="nn-design-product-image"><img src={offer.previewImage} alt={offer.title} loading="eager" decoding="async" onError={e=>{e.currentTarget.hidden=true;}}/></div><span className="nn-design-product-label"><strong>{offer.kind}</strong><span aria-hidden="true">→</span></span></a></li>)}</ul>:<p>This design is currently unavailable.</p>}</div>
+    <div className="nn-design-products"><h3>Choose a product ({offers.length})</h3>{offers.length?<ul>{offers.map(offer=><li key={offer.offerId}><a href={offer.url} target="_blank" rel="noopener noreferrer" aria-label={offer.title+" on Fourthwall (opens in a new tab)"}><div className="nn-design-product-image" data-merch-preview={merchPreview(offer.title)}><img src={offer.previewImage} alt={offer.title} loading="eager" decoding="async" onError={e=>{e.currentTarget.hidden=true;}}/></div><span className="nn-design-product-label"><strong>{offer.kind}</strong><span aria-hidden="true">→</span></span></a></li>)}</ul>:<p>This design is currently unavailable.</p>}</div>
     <p className="nn-design-shop-note">{selected.id.endsWith('-certificate')?'Physical matte print. The name line is blank for you to fill in. ':''}Select any available product for colors, sizes, pricing and checkout on Fourthwall.</p>
     <div className="nn-design-switch"><button type="button" onClick={()=>move(-1)} aria-label="Previous design">← Previous</button><output aria-live="polite">{index+1} / {shown.length}</output><button type="button" onClick={()=>move(1)} aria-label="Next design">Next →</button></div>
    </section></div>}
