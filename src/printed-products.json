@@ -1,100 +1,371 @@
 [
   {
+    "id": "dfc815fc-d38f-4a2e-a050-d3b92398f603",
+    "title": "See You in Valhalla T-Shirt",
+    "slug": "see-you-in-valhalla-t-shirt",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/0528e2d6-75fc-4e81-999e-87d01bae7d1a.webp",
+    "category": "Clothing",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/see-you-in-valhalla-t-shirt",
+    "provider": "Fourthwall"
+  },
+  {
+    "id": "a603607e-c3e1-4ae3-8863-dba671888ad5",
+    "title": "See You in Valhalla Hoodie",
+    "slug": "see-you-in-valhalla-hoodie",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/5c6952f0-88d3-49d2-8332-436be8caf5c1.webp",
+    "category": "Clothing",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/see-you-in-valhalla-hoodie",
+    "provider": "Fourthwall"
+  },
+  {
+    "id": "f071f370-8d21-492d-abae-4aa062373bf8",
+    "title": "See You in Valhalla Black Glossy Mug",
+    "slug": "see-you-in-valhalla-black-glossy-mug",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/7b8e61e2-9f9d-4bf6-b30f-e2a98580b2e8.webp",
+    "category": "Mugs",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/see-you-in-valhalla-black-glossy-mug",
+    "provider": "Fourthwall"
+  },
+  {
+    "id": "379be83f-02ef-4c9b-9700-356753ce2ef3",
+    "title": "Still Heathen T-Shirt",
+    "slug": "still-heathen-t-shirt",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/bb00f61f-3a32-43c1-8112-52b0f40208de.webp",
+    "category": "Clothing",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/still-heathen-t-shirt",
+    "provider": "Fourthwall"
+  },
+  {
+    "id": "dea71b64-d395-430b-a3cb-ccb1f3d654a4",
+    "title": "Bear of the Forge T-Shirt",
+    "slug": "bear-of-the-forge-t-shirt",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/5e794f3f-3c71-402c-8198-7e71224f77c9.webp",
+    "category": "Clothing",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/bear-of-the-forge-t-shirt",
+    "provider": "Fourthwall"
+  },
+  {
+    "id": "7320a6b4-b16b-4617-9940-b5d22af511fe",
+    "title": "The Last Longship T-Shirt",
+    "slug": "the-last-longship-t-shirt",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/a586bd3c-9adb-4927-a707-2716fecca649.webp",
+    "category": "Clothing",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/the-last-longship-t-shirt",
+    "provider": "Fourthwall"
+  },
+  {
+    "id": "0240cdfc-9433-4420-88ce-3282f35495e8",
+    "title": "One Eye on Midgard T-Shirt",
+    "slug": "one-eye-on-midgard-t-shirt",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/530882e0-507a-458c-ae4a-fc59c096589f.webp",
+    "category": "Clothing",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/one-eye-on-midgard-t-shirt",
+    "provider": "Fourthwall"
+  },
+  {
+    "id": "157b0398-2362-43f4-8bf5-2fbaafe8d63b",
+    "title": "Fenrir Breaks Free T-Shirt",
+    "slug": "fenrir-breaks-free-t-shirt",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/28add9fa-4f93-4dd4-bd54-b8765b9e4b53.webp",
+    "category": "Clothing",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/fenrir-breaks-free-t-shirt",
+    "provider": "Fourthwall"
+  },
+  {
+    "id": "c944c89f-a4e1-4fa5-85af-438bcb1aad89",
+    "title": "Raid Postponed, Coffee First T-Shirt",
+    "slug": "raid-postponed-coffee-first-t-shirt",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/3f740ea7-5bf5-4dd2-99f8-3db9fe88e87a.webp",
+    "category": "Clothing",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/raid-postponed-coffee-first-t-shirt",
+    "provider": "Fourthwall"
+  },
+  {
+    "id": "92a7fc65-3048-48a9-9239-3d2cd68edeb9",
+    "title": "Yggdrasil — Root and Crown T-Shirt",
+    "slug": "yggdrasil-root-and-crown-t-shirt",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/3bc4b8b3-6e4b-4e15-afdb-5e5ffde0d264.webp",
+    "category": "Clothing",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/yggdrasil-root-and-crown-t-shirt",
+    "provider": "Fourthwall"
+  },
+  {
+    "id": "f7595a93-d22c-433b-8588-ad624218cc91",
+    "title": "The Last Longship Mug",
+    "slug": "the-last-longship-mug",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/4a353628-34df-42bb-ac7f-d21fcec14a54.webp",
+    "category": "Mugs",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/the-last-longship-mug",
+    "provider": "Fourthwall"
+  },
+  {
+    "id": "bf1b4754-04ef-46c6-9d36-86e74d3150b1",
+    "title": "Bear of the Forge Mug",
+    "slug": "bear-of-the-forge-mug",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/821ceebe-aa42-4356-b010-86b78d2837d3.webp",
+    "category": "Mugs",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/bear-of-the-forge-mug",
+    "provider": "Fourthwall"
+  },
+  {
+    "id": "bca08a72-ace2-4310-9f3f-ce97fff7bf39",
+    "title": "Still Heathen Mug",
+    "slug": "still-heathen-mug",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/fbcf798e-4f11-415c-8833-35f75b9957e8.webp",
+    "category": "Mugs",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/still-heathen-mug",
+    "provider": "Fourthwall"
+  },
+  {
+    "id": "9f2301ad-a9d2-4449-b8e5-31affc18176d",
+    "title": "One Eye on Midgard Mug",
+    "slug": "one-eye-on-midgard-mug",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/67ef9e50-fd62-4fa3-80ba-8038c35fbb28.webp",
+    "category": "Mugs",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/one-eye-on-midgard-mug",
+    "provider": "Fourthwall"
+  },
+  {
+    "id": "a9b11716-80d8-4c28-8bfb-c6d9f7fafaef",
+    "title": "Sail of the North T-Shirt",
+    "slug": "sail-of-the-north-t-shirt",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/66993882-2404-49af-99f6-77646ab2a970.webp",
+    "category": "Clothing",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/sail-of-the-north-t-shirt",
+    "provider": "Fourthwall"
+  },
+  {
+    "id": "61044e0f-e7dc-4441-a161-6a78ebee52ed",
+    "title": "Fenrir Breaks Free Mug",
+    "slug": "fenrir-breaks-free-mug",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/01e62ace-e5e3-40a4-9e10-91b79656a194.webp",
+    "category": "Mugs",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/fenrir-breaks-free-mug",
+    "provider": "Fourthwall"
+  },
+  {
+    "id": "b8c449c1-77f8-4051-8915-90b1033f9906",
+    "title": "Yggdrasil — Root and Crown Mug",
+    "slug": "yggdrasil-root-and-crown-mug",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/385b566e-0952-4047-9aad-f12511ef0035.webp",
+    "category": "Mugs",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/yggdrasil-root-and-crown-mug",
+    "provider": "Fourthwall"
+  },
+  {
+    "id": "56ab5f44-9602-45fa-aaca-2d65b2579e39",
+    "title": "Raid Postponed, Coffee First Mug",
+    "slug": "raid-postponed-coffee-first-mug",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/b12653fb-0b08-4208-b23e-25b63937c586.webp",
+    "category": "Mugs",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/raid-postponed-coffee-first-mug",
+    "provider": "Fourthwall"
+  },
+  {
+    "id": "79ce09ee-6858-4a18-8f6a-a31bb0879a37",
+    "title": "Sail of the North Mug",
+    "slug": "sail-of-the-north-mug",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/37a390c0-c7e8-4927-83b0-cb5a9427d437.webp",
+    "category": "Mugs",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/sail-of-the-north-mug",
+    "provider": "Fourthwall"
+  },
+  {
+    "id": "fce14f88-3a92-4a97-ac3f-414153a0c0dd",
+    "title": "Raven at Dusk Mug",
+    "slug": "raven-at-dusk-mug",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/20a897ea-d203-431a-bd01-20d2d74e5e9a.webp",
+    "category": "Mugs",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/raven-at-dusk-mug",
+    "provider": "Fourthwall"
+  },
+  {
+    "id": "23c8c345-e088-457a-b07c-0d057863e815",
+    "title": "Raven at Dusk T-Shirt",
+    "slug": "raven-at-dusk-t-shirt",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/a1e90645-b94e-431d-af77-f3569e07a0ac.webp",
+    "category": "Clothing",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/raven-at-dusk-t-shirt",
+    "provider": "Fourthwall"
+  },
+  {
+    "id": "4c9b78b0-fa08-4f49-9195-37b340ad009a",
+    "title": "Cosmic Horror Lighthouse Poster — Stormy Ocean Art",
+    "slug": "cosmic-horror-lighthouse-poster-stormy-ocean-art",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/1da69de5-bb7d-42ef-a4b2-8a5b568d1c14.webp",
+    "category": "Posters",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/cosmic-horror-lighthouse-poster-stormy-ocean-art",
+    "provider": "Fourthwall",
+    "legacyIds": [
+      "6af794520efbcd8aa20970b4"
+    ]
+  },
+  {
+    "id": "53455566-cee4-465c-bf15-3cddcce9eabd",
+    "title": "Huginn and Muninn Raven Moon T-Shirt",
+    "slug": "huginn-and-muninn-raven-moon-t-shirt",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/6aa1cc0d-6668-45d0-8757-6f6d38a50dc3.webp",
+    "category": "Clothing",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/huginn-and-muninn-raven-moon-t-shirt",
+    "provider": "Fourthwall",
+    "legacyIds": [
+      "6afc474554d887bcf2091307"
+    ]
+  },
+  {
+    "id": "25ff76f8-a034-44eb-b39b-540fb88bd9f5",
+    "title": "Mjolnir — Blue and Silver Mouse Pad",
+    "slug": "mjolnir-blue-and-silver-mouse-pad",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/36658225-8a96-4acc-873d-9b57452365a0.webp",
+    "category": "Accessories",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/mjolnir-blue-and-silver-mouse-pad",
+    "provider": "Fourthwall"
+  },
+  {
+    "id": "3376697a-9899-4ede-a33f-29812d85f24e",
+    "title": "Mjolnir T-Shirt — Blue and Silver Thor Hammer",
+    "slug": "mjolnir-t-shirt-blue-and-silver-thor-hammer",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/d4c77477-b70b-49be-a3e8-4de47cb733c0.webp",
+    "category": "Clothing",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/mjolnir-t-shirt-blue-and-silver-thor-hammer",
+    "provider": "Fourthwall",
+    "legacyIds": [
+      "6af676bcfbfb73378d0931db"
+    ]
+  },
+  {
+    "id": "838be898-fcfd-43f5-8151-4f38634ef4fc",
+    "title": "Mjolnir Black Mug — Silver and Blue",
+    "slug": "mjolnir-black-mug-silver-and-blue",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/93e5f29b-4446-4564-91e6-7c55b9f71667.webp",
+    "category": "Mugs",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/mjolnir-black-mug-silver-and-blue",
+    "provider": "Fourthwall"
+  },
+  {
+    "id": "9d2c6c9a-bb8d-49f1-98cc-1c6f2cc818e3",
+    "title": "Mjolnir Mug — Blue and Silver Thor Hammer",
+    "slug": "mjolnir-mug-blue-and-silver-thor-hammer",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/f93ed212-8930-45e3-b34b-3c0300f6de24.webp",
+    "category": "Mugs",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/mjolnir-mug-blue-and-silver-thor-hammer",
+    "provider": "Fourthwall",
+    "legacyIds": [
+      "6af5e4de248fa7f0c60773ae"
+    ]
+  },
+  {
+    "id": "09c73957-ee79-46f5-bf81-46e8a09ae802",
+    "title": "My Social Battery Is Dead Mug",
+    "slug": "my-social-battery-is-dead-mug",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/22090898-9dd5-4a8d-8db7-0df44f1a88fd.webp",
+    "category": "Mugs",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/my-social-battery-is-dead-mug",
+    "provider": "Fourthwall",
+    "legacyIds": [
+      "6af795c745a65aa8f50e27ff"
+    ]
+  },
+  {
+    "id": "58b09bfa-f815-4562-9149-65c8e7ebf129",
+    "title": "Pillage the Village — Viking Girl Toddler T-Shirt",
+    "slug": "pillage-the-village-viking-girl-toddler-t-shirt",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/5ef1895f-40af-4aae-a04a-30e1038e0fc7.webp",
+    "category": "Clothing",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/pillage-the-village-viking-girl-toddler-t-shirt",
+    "provider": "Fourthwall",
+    "legacyIds": [
+      "6b01077a0b4915ba460e1b2a"
+    ]
+  },
+  {
+    "id": "60dcfcf3-febe-4450-9e7d-3205f85aee21",
+    "title": "Pillage the Village — Viking Boy Toddler T-Shirt",
+    "slug": "pillage-the-village-viking-boy-toddler-t-shirt",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/28e3135d-341b-48eb-a41e-c6eeee5ef255.webp",
+    "category": "Clothing",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/pillage-the-village-viking-boy-toddler-t-shirt",
+    "provider": "Fourthwall",
+    "legacyIds": [
+      "6b0106fa398685752b0e98da"
+    ]
+  },
+  {
+    "id": "03c7ef91-b2ab-4bb5-87d4-81c895988379",
+    "title": "Pillage the Village — Viking Baby Bodysuit",
+    "slug": "pillage-the-village-viking-baby-bodysuit",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/b11d3059-87d8-4644-b81a-d2467e943de5.webp",
+    "category": "Clothing",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/pillage-the-village-viking-baby-bodysuit",
+    "provider": "Fourthwall",
+    "legacyIds": [
+      "6b010171aeefeda0760632c8"
+    ]
+  },
+  {
+    "id": "bcbdc7c2-23cd-4be2-9441-801c309382e5",
+    "title": "Skål Brother Viking T-Shirt with Beer Mugs and Norse Ravens",
+    "slug": "skaal-brother-viking-t-shirt-with-beer-mugs-and-norse-ravens",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/001799f2-113f-4bc6-94b5-0b39348c061e.webp",
+    "category": "Clothing",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/skaal-brother-viking-t-shirt-with-beer-mugs-and-norse-ravens",
+    "provider": "Fourthwall"
+  },
+  {
+    "id": "df183c22-99aa-49ec-8eef-4c1c21ce7418",
+    "title": "Ravens of the Allfather — Mjölnir & Serpent Knotwork T-Shirt",
+    "slug": "ravens-of-the-allfather-mjoelnir-serpent-knotwork-t-shirt",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/bc7347d9-2ce8-4daa-b91c-c3bd22260192.webp",
+    "category": "Clothing",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/ravens-of-the-allfather-mjoelnir-serpent-knotwork-t-shirt",
+    "provider": "Fourthwall"
+  },
+  {
+    "id": "9a662d2d-1e57-4570-b454-f7f678149a52",
+    "title": "Pillage the Village — Viking Baby T-Shirt",
+    "slug": "pillage-the-village-viking-baby-t-shirt",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/e69415cd-defc-4db6-ac5e-7e71f724162a.webp",
+    "category": "Clothing",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/pillage-the-village-viking-baby-t-shirt",
+    "provider": "Fourthwall",
+    "legacyIds": [
+      "6b01035d4b4fb0355203e104"
+    ]
+  },
+  {
+    "id": "30966658-e40a-414d-9913-83c16a5dfb2d",
+    "title": "Honorary Shield-Maiden Certificate — By Decree of Odin",
+    "slug": "honorary-shield-maiden-certificate-by-decree-of-odin",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/682a37c5-0436-4457-80c7-fea71cb5ee82.webp",
+    "category": "Certificates",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/honorary-shield-maiden-certificate-by-decree-of-odin",
+    "provider": "Fourthwall"
+  },
+  {
+    "id": "2824a296-138e-46cf-803d-8fecfdba2086",
+    "title": "Honorary Viking Certificate — By Decree of Odin",
+    "slug": "honorary-viking-certificate-by-decree-of-odin",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/ace617c7-2280-44d8-9dca-e5a32574a49f.webp",
+    "category": "Certificates",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/honorary-viking-certificate-by-decree-of-odin",
+    "provider": "Fourthwall"
+  },
+  {
+    "id": "768a700c-c912-4612-a268-825a6bc3754e",
+    "title": "Silver Knotwork Mjölnir — Thor’s Hammer T-Shirt",
+    "slug": "silver-knotwork-mjoelnir-thors-hammer-t-shirt",
+    "cover": "https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/0dec6390-01f5-4921-839e-d3168d5b36fd.webp",
+    "category": "Clothing",
+    "href": "https://viking-nomad-design-shop.fourthwall.com/products/silver-knotwork-mjoelnir-thors-hammer-t-shirt",
+    "provider": "Fourthwall"
+  },
+  {
     "id": "6b2a0f0707e60b53c104df23",
     "title": "The Thirteen Yule Lads – 2027 Norse Nomad Illustrated Wall Calendar",
     "category": "Calendars",
     "href": "https://norse-nomad.printify.me/product/36596677",
-    "cover": "https://images-api.printify.com/mockup/6b2a0f0707e60b53c104df23/109700/128104/the-thirteen-yule-lads-2027-norse-nomad-illustrated-wall-calendar.jpg?camera_label=cover&revision=1797918804510&s=400"
-  },
-  {
-    "id": "6afa861c674e3a60a50c9fcd",
-    "title": "Huginn and Muninn Raven Moon Wrapping Paper Norse Knotwork Gift Wrap",
-    "category": "Wrapping Paper",
-    "href": "https://norse-nomad.printify.me/product/35558866",
-    "cover": "https://images.printify.com/mockup/6afa861c674e3a60a50c9fcd/102991/99611/black-and-white-abstract-pattern-wrapping-paper.jpg?camera_label=context-1"
-  },
-  {
-    "id": "6af795c745a65aa8f50e27ff",
-    "title": "My Social Battery Is Dead Mug Skeleton Coffee Cup 11 or 15 oz",
-    "category": "Mugs",
-    "href": "https://norse-nomad.printify.me/product/35559028",
-    "cover": "https://images.printify.com/mockup/6af795c745a65aa8f50e27ff/65216/101394/my-social-battery-is-dead-mug-skeleton-coffee-cup-11-or-15-oz.jpg?camera_label=context-8"
-  },
-  {
-    "id": "6af794520efbcd8aa20970b4",
-    "title": "Cosmic Horror Lighthouse Poster Stormy Ocean Art",
-    "category": "Posters",
-    "href": "https://norse-nomad.printify.me/product/35558864",
-    "cover": "https://images.printify.com/mockup/6af794520efbcd8aa20970b4/92396/127015/cosmic-horror-lighthouse-poster-stormy-ocean-art.jpg?camera_label=front-2"
-  },
-  {
-    "id": "6af74314dbddd3ec260c8ab6",
-    "title": "I Prefer the Company of Dogs Mug Six Puppies 11 or 15 oz",
-    "category": "Mugs",
-    "href": "https://norse-nomad.printify.me/product/35559027",
-    "cover": "https://images.printify.com/mockup/6af74314dbddd3ec260c8ab6/65216/6312/i-prefer-the-company-of-dogs-mug-six-puppies-11-or-15-oz.jpg?camera_label=left"
-  },
-  {
-    "id": "6af73e8b53f1933aea0376a1",
-    "title": "Cat Hair Is My Glitter Mug Silver Tabby Cat 11 or 15 oz",
-    "category": "Mugs",
-    "href": "https://norse-nomad.printify.me/product/35559026",
-    "cover": "https://images.printify.com/mockup/6af73e8b53f1933aea0376a1/65216/101394/cat-hair-is-my-glitter-mug-silver-tabby-cat-11-or-15-oz.jpg?camera_label=context-8"
-  },
-  {
-    "id": "6af73c6356006e5c8a0e4c52",
-    "title": "My Dog and I Talk About You Mug Golden Retriever 11 or 15 oz",
-    "category": "Mugs",
-    "href": "https://norse-nomad.printify.me/product/35558865",
-    "cover": "https://images.printify.com/mockup/6af73c6356006e5c8a0e4c52/65216/101394/my-dog-and-i-talk-about-you-mug-golden-retriever-11-or-15-oz.jpg?camera_label=context-8"
-  },
-  {
-    "id": "6af676bcfbfb73378d0931db",
-    "title": "Mjolnir T-Shirt Blue and Silver Thor Hammer Norse Design",
-    "category": "Clothing",
-    "href": "https://norse-nomad.printify.me/product/35561017",
-    "cover": "https://images.printify.com/mockup/6af676bcfbfb73378d0931db/18102/92581/mjolnir-t-shirt-blue-and-silver-thor-hammer-norse-design.jpg?camera_label=person-4"
-  },
-  {
-    "id": "6af5e4de248fa7f0c60773ae",
-    "title": "Mjolnir Mug Blue and Silver Thor Hammer 11 or 15 oz",
-    "category": "Mugs",
-    "href": "https://norse-nomad.printify.me/product/35558868",
-    "cover": "https://images.printify.com/mockup/6af5e4de248fa7f0c60773ae/65216/6311/mjolnir-mug-blue-and-silver-thor-hammer-11-or-15-oz.jpg?camera_label=right"
-  },
-  {
-    "id": "6b01077a0b4915ba460e1b2a",
-    "title": "Pillage the Village — Viking Girl Toddler T-Shirt (2T–5T)",
-    "category": "Clothing",
-    "href": "https://norse-nomad.printify.me/product/35575194",
-    "cover": "https://d123s6f1z9g2wk.cloudfront.net/files/2026/12/20261206020434-1f1f1196-1cb9-6daa-9c5d-7adf9c3ef7e7.png"
-  },
-  {
-    "id": "6b0106fa398685752b0e98da",
-    "title": "Pillage the Village — Viking Boy Toddler T-Shirt (2T–5T)",
-    "category": "Clothing",
-    "href": "https://norse-nomad.printify.me/product/35575190",
-    "cover": "https://d123s6f1z9g2wk.cloudfront.net/files/2026/12/20261206020516-1f1f1197-af48-6256-a72b-765962e1e0f5.png"
-  },
-  {
-    "id": "6b01035d4b4fb0355203e104",
-    "title": "Pillage the Village — Viking Baby T-Shirt (6M–24M)",
-    "category": "Clothing",
-    "href": "https://norse-nomad.printify.me/product/35575191",
-    "cover": "https://d123s6f1z9g2wk.cloudfront.net/files/2026/12/20261206020557-1f1f1199-347d-661e-b08f-c2176eed74b9.png"
-  },
-  {
-    "id": "6b010171aeefeda0760632c8",
-    "title": "Pillage the Village — Viking Baby Bodysuit (NB–24M)",
-    "category": "Clothing",
-    "href": "https://norse-nomad.printify.me/product/35575193",
-    "cover": "https://d123s6f1z9g2wk.cloudfront.net/files/2026/12/20261206020335-1f1f1193-eacf-6972-b958-4652eb0e5369.png"
-  },
-  {
-    "id": "6afc474554d887bcf2091307",
-    "title": "Huginn and Muninn Raven Moon T-Shirt Blue and Silver Norse Design",
-    "category": "Clothing",
-    "href": "https://norse-nomad.printify.me/product/35559154",
-    "cover": "https://images.printify.com/mockup/6afc474554d887bcf2091307/38191/97992/huginn-and-muninn-raven-moon-t-shirt-blue-and-silver-norse-design.jpg?camera_label=front"
+    "cover": "https://images-api.printify.com/mockup/6b2a0f0707e60b53c104df23/109700/128104/the-thirteen-yule-lads-2027-norse-nomad-illustrated-wall-calendar.jpg?camera_label=cover&revision=1797918804510&s=400",
+    "provider": "Printify",
+    "seasonal": true
   }
 ]

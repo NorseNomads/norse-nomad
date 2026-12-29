@@ -6,7 +6,7 @@ function parseProducts(productsParam) {
   return productsParam.split(',').map(item => {
     const [id, qty] = item.split(':');
     const quantity = Math.max(1, parseInt(qty, 10) || 1);
-    const product = printedProducts.find(p => p.id === id);
+    const product = printedProducts.find(p => p.id === id || p.legacyIds?.includes(id));
     return product ? { ...product, quantity } : { id, title: `Product ${id}`, href: null, quantity };
   }).filter(Boolean);
 }
@@ -21,11 +21,11 @@ export default function CheckoutPage() {
   return (
     <div style={{ maxWidth: 720, margin: '40px auto', padding: '0 20px', color: '#f1eee5', fontFamily: 'system-ui, sans-serif' }}>
       <h1 style={{ fontFamily: 'Bebas Neue, Impact, sans-serif', fontSize: 42, margin: '0 0 8px' }}>Your Cart</h1>
-      <p style={{ opacity: 0.8, marginTop: 0 }}>Review your items and continue to Printify to complete purchase.</p>
+      <p style={{ opacity: 0.8, marginTop: 0 }}>Review your items and open the product’s storefront to choose variants, set the quantity, and complete your purchase.</p>
 
       {coupon && (
         <div style={{ background: '#112737', padding: '12px 16px', borderRadius: 6, margin: '16px 0' }}>
-          Coupon code: <strong>{coupon}</strong> (applied at checkout on Printify if valid)
+          Coupon code: <strong>{coupon}</strong> (enter at the product’s checkout if supported and valid)
         </div>
       )}
 
@@ -42,15 +42,15 @@ export default function CheckoutPage() {
               </div>
               {item.href ? (
                 <a href={item.href} target="_blank" rel="noopener noreferrer" style={{ background: '#c3d9e9', color: '#102536', padding: '10px 16px', textDecoration: 'none', fontWeight: 700, borderRadius: 4 }}>
-                  Buy on Printify →
+                  View on {item.provider} →
                 </a>
               ) : (
-                <span style={{ opacity: 0.5 }}>Link unavailable</span>
+                <a href="/shop" style={{color:"#c3d9e9"}}>Browse current products →</a>
               )}
             </div>
           ))}
           <p style={{ marginTop: 24, fontSize: 14, opacity: 0.7 }}>
-            Each item opens on Printify’s secure checkout. Complete your purchase there.
+            Each item opens on its listed storefront. Confirm product options, quantity, any coupon, and total before paying.
           </p>
         </div>
       )}
