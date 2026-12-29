@@ -1,0 +1,77 @@
+/* Actual edition covers on the existing reading guides and review cards. */
+.book-pick.book-with-cover {
+  grid-template-columns: minmax(115px, 158px) minmax(0, 1fr);
+  align-items: start;
+  column-gap: 26px;
+}
+.book-pick-feature.book-with-cover {
+  grid-template-columns: minmax(150px, 200px) minmax(0, 1fr);
+  column-gap: 30px;
+}
+.book-cover {
+  display: grid;
+  align-self: start;
+  place-items: center;
+  width: 100%;
+  max-width: 200px;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #253347;
+  box-shadow: 0 5px 14px #0a101c40;
+  text-decoration: none;
+}
+.book-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  object-fit: contain;
+}
+.book-cover-missing {
+  padding: 12px;
+  color: #e5eaf0;
+  text-align: center;
+  font: 600 13px/1.4 Arial, sans-serif;
+}
+a.book-cover:focus-visible {
+  outline: 3px solid #94c8ee;
+  outline-offset: 4px;
+}
+.review-card > .book-review-heading {
+  display: grid;
+  grid-template-columns: minmax(90px, 120px) minmax(0, 1fr);
+  align-items: start;
+  gap: 17px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.book-review-heading small {
+  display: block;
+  margin: 0 0 6px;
+  font: 700 10px/1.3 Arial, sans-serif;
+  letter-spacing: .12em;
+  color: #8f4f38;
+}
+.review-card:nth-child(even) .book-review-heading small {
+  color: #d7b47e;
+}
+.book-review-heading h2 {
+  font-size: clamp(28px, 3vw, 38px);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 620px) {
+  .book-pick.book-with-cover, .book-pick-feature.book-with-cover {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 20px;
+  }
+  .book-pick .book-cover { justify-self: center; max-width: 160px; }
+  .book-pick-feature .book-cover { max-width: 180px; }
+}
+@media (max-width: 370px) {
+  .review-card > .book-review-heading {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .review-card .book-cover { justify-self: center; max-width: 130px; }
+}
