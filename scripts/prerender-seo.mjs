@@ -71,6 +71,7 @@ const pages = {
   '/books/best-viking-age-history-books': ['Best Viking-Age History Books', 'Books on Viking-Age history, archaeology, society, trade, law, and migration.'],
   '/blog': ['Journal', 'Illustrated features, essays, and source notes from Norse Nomad.'],
   ...Object.fromEntries(projectRoutes.map(r=>[r.path,[r.title,r.summary]])),
+  '/valhalla': ['See You in Valhalla', 'Shop the shirt Magnus wears in the Ragnarök ad, plus the matching hoodie and black and white coffee mugs from Norse Nomad.'],
   '/shop-by-design': [designTitle, designDescription],
   '/shop': ['Norse Nomad Shop', 'Shop Norse Nomad digital downloads, rune guides, shirts, mugs, posters, and printed gifts.'],
   '/about': ['About Norse Nomad', 'Learn why Norse Nomad exists and its approach to Norse history, mythology, and evidence.'],
@@ -117,7 +118,8 @@ function renderHtml(path) {
   const edition = dispatchIssues.find(issue=>issue.path===path);
   const article = Boolean(edition) || isArticle(path);
   const dispatchCover = (path==='/newsletter'?dispatchIssues.at(-1):edition)?.blocks.find(b=>b.type==='image')?.image;
-  const cover = path===magicProject.path?{src:magicProject.emblem,alt:magicProject.emblemAlt}:(dispatchCover || blogCovers.get(path));
+  const cover = path==='/valhalla' ? {src:'/valhalla-media/magnus.webp',alt:'Magnus reveals the See You in Valhalla shirt.'} :
+    path===magicProject.path?{src:magicProject.emblem,alt:magicProject.emblemAlt}:(dispatchCover || blogCovers.get(path));
   const coverUrl = cover ? new URL(cover.src, base).href : null;
   const meta = (attr, key, value) => '<meta ' + attr + '="' + key + '" content="' + escapeHtml(value) + '">';
   const schema = article

@@ -1,0 +1,98 @@
+.val-shop {
+  --gold:#efcd92;
+  --lite:#f3f5f8;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --navy:#0a1724;
+  background:var(--navy);
+  color:var(--lite);
+  font-family:Arial,sans-serif;
+  isolation:isolate;
+}
+.val-shop :is(a,button):focus-visible {outline:3px solid var(--gold);outline-offset:4px}
+.val-shop button {cursor:pointer;letter-spacing:normal;text-transform:none}
+.val-shop .val-hero {
+  display:grid;
+  grid-template-columns:1fr 1.05fr;
+  max-width:1390px;
+  margin:auto;
+  align-items:stretch;
+  background:radial-gradient(ellipse at 54% 35%,#1e3548 0,transparent 64%);
+}
+.val-photo {display:block;position:relative;min-height:clamp(404px,36vw,500px)}
+.val-photo img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:51% 44%}
+.val-photo:after {content:'';position:absolute;inset:0;background:linear-gradient(0deg,var(--navy),transparent 18%),linear-gradient(90deg,var(--navy),transparent 12%,transparent 79%,#102131)}
+.val-copy {padding:42px 5% 42px 10%;align-self:center;position:relative}
+.val-shop .val-eyebrow {display:flex;align-items:center;gap:13px;margin:0 0 18px;color:var(--gold);font:bold 11px/1.4 Arial,sans-serif;letter-spacing:.23em;text-transform:uppercase}
+.val-eyebrow:before {content:'';width:40px;height:1px;background:currentColor}
+.val-shop .val-copy h1 {font:600 clamp(61px,6.2vw,94px)/.92 var(--serif);letter-spacing:-.044em;text-transform:none;color:var(--lite);margin:0}
+.val-copy h1 span {display:block;color:var(--gold);font-size:1.18em}
+.val-actions,.val-cta,.val-watch,.val-tools,.val-tools a {display:flex;align-items:center}
+.val-actions {gap:clamp(16px,2vw,32px);margin-top:34px;flex-wrap:wrap}
+.val-shop .val-cta {justify-content:center;min-height:50px;gap:26px;background:var(--gold);color:#101c27;padding:12px 22px;font-size:16px;font-weight:bold;border-radius:4px}
+.val-cta:hover {background:#ffe3b3}
+.val-shop .val-watch {border:0;background:none;padding:6px 0;gap:9px;color:inherit;font:600 15px/1.3 Arial,sans-serif;min-height:44px}
+.val-shop .val-watch span {font-size:13px;font-weight:normal;color:#c0ccd8}
+.val-watch:hover {color:var(--gold)}
+.val-items {max-width:1230px;margin:auto;padding:34px clamp(22px,4.5vw,65px) 54px;scroll-margin-top:95px}
+.val-line {display:flex;align-items:center;gap:20px;margin-bottom:20px}
+.val-line:before {content:'';flex:1;height:1px;background:#405363}
+.val-shop .val-line h2 {order:-1;margin:0;color:#f3f5f8;font:600 35px/1.1 var(--serif);letter-spacing:-.02em;text-transform:none}
+.val-line span {font-size:11px;color:#bacbd6;letter-spacing:.14em}
+.val-products {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.val-shop .val-product {display:block;text-decoration:none;color:inherit}
+.val-display {display:flex;align-items:center;justify-content:center;aspect-ratio:1.07;border-radius:5px;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#f7f9fa 0%,#c2d1dc 84%,#9bb0be 100%)}
+.val-display img {display:block;width:86%;max-width:none;height:auto;filter:drop-shadow(0 7px 7px #0c24342e)}
+.val-info {padding:16px 0 0}
+.val-shop .val-info h3 {display:flex;align-items:center;justify-content:space-between;color:#f3f5f8;font:600 20px/1.1 Arial,sans-serif;margin:0 0 7px;text-transform:none;letter-spacing:-.02em}
+.val-info h3 svg {color:#c4d3e1}
+.val-info strong,.val-info small {display:block}
+.val-info strong {font:600 16px/1.4 Arial,sans-serif;color:var(--gold)}
+.val-info small {font:normal 14px/1.45 Arial,sans-serif;letter-spacing:normal;color:#bfccd7;margin-top:4px;text-transform:none}
+.val-shop .val-note {margin:30px 0 0;border-top:1px solid #293f50;padding-top:20px;color:#bfccd7;font:14px/1.5 Arial,sans-serif;text-align:center}
+.val-product:hover .val-info h3,.val-product:hover svg {color:var(--gold)}
+.val-shop .val-dialog {background:#0a1724;color:inherit;border:0;padding:0;max-height:96dvh;max-width:96vw;margin:auto;border-radius:8px}
+.val-dialog::backdrop {background:#03080fec}
+body:has(.val-dialog[open]) {overflow:hidden}
+.val-player {position:relative;width:min(94vw,46svh,490px)}
+.val-player video {display:block;width:100%;aspect-ratio:9/16}
+.val-player .val-hit {position:absolute;inset:0 0 58px}
+.val-player .val-close,.val-tools button {border:0;color:white;background:#08131fe6;min-width:44px;min-height:44px}
+.val-player .val-close {position:absolute;z-index:1;top:11px;right:11px;font:29px Arial,sans-serif;border-radius:50%;padding:0}
+.val-tools {background:#0c1f30;justify-content:space-between;height:58px;padding:0 16px}
+.val-tools button {padding:0 6px;font:bold 15px Arial,sans-serif;background:transparent}
+.val-tools a {min-height:44px;gap:8px;font:bold 16px Arial,sans-serif;color:var(--gold)}
+@media (min-width:761px) and (max-width:990px){
+  .val-copy {padding:36px 15px}
+  .val-shop .val-cta {gap:14px;padding:12px 16px}
+  .val-shop .val-watch {gap:6px;font-size:14px}
+}
+@media (max-width:760px) {
+  .val-shop .val-hero {display:block;background:none}
+  .val-photo {min-height:0;height:clamp(240px,73vw,365px)}
+  .val-photo img {object-position:50% 43%}
+  .val-photo:after {background:linear-gradient(0deg,var(--navy),transparent 21%)}
+  .val-copy {margin:-7px auto 0;padding:0 14px;text-align:center}
+  .val-shop .val-eyebrow {justify-content:center;gap:9px;font-size:10px;margin-bottom:9px}
+  .val-eyebrow:after,.val-eyebrow:before {content:'';width:26px;height:1px;background:currentColor}
+  .val-shop .val-copy h1 {font-size:clamp(29px,9.3vw,54px);line-height:1.12}
+  .val-copy h1 span {display:inline;font-size:inherit}
+  .val-actions {justify-content:center;gap:clamp(13px,5vw,25px);margin-top:18px}
+  .val-shop .val-cta {min-height:46px;gap:13px;padding:10px 17px;font-size:15px}
+  .val-shop .val-watch {gap:7px;font-size:14px}
+  .val-shop .val-watch span {font-size:12px}
+  .val-items {padding:29px 5vw 32px}
+  .val-line {margin-bottom:15px;gap:14px}
+  .val-shop .val-line h2 {font-size:26px}
+  .val-products {grid-template-columns:repeat(2,minmax(0,1fr));gap:23px 14px}
+  .val-display {aspect-ratio:1}
+  .val-display img {width:89%}
+  .val-info {padding-top:11px}
+  .val-shop .val-info h3 {font-size:17px;margin-bottom:4px}
+  .val-info strong {font-size:15px}
+  .val-info small {font-size:12px;margin-top:2px}
+  .val-shop .val-note {margin-top:20px;padding:15px 8px 0}
+}
+@media (max-width:360px) {
+  .val-shop .val-watch span {display:none}
+  .val-shop .val-cta {padding:10px 12px}
+}

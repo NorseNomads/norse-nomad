@@ -1,4 +1,5 @@
 import { issues as dispatchIssues } from '../src/dispatch-issues.js';
+import {offersForDesign} from '../src/shop-designs.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -32,6 +33,7 @@ test('every sitemap page renders content instead of an error or an accidental 40
     assert.equal(new Set(gallery.map(x=>x.id)).size,gallery.length);
     const sitemap=await readFile(new URL('public/sitemap.xml',root),'utf8');
     const paths=[...sitemap.matchAll(/<loc>https:\/\/norsenomad.com([^<]*)<\/loc>/g)].map(m=>m[1]);
+    assert.ok(paths.includes('/valhalla'));
     for(const item of gallery){
       if(item.href.startsWith('/'))assert.ok(paths.includes(item.href), 'gallery destination exists in sitemap: '+item.href);
       if(item.src?.startsWith('/'))await readFile(new URL('public'+item.src, root));
@@ -47,6 +49,14 @@ test('every sitemap page renders content instead of an error or an accidental 40
       assert.equal((header.match(/href="\/shop"/g)||[]).length,1,path+' has one Shop link with menus closed');
       assert.match(header,/<\/nav>\s*<a [^>]*href="\/shop"/,path+' keeps Shop outside the collapsible nav');
       assert.match(html,/<footer>[\s\S]*?<a href="\/shop">Shop<\/a>[\s\S]*?<\/footer>/,path+' links to Shop in the footer');
+      if(path==='/valhalla'){
+        const items=offersForDesign('see-you-in-valhalla');
+        const cards=[...html.matchAll(/class="val-product" href="([^"]+)"/g)].map(match=>match[1]);
+        assert.deepEqual(cards.slice().sort(),items.map(item=>item.url).sort());
+        assert.match(cards[0],/see-you-in-valhalla-t-shirt$/);
+        assert.ok(html.includes('class="val-hit" href="'+cards[0]+'"'));
+        assert.match(html,/<video[^>]*src="\/valhalla-media\/ragnarok.mp4"/);
+      }
       if(path==='/'||path===''){
         assert.match(html,/norse-nomad-emblem\.webp/,'homepage uses the local brand artwork');
         assert.match(html,/class="visual-lead" href="\/blog\/iceland-thirteen-yule-lads"><img/,'lead image links to its article');
