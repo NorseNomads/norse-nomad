@@ -77,11 +77,12 @@ const listings = [
   ["yggdrasil","b8c449c1-77f8-4051-8915-90b1033f9906","yggdrasil-root-and-crown-mug","Yggdrasil — Root and Crown Mug","Mug","https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/385b566e-0952-4047-9aad-f12511ef0035.webp"],
   ["see-you-in-valhalla","dfc815fc-d38f-4a2e-a050-d3b92398f603","see-you-in-valhalla-t-shirt","See You in Valhalla T-Shirt","T-shirt","https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/0528e2d6-75fc-4e81-999e-87d01bae7d1a.webp"],
   ["see-you-in-valhalla","a603607e-c3e1-4ae3-8863-dba671888ad5","see-you-in-valhalla-hoodie","See You in Valhalla Hoodie","Hoodie","https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/5c6952f0-88d3-49d2-8332-436be8caf5c1.webp"],
-  ["see-you-in-valhalla","f071f370-8d21-492d-abae-4aa062373bf8","see-you-in-valhalla-black-glossy-mug","See You in Valhalla Black Glossy Mug","Mug","https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/7b8e61e2-9f9d-4bf6-b30f-e2a98580b2e8.webp"],
+  ["see-you-in-valhalla","f071f370-8d21-492d-abae-4aa062373bf8","see-you-in-valhalla-black-glossy-mug","See You in Valhalla Black Glossy Mug","Black mug","https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/7b8e61e2-9f9d-4bf6-b30f-e2a98580b2e8.webp"],
+  ["see-you-in-valhalla","851c8b60-a6a4-4e43-8f5f-608c6ce1ed32","see-you-in-valhalla-white-glossy-mug","See You in Valhalla White Glossy Mug","White mug","https://cdn.fourthwall.com/customizations/sh_f7b96c2c-7d77-4e4d-9a03-b48d281185c7/75ee647d-36f8-43d0-84fc-b432466d10dd.webp","2026-12-29"],
 ];
-export const verifiedOffers = listings.map(([designId,offerId,slug,title,kind,previewImage])=>({
+export const verifiedOffers = listings.map(([designId,offerId,slug,title,kind,previewImage,checkedAt='2026-12-28'])=>({
   designId,offerId,title,kind,previewImage,url:storefront+'/products/'+slug,
-  checkedAt:'2026-12-28',provider:'Fourthwall',status:'verified-live'
+  checkedAt,provider:'Fourthwall',status:'verified-live'
 }));
 export function offersForDesign(id, offers=verifiedOffers) {
  return offers.filter(offer => {
