@@ -1,5 +1,4 @@
 import { livingTraditions } from './living-traditions.js';
-import printedProducts from './printed-products.json';
 import { holidayStories } from './holiday-stories.js';
 import { archaeologyStories } from './archaeology-stories.js';
 import { yuleEssay, yulePath, youtubeUrl } from './yule-essay.js';
@@ -108,9 +107,8 @@ export function OathAndThorn() {
   );
 }
 
-export function SocialHub(){const calendar=printedProducts.find(p=>p.id==='6b2a0f0707e60b53c104df23');const links=[
+export function SocialHub(){const links=[
   ...archaeologyStories.map(a=>({href:'/blog/'+a.slug,title:a.title,text:a.summary,tag:a.category,image:a.cover.src,alt:a.cover.alt,width:a.cover.width,height:a.cover.height,cta:'READ THE STORY →'})),
-  ...(calendar?[{href:calendar.href,title:'2027 Yule Lads Wall Calendar',text:'All thirteen mischievous Icelandic Christmas visitors in one illustrated calendar. $24.99 USD plus shipping.',tag:'FEATURED · NORSE NOMAD SHOP',image:calendar.cover,alt:'Cover of the illustrated Norse Nomad 2027 Yule Lads wall calendar',width:400,height:400,cta:'SHOP THE CALENDAR ↗',calendar:true}]:[]),
   {href:yuleLadsPath,title:yuleLadsEssay.title,text:yuleLadsEssay.summary,tag:'ILLUSTRATED FOLKLORE',cta:'MEET ALL THIRTEEN →'},
   ...livingTraditions.map(a=>({href:'/blog/'+a.slug,title:a.title,text:a.summary,tag:'LIVING TRADITIONS'})),
   ...holidayStories.map(a=>({href:'/blog/'+a.slug,title:a.title,text:a.summary,tag:a.category})),
