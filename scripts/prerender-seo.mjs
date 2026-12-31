@@ -75,6 +75,7 @@ const pages = {
   '/shop-by-design': [designTitle, designDescription],
   '/shop': ['Norse Nomad Shop', 'Shop Norse Nomad digital downloads, rune guides, shirts, mugs, posters, and printed gifts.'],
   '/about': ['About Norse Nomad', 'Learn why Norse Nomad exists and its approach to Norse history, mythology, and evidence.'],
+  '/portfolio': ['Hire Erin Carney — Design & Creative Portfolio', 'Explore Erin Carney’s thumbnails, social graphics, books, tabletop RPG, and digital products. View the creative portfolio and get in touch about a design project.'],
   '/hire-me': ['Hire Erin Carney — Design & Creative Portfolio', 'Explore Erin Carney’s thumbnails, social graphics, books, tabletop RPG, and digital products. View the creative portfolio and get in touch about a design project.'],
   '/contact': ['Contact Norse Nomad', 'Contact Norse Nomad with questions, corrections, collaborations, and source suggestions.'],
   '/sources': ['Source Standard', 'How Norse Nomad separates archaeology, inscriptions, medieval texts, folklore, and scholarship.'],
